@@ -1,4 +1,5 @@
 # Jodete — Reglas completas
+<!-- piltrafa: n=10 · mazo=espanola40 · dados=0 · papel=opcional · jugadores=2-6 · acento=#2B4C7E -->
 
 > Juego de descarte por palo o número con cartas que castigan al siguiente: el antecesor criollo del *Uno*, con baraja española. Gana el que se queda sin cartas; el resto suma lo que le quedó.
 > Versión 1.0 · 12/12/2026 · Estado: **cartas especiales de Santi confirmadas (7 y 4), resto a probar**

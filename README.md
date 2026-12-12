@@ -35,6 +35,12 @@ Todo sale bajo el sello editorial **Piltrafa**: sello común, cada juego con su 
 
 Índice detallado (estado de cada juego, accesorios impresos en 3D): [`juegos/README.md`](juegos/README.md).
 
+## Sitio índice (lo que abre el QR)
+
+`herramientas/sitio/generar_sitio.py` arma una página para celular: presentación de Piltrafa → "¿qué tenés para jugar?" (cartas, dados, papel, impresora, cuántos son) → juegos que se pueden jugar, con reglas digitales y PDF para imprimir. Lee cada `juegos/<juego>/reglas.md`: la línea `<!-- piltrafa: ... -->` debajo del título dice qué hace falta (ver la plantilla). Sumar un juego con esa línea alcanza para que aparezca. `.github/workflows/sitio.yml` lo publica en GitHub Pages en cada push a `main`.
+
+Probarlo local: `pip install markdown && python herramientas/sitio/generar_sitio.py` y abrir `sitio/index.html`.
+
 ## Estructura
 
 ```
@@ -47,6 +53,7 @@ juegos/
   _accesorios/             caja anotador y dadito (OpenSCAD + STL)
 dados-de-taberna/compra-dados.md   qué dados de colores comprar
 herramientas/sincronizar.sh        trae lo último de los archivos del proyecto
+herramientas/sitio/                generador del sitio índice
 ```
 
 ## Cómo se actualiza

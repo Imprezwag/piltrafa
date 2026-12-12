@@ -1,4 +1,5 @@
 # Generala — Reglas completas
+<!-- piltrafa: n=04 · mazo=- · dados=5 · papel=si · jugadores=2-6 · acento=#8A5A14 -->
 
 > Juego de dados clásico argentino: cinco dados, hasta tres tiros por turno y una planilla de 11 casilleros para llenar. Pariente del Yahtzee y del póker de dados.
 > Versión 0.2 · diciembre 2026 · Estado: **reglas confirmadas por Santi** (12/12/2026), planilla pendiente de diseño

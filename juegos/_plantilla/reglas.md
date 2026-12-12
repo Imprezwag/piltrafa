@@ -1,4 +1,6 @@
 # <Nombre del juego> — Reglas completas
+<!-- piltrafa: n=99 · mazo=espanola40|espanola50|poker|propio|- · dados=0 · papel=si|opcional|no · jugadores=2-6 · acento=#2F6B4F -->
+<!-- Línea para el sitio índice (herramientas/sitio): dejá UNA opción en cada campo salvo mazo, que acepta alternativas con |. mazo: espanola40 (sirve 40 o 50) · espanola50 · poker · propio (mazo imprimible) · - (sin cartas). papel: si · opcional · no. jugadores: 2-6 · 2,4,6 · 2-4,6. Borrá este comentario. -->
 
 > Una línea: qué tipo de juego es y en qué se inspira.
 > Versión 0.1 · <fecha> · Estado: borrador / en prueba / cerrado
