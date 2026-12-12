@@ -37,6 +37,58 @@ ETIQUETAS = {
     "mazo-reglas-espanola.pdf": ("Mazo de reglas de la baraja española",
                                  "32 tarjetas: Truco, Escoba, Chinchón, Desconfío, Jodete, Chin y Bazas"),
 }
+# Colores de dados (sets trucados y similares): nombre en la tabla → relleno del dado
+COLORES = {"blanco": "#FBF7EE", "rojo": "#C8312B", "amarillo": "#F2C230", "verde": "#2E8B4E", "azul": "#2457A8",
+           "violeta": "#6B3FA0", "naranja": "#E8782A", "cyan": "#2CB5D0", "celeste": "#7CC6E8", "magenta": "#C2287E",
+           "negro": "#1F1A17", "dorado": "#C9952B", "marfil": "#EDE3C8", "gris": "#8A8580", "marrón": "#7A4E2D",
+           "rosa": "#E98BB0", "bronce": "#A86A32"}
+PIPS = {1: [(50, 50)], 2: [(28, 28), (72, 72)], 3: [(28, 28), (50, 50), (72, 72)],
+        4: [(28, 28), (72, 28), (28, 72), (72, 72)], 5: [(28, 28), (72, 28), (50, 50), (28, 72), (72, 72)],
+        6: [(28, 26), (72, 26), (28, 50), (72, 50), (28, 74), (72, 74)]}
+
+
+def dado_svg(cara, relleno="#FBF7EE", clase="dado"):
+    punto = "#1F1A17" if contraste_txt(relleno) == "#1F1A17" else "#FBF7EE"
+    borde = "#1F1A17"
+    pts = "".join(f'<circle cx="{x}" cy="{y}" r="{9.5 if cara != 6 else 8.5}" fill="{punto}"/>' for x, y in PIPS[cara])
+    return (f'<svg class="{clase}" viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="18" '
+            f'fill="{relleno}" stroke="{borde}" stroke-width="6"/>{pts}</svg>')
+
+
+def dados_en_tablas(h):
+    """Tablas con columna Color: dado de ese color. Columna Cara/Dado con un número 1-6: la cara del dado."""
+    def tabla(m):
+        t = m.group(0)
+        cab = re.findall(r"<th[^>]*>(.*?)</th>", t)
+        if not cab:
+            return t
+        c0 = re.sub(r"<[^>]+>", "", cab[0]).strip().lower()
+
+        def celda(mc):
+            ini, txt = mc.group(1), mc.group(2)
+            limpio = re.sub(r"<[^>]+>", "", txt).strip()
+            if c0 == "color" and limpio.lower() in COLORES:
+                return f'{ini}<span class="con-dado">{dado_svg(5, COLORES[limpio.lower()])}{txt}</span></td>'
+            if re.search(r"\b[1-6](?:-[1-6]){2,}\b", limpio):
+                fila = lambda mm: ('<span class="fila-dados" aria-label="' + mm.group(0) + '">' +
+                                   "".join(dado_svg(int(n), clase="dado mini") for n in mm.group(0).split("-")) + "</span>")
+                return ini + re.sub(r"\b[1-6](?:-[1-6]){2,}\b", fila, txt) + "</td>"
+            if c0 in ("cara", "dado") and re.fullmatch(r"[1-6]", limpio):
+                return f'{ini}<span class="con-dado">{dado_svg(int(limpio))}<span class="sr">{txt}</span></span></td>'
+            return mc.group(0)
+        return re.sub(r"(<tr>\s*<td[^>]*>)(.*?)</td>", celda, t)
+    return re.sub(r"<table>.*?</table>", tabla, h, flags=re.S)
+
+
+def costado_svg():
+    """Baldosa para los costados de la página: la mesita sobre un círculo de papel."""
+    marca = open(os.path.join(ESTILO, "marca", "svg", "piltrafa-marca-positivo.svg"), encoding="utf-8").read()
+    interior = re.search(r"<svg[^>]*>(.*)</svg>", marca, re.S).group(1)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest" width="64" height="220" viewBox="0 0 64 220">'
+            '<circle cx="32" cy="110" r="22" fill="#F3ECDF" stroke="#1F1A17" stroke-width="1.5"/>'
+            f'<svg x="14" y="92" width="36" height="36" viewBox="0 0 40 40">{interior}</svg></svg>')
+
+
 MAZOS = {"espanola40": "baraja española de 40 o 50", "espanola50": "baraja española de 50",
          "poker": "mazo de póker", "propio": "el mazo propio impreso"}
 
@@ -186,7 +238,7 @@ def material_corto(j):
 MARCA = None
 
 
-def pagina(titulo, cuerpo, raiz, extra_head="", clase=""):
+def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17"):
     return f"""<!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -195,13 +247,13 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase=""):
 <link rel="icon" href="{raiz}marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{raiz}fuentes/sello.css"><link rel="stylesheet" href="{raiz}fuentes/inter.css">
 <link rel="stylesheet" href="{raiz}piltrafa.css">{extra_head}
-</head><body class="{clase}">{cuerpo}</body></html>"""
+</head><body class="{clase}" style="--ac:{acento}">{cuerpo}</body></html>"""
 
 
 def pagina_juego(j, claves):
     md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"], extension_configs={"toc": {"toc_depth": "2"}})
     h = md.convert(j["cuerpo"])
-    h = notas_plegadas(enlaces(h, j, claves))
+    h = notas_plegadas(dados_en_tablas(enlaces(h, j, claves)))
     indice = "".join(f'<li><a href="#{t["id"]}">{esc(t["name"])}</a></li>' for t in md.toc_tokens
                      if "Decisiones" not in t["name"])
     f = j["ficha"]
@@ -239,7 +291,7 @@ def pagina_juego(j, claves):
   <p class="version">{esc(j['version'])}</p>
 </main>
 <footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a></footer>"""
-    return pagina(f"{j['nombre']} · reglas · Piltrafa", cuerpo, "../", clase="pag-juego")
+    return pagina(f"{j['nombre']} · reglas · Piltrafa", cuerpo, "../", clase="pag-juego", acento=j["acento"])
 
 
 def pagina_indice(juegos):
@@ -280,6 +332,7 @@ def main():
                     ignore=shutil.ignore_patterns("taberna.css", "*.md"))
     shutil.copy(os.path.join(ESTILO, "marca", "svg", "piltrafa-marca-positivo.svg"), os.path.join(SALIDA, "marca.svg"))
     shutil.copy(os.path.join(AQUI, "piltrafa.css"), SALIDA)
+    open(os.path.join(SALIDA, "costado.svg"), "w", encoding="utf-8").write(costado_svg())
     for j in juegos:
         os.makedirs(os.path.join(SALIDA, j["clave"]))
         open(os.path.join(SALIDA, j["clave"], "index.html"), "w", encoding="utf-8").write(pagina_juego(j, claves))

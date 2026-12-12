@@ -98,7 +98,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 18px; }
 .toc summary, .notas summary { font: 700 13px var(--voz); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
 .toc ol { margin: 8px 0 2px; padding-left: 0; list-style: none; columns: 1; }
 .toc li { padding: 4px 0; } .toc a { text-decoration: none; }
-article h2 { font-size: 26px; margin: 34px 0 10px; padding-top: 14px; border-top: 3px solid var(--ac); scroll-margin-top: 52px; }
+article h2 { font-size: 26px; margin: 34px 0 10px; padding-top: 22px; border-top: 3px solid var(--ac); scroll-margin-top: 52px; }
 article h3 { font-size: 19px; margin: 24px 0 6px; scroll-margin-top: 52px; }
 article p, article li { font-size: 16px; }
 article ul, article ol { padding-left: 22px; }
@@ -136,3 +136,32 @@ article hr { border: 0; border-top: 1px solid var(--linea); margin: 20px 0; }
 .reini { border: 0; background: none; padding: 6px 0 6px 10px; font: 700 13px var(--voz); letter-spacing: .06em; color: var(--tinta); text-decoration: underline; text-transform: none; }
 .pregunta .discreto { align-self: center; margin-top: 6px; }
 .resultados > .grande.sec { margin-top: 28px; }
+
+/* ---------- costados: mantel a cuadros del color del juego (como el dorso de las tarjetas) ---------- */
+body::before, body::after { content: ""; position: fixed; top: 0; bottom: 0; width: 12px; z-index: 0; pointer-events: none;
+  background-color: var(--ac);
+  background-image: linear-gradient(90deg, rgba(255,255,255,.22) 50%, transparent 50%), linear-gradient(rgba(255,255,255,.22) 50%, transparent 50%);
+  background-size: 12px 12px; }
+body::before { left: 0; } body::after { right: 0; }
+main, .pie { position: relative; z-index: 1; }
+main { padding: 0 24px; }
+@media (min-width: 900px) {
+  body::before, body::after { width: 72px; background-size: auto, 12px 12px, 12px 12px;
+    background-image: url(costado.svg), linear-gradient(90deg, rgba(255,255,255,.18) 50%, transparent 50%), linear-gradient(rgba(255,255,255,.18) 50%, transparent 50%);
+    background-repeat: repeat-y, repeat, repeat; background-position: center top, 0 0, 0 0; }
+  body::after { background-position: center 110px, 0 0, 0 0; }
+}
+.cinta { z-index: 5; }
+
+/* separador de secciones con la mesita */
+article h2 { position: relative; }
+article h2::before { content: ""; position: absolute; left: 0; top: -15px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--papel) url(marca.svg) center / 22px no-repeat; }
+.imprimir h2 { position: relative; }
+
+/* dados dibujados en tablas */
+.con-dado { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.dado { width: 26px; height: 26px; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fila-dados { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 4px; }
+.dado.mini { width: 20px; height: 20px; }
