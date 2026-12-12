@@ -23,6 +23,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 # Nombre provisorio del sello. Cambiarlo acá cambia todos los imprimibles.
 SELLO = "Piltrafa"
 BAJADA = "juegos de mesa caseros"
+# Índice de juegos y reglas (QR y link en las tarjetas). PROVISORIO hasta que exista el índice público.
+INDICE_URL = "https://github.com/piltrafa-juegos"   # cambiar por la URL definitiva (p. ej. GitHub Pages)
+INDICE_TEXTO = "github.com/piltrafa-juegos"          # versión corta que se imprime debajo del QR
 
 # ------------------------------------------------------------------ paleta base (fija)
 PAPEL  = "#F3ECDF"   # crema: fondo por defecto de tarjetas y planillas
@@ -150,6 +153,28 @@ def ficha(items, size=3.6):
         f'<div class="fi">{icono(i, size)}<span>{t}</span></div>' for i, t in items) + "</div>"
 
 
+# ------------------------------------------------------------------ QR al índice
+def qr(url=None, size=13, tinta=TINTA, fondo="#FFFFFF"):
+    """QR en SVG (módulos como un solo path). Requiere `pip install segno`; sin segno dibuja un recuadro."""
+    url = url or INDICE_URL
+    try:
+        import segno
+    except ImportError:
+        return (f'<svg class="qr" style="width:{size}mm;height:{size}mm" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" '
+                f'fill="{fondo}" stroke="{tinta}" stroke-width=".4" stroke-dasharray="1 .6"/><text x="5" y="5.9" font-size="2.4" '
+                f'text-anchor="middle" font-family="Archivo Narrow" fill="{tinta}">QR</text></svg>')
+    q = segno.make(url, error="m")
+    m = q.matrix; n = len(m); b = 2
+    d = "".join(f"M{x + b},{y + b}h1v1h-1z" for y, fila in enumerate(m) for x, v in enumerate(fila) if v)
+    return (f'<svg class="qr" style="width:{size}mm;height:{size}mm" viewBox="0 0 {n + 2 * b} {n + 2 * b}" shape-rendering="crispEdges">'
+            f'<rect width="{n + 2 * b}" height="{n + 2 * b}" fill="{fondo}"/><path d="{d}" fill="{tinta}"/></svg>')
+
+def indice(t=None, size=13, texto="Más juegos y reglas"):
+    """Bloque QR + link al índice de Piltrafa. Va en la portada y en la última tarjeta de reglas de cada juego."""
+    return (f'<div class="indice">{qr(size=size)}<div class="ix-t"><b>{texto}</b>'
+            f'<span>{marca(2.8)} {SELLO}</span><span class="ix-u">{INDICE_TEXTO}</span></div></div>')
+
+
 # ------------------------------------------------------------------ dados
 PIPS = {1: [(50, 50)], 2: [(28, 28), (72, 72)], 3: [(28, 28), (50, 50), (72, 72)],
         4: [(28, 28), (72, 28), (28, 72), (72, 72)], 5: [(28, 28), (72, 28), (50, 50), (28, 72), (72, 72)],
@@ -227,7 +252,9 @@ def pliego_dorsos(t, cantidad=9, ahorro=False):
 def sueltas(cartas, formato="poker"):
     """Una tarjeta por página, del tamaño exacto del naipe: para importar a Canva y retocar."""
     cw, ch = FORMATOS[formato]
-    return "".join(f'<section class="suelta" style="width:{cw}mm;height:{ch}mm">{c}</section>' for c in cartas)
+    # La página del PDF toma el tamaño del naipe (pisa el @page A4 del CSS común).
+    pagina = f'<style>@page {{ size: {cw}mm {ch}mm; margin: 0; }} @media print {{ .suelta {{ margin: 0 !important; }} }}</style>'
+    return pagina + "".join(f'<section class="suelta" style="width:{cw}mm;height:{ch}mm">{c}</section>' for c in cartas)
 
 def planilla(t, cuerpo, titulo_p="Planilla de partida"):
     """Hoja A4 de puntaje con cabecera editorial."""
@@ -293,6 +320,14 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: %(TI
 .ficha .ico { flex: none; color: var(--acento); }
 .ico, .dado, .marca, .sello { display: inline-block; vertical-align: middle; }
 .dados { display: inline-flex; gap: .7mm; }
+
+/* ---- QR al índice ---- */
+.indice { display: flex; align-items: center; gap: 2mm; margin-top: auto; padding-top: 1.5mm; border-top: .15mm solid %(LINEA)s; }
+.indice .qr { flex: none; }
+.ix-t { display: flex; flex-direction: column; gap: .5mm; font: 600 5.8pt/1.2 'Archivo Narrow'; }
+.ix-t b { font-size: 6.6pt; }
+.ix-t span { display: flex; align-items: center; gap: .8mm; letter-spacing: .08em; text-transform: uppercase; }
+.ix-t .ix-u { text-transform: none; letter-spacing: 0; color: var(--acento); word-break: break-all; }
 
 /* ---- dorso común ---- */
 .dorso { background: #fff; padding: 3mm; }

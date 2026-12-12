@@ -26,7 +26,7 @@ tab.append(E.carta(TAB,
     '<div class="tb-port"><div class="t-sub">Juego de dados</div><div class="tb-tt">Dados<br>de Taberna</div>'
     + t_dados([1, 5, 1, 5, 1, 5], 5.2) + '</div>'
     + E.ficha([("jugadores", "2 o más"), ("duracion", "15–40 min"), ("dado", "6 d6 por jugador"), ("lapiz", "Papel y lápiz")])
-    + '<div class="caja">Gana quien primero llega a la meta: <b>1.500</b>, <b>2.000</b> o <b>4.000</b>.</div>',
+    + '<div class="caja">Gana quien primero llega a la meta: <b>1.500</b>, <b>2.000</b> o <b>4.000</b>.</div>' + E.indice(TAB, 12),
     "Portada", 1, TT, "tb"))
 tab.append(E.carta(TAB, E.titulo("El turno") +
     '<ol class="pasos"><li><b>Tirá los 6 dados.</b></li>'
@@ -91,7 +91,7 @@ dash.append(E.carta(DASH,
     f'<div class="ds-mesa">{naipe("",8.4,boca_abajo=True,girado=-4)}{naipe("",8.4,boca_abajo=True,girado=3)}'
     f'{naipe("?",8.4,DASH["acento2"],girado=-2)}{naipe("?",8.4,DASH["acento2"],girado=4)}</div></div>'
     + E.ficha([("jugadores", "2 a 6"), ("duracion", "20–45 min"), ("naipes", "Española 50"), ("lapiz", "Papel y lápiz")])
-    + '<div class="caja">Cuatro cartas, conocés dos. Gana la <b>suma más baja</b>.</div>', "Portada", 1, TD, "ds"))
+    + '<div class="caja">Cuatro cartas, conocés dos. Gana la <b>suma más baja</b>.</div>' + E.indice(DASH, 12), "Portada", 1, TD, "ds"))
 dash.append(E.carta(DASH, E.titulo("Tu turno", "hacé una sola cosa") +
     '<ol class="pasos"><li><b>Robá del mazo</b>, mirala y cambiala por una tuya, o tirala al pozo (si es especial, usás su poder).</li>'
     '<li><b>Tomá la del pozo</b> y cambiala sí o sí por una tuya.</li>'

@@ -9,7 +9,7 @@
 | Duración | 3–10 min por mano |
 | Edad | 6+ |
 | Material | 1 mazo español de **40 o 50 cartas** (se juega con el de 50 sin comodines o con el de 40) · sin papel |
-| Imprimibles | pendiente |
+| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
 
 ---
 

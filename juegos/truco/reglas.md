@@ -9,7 +9,7 @@
 | Duración | 20–40 min (partida a 30) · 10–15 min (a 15) |
 | Edad | 10+ |
 | Material | 1 mazo español de **40 cartas** (sin 8, 9 ni comodines; si tenés el de 50, sacalos) · papel y lapicera o porotos/fósforos para anotar |
-| Imprimibles | pendiente (tarjeta de jerarquía y de puntos de envido) |
+| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
 
 ---
 

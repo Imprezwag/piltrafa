@@ -20,7 +20,7 @@ parte  = "armada";
 
 // ---------- Contenido (medí tu mazo y tus tarjetas antes de imprimir) ----------
 mazo    = [61.5, 95, 16];   // baraja española 50 cartas (Fournier ~61,5x95). Alto: SUPUESTO, medir.
-reglas  = [63,   88, 14];   // tarjetas Piltrafa póker 63x88; 14 mm ≈ 35-40 tarjetas impresas.
+reglas  = [63,   88, 21];   // tarjetas Piltrafa póker 63x88; 21 mm ≈ 60 tarjetas en cartulina de 300 g (Santi 12/12: un mazo entero de reglas).
 juego_carta = 1.0;          // aire por lado alrededor de las cartas
 
 // ---------- Construcción ----------

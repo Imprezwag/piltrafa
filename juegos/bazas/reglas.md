@@ -9,7 +9,7 @@
 | Duración | 20–40 min |
 | Edad | 9+ |
 | Material | 1 mazo español de **40 cartas** (el de truco: sin 8, 9 ni comodines) · **papel y lapicera** (planilla) |
-| Imprimibles | pendiente (planilla y tarjeta de jerarquía, compartible con el Truco) |
+| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
 
 ---
 

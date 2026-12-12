@@ -51,7 +51,7 @@ frentes = [
                        ("naipes", "Mazo de póker 52, sin comodines"), ("lapiz", "Fichas, porotos o papel")])
             + f'<div class="portada-mns">{naipes("A♠ A♥")}</div>'
             + '<div class="caja">Armá la <b>mejor mano de 5 cartas</b> con tus 2 y las 5 de la mesa, o hacé que los demás se retiren. Gana quien se queda con todas las fichas.</div>'
-            + '<p class="nota">Variantes en la tarjeta 9: Omaha y póker cerrado (Five Card Draw).</p>',
+            + E.indice(TEMA, size=12),
             "Portada", 1, TOTAL),
     # 2 Ranking
     carta_ranking(2, TOTAL),
@@ -119,7 +119,7 @@ frentes = [
     E.carta(TEMA, E.titulo("Variantes")
             + '<div class="var"><div class="var-t">Omaha</div><p>Como Hold\'em, pero recibís <b>4 propias</b> y tenés que usar <b>exactamente 2</b> de ellas y <b>3 de la mesa</b>. Se juega con límite de pozo: la apuesta máxima es el pozo.</p></div>'
             + '<div class="var"><div class="var-t">Póker cerrado</div><p><b>5 cartas</b> propias, sin mesa. Apuesta, <b>cambio de 0 a 3</b> cartas (4 si mostrás un As), segunda apuesta y muestra. Casero: <b>jotas o mejor para abrir</b>.</p></div>'
-            + '<p class="nota">Reglas completas y decisiones en juegos/poker/reglas.md.</p>',
+            + E.indice(TEMA, size=12, texto="Reglas completas y más juegos"),
             "Variantes", 9, TOTAL),
 ]
 
@@ -135,7 +135,7 @@ CSS = """
 .mn { display: inline-block; min-width: 4.1mm; height: 4.5mm; padding: 0 .3mm; border: .18mm solid #B9AE9C; border-radius: .6mm; background: #FFFDF8;
   font: 700 5.4pt/4.2mm 'Archivo Narrow'; text-align: center; color: #1F1A17; letter-spacing: -.02em; }
 .mn.r { color: var(--acento2); }
-.portada-mns .mn { min-width: 11mm; height: 15mm; font-size: 12pt; line-height: 14.5mm; border-radius: 1.4mm; box-shadow: .4mm .4mm 0 rgba(0,0,0,.12); }
+.portada-mns .mn { min-width: 8mm; height: 11mm; font-size: 10pt; line-height: 10.5mm; border-radius: 1.4mm; box-shadow: .4mm .4mm 0 rgba(0,0,0,.12); }
 .portada-mns { display: flex; justify-content: center; padding: .6mm 0; }
 .portada-mns .mns { gap: 1.6mm; }
 .rk { width: 100%; border-collapse: collapse; }

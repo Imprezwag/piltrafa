@@ -29,6 +29,8 @@ fondo = papel + 6 % de acento · suave = fondo + 14 % de acento · oscuro = acen
 |---|---|---|---|---|---|
 | 01 | Dados de Taberna | `#7A2E1F` vino | `#C9952B` oro | `#F1E4C6` pergamino | medieval, pergamino |
 | 02 | Dash | `#1C2233` noche | `#E0503A` coral | `#F6F0E4` | gráfico, nocturno (tokens del hilo de Dash) |
+| 03 | Póker | `#1E5A43` verde paño | `#B8322E` rojo | derivado | mesa de juego |
+| 06–12 | Reglas de juegos con baraja española | `#2B4C7E` azul tinta | — | derivado | mazo de reglas compartido |
 | 03 | Póker | `#1E5A43` verde paño | `#B8322E` rojo (palos rojos) | derivado | mesa de juego; Fraunces + Inter |
 
 Regla: el acento tiene que contrastar ≥ 4,5 con el papel (lo usa la cinta con texto chico).
@@ -80,6 +82,12 @@ La **ficha** de la portada siempre muestra: jugadores · duración · qué mazo 
 - `E.sueltas(cartas)`: una tarjeta por página, del tamaño del naipe. **Para importar a Canva** y retocar (Canva → Crear → Importar archivo → PDF; el texto queda editable).
 - `E.guardar(html, "salida.html")` escribe HTML + PDF con Chrome headless.
 
+## 6b. QR al índice
+
+- **Toda tarjeta de portada y la última tarjeta de reglas de cada juego llevan `E.indice()`**: QR de 12–13 mm + "Más juegos y reglas" + marca + link corto. Así desde cualquier juego se llega a las demás reglas.
+- La URL vive en `estilo.py` (`INDICE_URL`, `INDICE_TEXTO`). **Provisoria** hasta definir el índice público; al cambiarla, regenerar los PDF.
+- Requiere `pip install segno` (sin segno sale un recuadro "QR" de reserva). El QR va siempre negro sobre blanco y con margen, para que escanee bien.
+
 ## 7. Reglas de uso
 
 1. Toda tarjeta de frente lleva cinta y pie. La portada lleva ficha de material.
@@ -97,6 +105,8 @@ La **ficha** de la portada siempre muestra: jugadores · duración · qué mazo 
 - No usar la generación con IA de Canva para importar: rediseña las tarjetas (probado el 12/12). Se importa el PDF tal cual.
 
 ## Decisiones
+
+- **12/12 (Santi):** todas las reglas llevan QR y link al índice del repo para acceder a las otras reglas.
 
 - **12/12 (Santi):** se queda el dado negro con el punto del centro raspado. Se probó un dado claro "de hueso" salpicado (`marca/propuestas/`) y se descartó.
 

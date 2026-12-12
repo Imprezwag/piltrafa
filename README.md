@@ -14,7 +14,7 @@ Todo sale bajo el sello editorial **Piltrafa**: sello común, cada juego con su 
 | 🎲 **5 dados d6** | [Generala](juegos/generala/reglas.md) · [Diez mil](juegos/diez-mil/reglas.md) |
 | 🎲 **6 dados d6** (mejor de colores) | [Dados de Taberna](juegos/dados-de-taberna/reglas.md) |
 | ✏️ **Papel y lapicera** | Necesario para anotar en: Dados de Taberna, Dash, Generala, Diez mil, Truco, Escoba, Chinchón, Bazas. **No hace falta** en Desconfío ni Chin. |
-| 🖨️ **Impresora** | Mazo propio de Dash, tarjetas de Dados de Taberna, tarjetas de Póker (ver `imprimibles/` de cada juego) |
+| 🖨️ **Impresora** | [Mazo de reglas de la baraja española](juegos/mazo-reglas-espanola/README.md) (Truco, Escoba, Chinchón y más en tarjetas), mazo propio de Dash, tarjetas de Dados de Taberna, tarjetas de Póker (ver `imprimibles/` de cada juego) |
 
 ## Todos los juegos
 

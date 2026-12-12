@@ -9,7 +9,7 @@
 | Duración | 30–60 min (eliminación a 100 puntos) |
 | Edad | 8+ |
 | Material | 1 mazo español de **50 cartas** (40 + 8 y 9 + 2 comodines) o de **40** con 2 comodines (lo más común) · **papel y lapicera** (planilla obligatoria) |
-| Imprimibles | pendiente (planilla de puntaje y tarjeta de ayuda) |
+| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
 
 ---
 

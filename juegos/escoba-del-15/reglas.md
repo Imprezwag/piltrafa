@@ -9,7 +9,7 @@
 | Duración | 15–30 min (partida a 15 puntos) |
 | Edad | 7+ (sirve para practicar sumas) |
 | Material | 1 mazo español de **40 cartas** (sin 8, 9 ni comodines) · papel y lapicera |
-| Imprimibles | pendiente (tarjeta de valores y de puntaje) |
+| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
 
 ---
 

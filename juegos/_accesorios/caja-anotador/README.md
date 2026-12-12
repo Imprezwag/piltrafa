@@ -8,7 +8,7 @@ Diseño propio de Claude para Piltrafa. Paramétrico en OpenSCAD: se cambian las
 
 | Pieza | Medida | Archivo | Qué es |
 |---|---|---|---|
-| **Caja completa** | 136 × 105 × 23 mm | `stl/completa-caja.stl` + `stl/completa-tapa.stl` | Mazo español de 50 + tarjetas de reglas + bandejita para fichas. Tapa con tanteador a la izquierda y logo Piltrafa a la derecha. |
+| **Caja completa** (elegida por Santi 12/12) | 136 × 105 × 28 mm | `stl/completa-caja.stl` + `stl/completa-tapa.stl` | Mazo español de 50 + tarjetas de reglas + bandejita para fichas. Tapa con tanteador a la izquierda y logo Piltrafa a la derecha. |
 | **Caja de bolsillo** | 71 × 105 × 23 mm | `stl/bolsillo-caja.stl` + `stl/bolsillo-tapa.stl` | Sin mazo ("mazos hay en todos lados"): solo tarjetas de reglas + fichas. Tapa = tanteador entero; logo grabado en la base. |
 | Fichas | Ø 6,5 mm | `stl/fichas-x6.stl` | 6 clavijas (2 en juego + repuestos). Viven en la bandejita o en el agujero 0. |
 | **Dadito clic** | 25 mm | `stl/dadito-cuerpo.stl` + `stl/dadito-tecla.stl` | Dado fijo con un switch MX. Tecla = cara del 3 despintado y rayado; las otras caras: 4 abajo, 1-2-6-5 a los costados. |
@@ -27,7 +27,7 @@ Vistas: `vistas/*.png`.
 ## Medidas y supuestos
 
 - **Mazo español**: 61,5 × 95 mm (Fournier). Alto del mazo de 50: **supuesto 16 mm, medir el de Santi**. Bolsillo del mazo 63,5 × 99 × 17 mm.
-- **Tarjetas de reglas**: 63 × 88, bolsillo 65 × 90,5 × 17 → entran unas 40 tarjetas en papel de 250-300 g.
+- **Tarjetas de reglas**: 63 × 88, bolsillo 65 × 90,5 × 22 → entra un mazo de reglas de ~60 tarjetas en cartulina de 300 g (Santi 12/12: 1 mazo español + 1 mazo de reglas de juegos españoles, con QR al índice). La caja de bolsillo quedó con la misma altura; si se retoma, bajar `reglas.z`.
 - Agujero de Ø 24 mm en el piso de cada bolsillo para empujar las cartas desde abajo.
 - Tapa corrediza en cola de milano (45°), entra por el frente, con un lomito en el frente que la traba cerrada (hace "clic" suave).
 
@@ -68,7 +68,6 @@ Decisión (Claude): **fichas en agujeros** en vez de deslizadores o perillas: no
 ## Pendiente / preguntas a Santi
 
 - Medir el alto real del mazo de 50 y la cantidad de tarjetas de reglas que se quieren llevar.
-- ¿Completa, de bolsillo o las dos?
 - ¿El dadito va suelto o integrado a la caja (una torrecita en una esquina, la caja crece unos 28 mm)?
 - ¿Sumar un contador para otros juegos (decenas/unidades hasta 99) en la otra cara de la tapa?
 - Probar la corredera y la cruz del switch con una primera impresión.
