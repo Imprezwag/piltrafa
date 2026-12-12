@@ -153,7 +153,8 @@
       ${si.length ? `<div class="compartir-fila"><button class="compartir" data-compartir data-titulo="Piltrafa: qué podemos jugar"
         data-texto="Con lo que hay en la mesa podemos jugar a ${si.length} juego${si.length > 1 ? "s" : ""}: ${si.slice(0, 4).map(([j]) => j.nombre).join(", ")}${si.length > 4 ? "…" : ""}. Mirá las reglas acá:"
         data-url="${location.href.split("#")[0] + location.hash}"><picture><source srcset="marca-negativo.svg" media="(prefers-color-scheme: dark)"><img src="marca.svg" alt="" width="22" height="22"></picture>Mandarle esto a los que juegan</button></div>` : ""}
-      <button class="grande sec" data-reiniciar>↺ Elegir de nuevo desde cero</button>`;
+      <button class="grande sec" data-reiniciar>↺ Elegir de nuevo desde cero</button>
+      <p class="sug-link">¿Juegan a algo que no está? <a href="sugerir/">Sugerí un juego</a> y lo sumamos.</p>`;
     mostrar("r");
   }
 
