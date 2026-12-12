@@ -32,6 +32,10 @@ SITIO = re.search(r'INDICE_URL\s*=\s*"([^"]+)"', open(os.path.join(ESTILO, "esti
 GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
 COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
+ORDEN = ["truco", "generala", "chinchon", "escoba-del-15", "poker", "jodete", "desconfio", "diez-mil",
+         "chin", "bazas", "dash", "dados-de-taberna"]
+
+
 def credito(raiz=""):
     return (f'<span class="credito">© 2026 <a href="https://github.com/Imprezwag/piltrafa">Imprezwag</a> · Piltrafa™ · '
             f'<a href="{raiz}sugerir/">Sugerí un juego</a> · <a href="{raiz}aviso-legal/">Aviso legal</a></span>')
@@ -177,7 +181,9 @@ def cargar():
                     ficha=f, cuerpo=cuerpo, pdfs=[q for q in pdfs if os.path.isfile(
                         os.path.join(JUEGOS, q[0], "imprimibles", q[1]))])
         juegos.append(meta)
-    juegos.sort(key=lambda j: j["n"])
+    # Orden de presentación (no cambia el Nº de colección): primero los clásicos que todos conocen,
+    # al final los propios o de nicho. Los juegos que no estén en la lista van después, por Nº.
+    juegos.sort(key=lambda j: (ORDEN.index(j["clave"]) if j["clave"] in ORDEN else len(ORDEN), j["n"]))
     return juegos
 
 
@@ -358,7 +364,7 @@ def pagina_indice(juegos):
     <p class="intro">Juegos para jugar con lo que haya en la mesa: <b>un mazo de cartas, unos dados, papel y lapicera</b>.
     Reglas completas para leer acá mismo y tarjetas tamaño naipe para imprimir y guardar con el mazo.</p>
     <button class="grande" data-ir="mesa">¿Qué tenés para jugar? →</button>
-    <a class="discreto" href="#todos" data-ver-todos>o mirá los {len(juegos)} juegos</a>
+    <a class="discreto" href="#todos" data-ver-todos>o mirá todos los juegos</a>
     <div id="instalar" hidden></div>
     {boton_compartir("Piltrafa · juegos de mesa caseros", COMPARTIR_TXT, SITIO, "Compartir Piltrafa")}
     <a class="discreto" href="sugerir/">¿Conocés otro juego? Sugerilo →</a>
