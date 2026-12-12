@@ -1,4 +1,5 @@
 # Diez mil (10.000) — Reglas completas
+<!-- piltrafa: n=05 · mazo=- · dados=5 · papel=si · jugadores=2-8 · acento=#5B3A6E -->
 
 > Juego de dados de "presionar la suerte" como se juega en Argentina: cinco dados, vas acumulando en el turno y te plantás antes de quedarte sin nada. Mismo tronco que el Farkle y que *Dados de Taberna*.
 > Versión 0.2 · diciembre 2026 · Estado: **reglas confirmadas por Santi** (12/12/2026)

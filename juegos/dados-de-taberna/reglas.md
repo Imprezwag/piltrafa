@@ -1,4 +1,5 @@
 # Dados de Taberna — Reglas completas
+<!-- piltrafa: n=01 · mazo=- · dados=6 · papel=si · jugadores=2-12 · acento=#7A2E1F -->
 
 > Juego de dados de "presionar la suerte" estilo Farkle, inspirado en el juego de dados de taberna de *Kingdom Come: Deliverance*. Diseño propio, sin arte ni marcas del videojuego.
 > Versión 1.1 · diciembre 2026 · Estado: **en prueba de mesa**

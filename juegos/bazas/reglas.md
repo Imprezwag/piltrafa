@@ -1,6 +1,7 @@
 # Bazas — Reglas completas
+<!-- piltrafa: n=12 · mazo=espanola40 · dados=0 · papel=si · jugadores=2-10 · acento=#2B4C7E -->
 
-> Juego de bazas con apuesta exacta: al ver tus 4 cartas decís cuántas manos vas a ganar, con la **jerarquía del truco**. Si acertás no sumás nada; si le errás, sumás la diferencia. Gana el que menos suma. Así lo juega Santi; es pariente criollo de *La Podrida* española y del *Oh Hell!* inglés.
+> Juego de apostar manos exactas: al ver tus 4 cartas decís cuántas manos vas a ganar, con la **jerarquía del truco**. Si acertás no sumás nada; si le errás, sumás la diferencia. Gana el que menos suma. Así lo juega Santi; es pariente criollo de *La Podrida* española y del *Oh Hell!* inglés.
 > Versión 1.0 · 12/12/2026 · Estado: **reglas de Santi, en prueba de mesa (el final de partida es propuesta de Claude)**
 
 | Ficha | |
@@ -21,7 +22,7 @@
 
 ## 2. La apuesta
 
-Después de mirar las cartas, empezando por el de la derecha del que dio, cada uno dice **cuántas manos (bazas) va a ganar**, de 0 a 4. Se anota en la planilla.
+Después de mirar las cartas, empezando por el de la derecha del que dio, cada uno dice **cuántas manos va a ganar**, de 0 a 4. Se anota en la planilla.
 
 ## 3. Jugar las manos
 
@@ -55,6 +56,8 @@ Santi no tenía definido cuándo termina. Dos opciones:
 - **Con triunfo:** se da vuelta una carta y su palo gana a todos; hay que seguir palo.
 
 ## 7. Decisiones
+
+- **Términos (Santi, 12/12/2026):** se dice **manos**, no "bazas". "Bazas" es solo el nombre del juego.
 
 - Santi describió el juego (12/12/2026): se llama **Bazas**, **4 cartas** por jugador, mazo de truco de 40, apuesta con la escala del truco, **acertar = 0, errar = la diferencia**. Claude lo había documentado primero como *La Podrida* (rondas que suben y bajan, puntos por acertar); se cambió a la versión de Santi.
 - Empates (gana la primera) y final de partida son propuestas de Claude. *(12/12/2026)*

@@ -1,6 +1,7 @@
 # Truco — Reglas completas
+<!-- piltrafa: n=06 · mazo=espanola40 · dados=0 · papel=opcional · jugadores=2,4,6 · acento=#2B4C7E -->
 
-> Juego de bazas y apuestas con baraja española, el clásico argentino: tres cartas, envido, truco y mucho verso. Reglas tal como se juega en Argentina (truco "argentino", sin muestra).
+> Juego de manos y apuestas con baraja española, el clásico argentino: tres cartas, envido, truco y mucho verso. Reglas tal como se juega en Argentina (truco "argentino", sin muestra).
 > Versión 1.0 · 12/12/2026 · Estado: **reglas tradicionales documentadas**
 
 | Ficha | |
@@ -16,23 +17,23 @@
 ## 1. Objetivo y preparación
 
 - **Objetivo:** llegar a **30 puntos** (partida larga, dividida en 15 "malas" y 15 "buenas") o a **15** (partida corta). Se juega por equipos de 2 o 3 sentados alternados, o mano a mano.
-- **Reparto:** se dan **3 cartas** a cada jugador, de a una, en sentido contrario a las agujas del reloj (hacia la derecha). El que reparte cambia en cada mano, también hacia la derecha.
-- **Mano:** el jugador a la derecha del que repartió es **mano**: juega primero y gana los empates (en el envido y en algunos casos de parda).
+- **Reparto:** se dan **3 cartas** a cada jugador, de a una, en sentido contrario a las agujas del reloj (hacia la derecha). El que reparte cambia en cada ronda, también hacia la derecha.
+- **Ser mano:** el jugador a la derecha del que repartió es **mano**: juega primero y gana los empates (en el envido y en algunos casos de parda).
 
-## 2. La mano: tres bazas
+## 2. La ronda: tres manos
 
-Cada mano se juega en hasta **3 bazas** (también "manos" o "vueltas"). En cada baza cada jugador tira una carta boca arriba; gana la baza la carta más alta según la jerarquía (§3). Quien gana una baza empieza la siguiente.
+Se reparten **3 cartas** y se juegan **de a una**: cada ronda tiene hasta **3 manos**. En cada mano cada jugador tira una carta boca arriba; gana la mano la carta más alta según la jerarquía (§3). Quien gana una mano empieza la siguiente.
 
-**Gana la mano** el equipo que gana **2 bazas**. Si nadie cantó truco, vale **1 punto**.
+**Gana el truco** (la ronda) el equipo que gana **2 de las 3 manos**. Si nadie cantó truco, vale **1 punto**.
 
-### Pardas (empates de baza)
+### Pardas (manos empatadas)
 Dos cartas del mismo valor de truco (ej. dos 3) empatan: es **parda**.
-- **Parda en la primera:** gana la mano quien gane la segunda. Si la segunda también es parda, define la tercera. Si las tres son pardas, gana el **mano**.
+- **Parda en la primera:** gana la ronda quien gane la segunda. Si la segunda también es parda, define la tercera. Si las tres son pardas, gana el **mano**.
 - **Parda en la segunda o la tercera:** gana quien ganó la primera.
-- Al empardar, el que empardó puede "ir arriba" o seguir; en la siguiente baza empieza el que tiró primero en la parda.
+- Al empardar, el que empardó puede "ir arriba" o seguir; en la siguiente mano empieza el que tiró primero en la parda.
 
 ### Irse al mazo
-En cualquier momento podés tirar las cartas y **irte al mazo**: el rival gana lo que estuviera en juego (1 punto si no había truco, o lo que valía el truco querido). Si te vas en la **primera baza sin que se haya cantado envido**, el rival se lleva **2 puntos** (1 por la mano + 1 por el envido que no se jugó). *Variante regional: algunos lo cobran solo si se va el mano; acordarlo antes.*
+En cualquier momento podés tirar las cartas y **irte al mazo**: el rival gana lo que estuviera en juego (1 punto si no había truco, o lo que valía el truco querido). Si te vas en la **primera mano sin que se haya cantado envido**, el rival se lleva **2 puntos** (1 por la ronda + 1 por el envido que no se jugó). *Variante regional: algunos lo cobran solo si se va el mano; acordarlo antes.*
 
 ## 3. Jerarquía de las cartas (truco)
 
@@ -59,7 +60,7 @@ Cartas del mismo escalón empatan (parda).
 
 ## 4. Envido
 
-Apuesta sobre los **tantos** de tu mano. Se canta **solo en la primera baza**, antes de que el que canta haya tirado su carta (el pie puede cantar después de que tiró el mano). Si alguien canta truco en la primera baza, el rival puede responder "**el envido está primero**" y se resuelve el envido antes.
+Apuesta sobre los **tantos** de tus cartas. Se canta **una sola vez**, **solo en la primera mano**, antes de que el que canta haya tirado su carta (el pie puede cantar después de que tiró el mano). Si alguien canta truco en la primera mano, el rival puede responder "**el envido está primero**" y se resuelve el envido antes.
 
 ### Cómo se cuentan los tantos
 - **Dos cartas del mismo palo:** 20 + el valor de las dos. Las figuras (10, 11, 12) valen **0**. Ej.: 7 y 5 de copa = 32. Máximo: **33** (7 y 6 del mismo palo).
@@ -78,11 +79,11 @@ Apuesta sobre los **tantos** de tu mano. Se canta **solo en la primera baza**, a
 | Falta envido (solo o encima de lo anterior) | lo que le falta al que va ganando para terminar | lo acumulado antes (o 1 si fue directo) |
 
 - **Falta envido:** el que gana se lleva los puntos que le faltan al **equipo que va adelante** para llegar a 30. *Variante común:* si el que va adelante todavía está en las malas (menos de 15), la falta envido **gana la partida entera**. Acordarlo antes.
-- **Cómo se dicen los tantos:** canta primero el mano; los demás dicen su número solo si lo superan, o "**son buenas**" si pierden. Si se pide, hay que **mostrar** los tantos al final de la mano.
+- **Cómo se dicen los tantos:** canta primero el mano; los demás dicen su número solo si lo superan, o "**son buenas**" si pierden. Si se pide, hay que **mostrar** los tantos al final de la ronda.
 
 ## 5. Truco
 
-Apuesta sobre quién gana la mano (las bazas). Se puede cantar en cualquier momento de la mano, en tu turno.
+Apuesta sobre quién gana la ronda (2 de 3 manos). Se puede cantar en cualquier momento de la ronda, en tu turno.
 
 | Canto | Querido | No querido |
 |---|---|---|
@@ -92,11 +93,11 @@ Apuesta sobre quién gana la mano (las bazas). Se puede cantar en cualquier mome
 
 - Ante un canto se responde **"quiero"**, **"no quiero"** o se sube la apuesta.
 - Solo puede subir el equipo que **aceptó** el último canto ("tener el quiero").
-- No querido: la mano termina y el que cantó se lleva los puntos de la columna "no querido".
+- No querido: la ronda termina y el que cantó se lleva los puntos de la columna "no querido".
 
 ## 6. Flor (opcional, se acuerda antes)
 
-Si se juega **con flor**: tener **3 cartas del mismo palo** es flor y **hay que cantarla** en la primera baza (antes o en lugar del envido). La flor anula el envido.
+Si se juega **con flor**: tener **3 cartas del mismo palo** es flor y **hay que cantarla** en la primera mano (antes o en lugar del envido). La flor anula el envido.
 
 | Canto | Querido | No querido |
 |---|---|---|
@@ -115,7 +116,7 @@ Se anota con palitos en **cuadrados de 5** (cuatro lados y la diagonal), o con p
 
 - **2 contra 2 / 3 contra 3:** compañeros sentados alternados. En cada equipo, el **pie** (el último en jugar de su equipo) suele dirigir el juego.
 - **Señas** (solo entre compañeros, sin que vean los rivales): guiño = 3, morro de costado = 1 de espada, ceja levantada = 1 de basto, comisura = 7 de espada, etc. Mentir con las señas vale; que te vean, también.
-- **Pica-pica (6 jugadores):** cuando un equipo pasa los 5 o 10 puntos (según la mesa) y hasta los 25, se alternan manos "redondas" (los 6 juntos) con manos de **mano a mano** contra el rival de enfrente. Cada duelo suma al equipo.
+- **Pica-pica (6 jugadores):** cuando un equipo pasa los 5 o 10 puntos (según la mesa) y hasta los 25, se alternan rondas "redondas" (los 6 juntos) con rondas de **mano a mano** contra el rival de enfrente. Cada duelo suma al equipo.
 
 ## 9. Variantes y reglas opcionales
 
@@ -126,6 +127,8 @@ Se anota con palitos en **cuadrados de 5** (cuatro lados y la diagonal), o con p
 - **Truco a 4 en malas**: algunas mesas no permiten vale cuatro.
 
 ## 10. Decisiones
+
+- **Términos (Santi, 12/12/2026):** cada carta jugada por todos es una **mano** (no "baza"); quien gana 2 de 3 manos gana **el truco**. El reparto completo se llama **ronda**. "Mano" también sigue siendo el jugador que sale primero.
 
 - Se documenta el truco argentino sin muestra y **sin flor** como base, con la flor como opcional, porque es la forma más jugada en casa. **Santi confirmó: sin flor.** *(12/12/2026)*
 

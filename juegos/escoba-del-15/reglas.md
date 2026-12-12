@@ -1,4 +1,5 @@
 # Escoba del 15 — Reglas completas
+<!-- piltrafa: n=07 · mazo=espanola40 · dados=0 · papel=si · jugadores=2-4,6 · acento=#2B4C7E -->
 
 > Juego de levantar cartas de la mesa sumando 15. Clásico de familia con baraja española.
 > Versión 1.0 · 12/12/2026 · Estado: **reglas tradicionales documentadas**

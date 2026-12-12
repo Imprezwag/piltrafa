@@ -1,4 +1,5 @@
 # Póker — Reglas completas
+<!-- piltrafa: n=03 · mazo=poker · dados=0 · papel=opcional · jugadores=2-10 · acento=#1E5A43 -->
 
 > Juego de cartas y apuestas con mazo francés: armás la mejor mano de 5 cartas y apostás para que los demás se retiren o para ganar en la muestra. Base: **Texas Hold'em No Limit** (la versión más jugada hoy), con **Five Card Draw** (póker cerrado, el "de toda la vida") y **Omaha** como variantes.
 > Versión 0.1 · 12/12/2026 · Estado: **borrador**, base Hold'em confirmada por Santi

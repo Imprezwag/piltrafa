@@ -1,4 +1,5 @@
 # Chinchón — Reglas completas
+<!-- piltrafa: n=08 · mazo=espanola40 · dados=0 · papel=si · jugadores=2-6 · acento=#2B4C7E -->
 
 > Juego de combinar cartas (escaleras y piernas) con baraja española, de la familia del rummy y el gin. Robás, descartás y cerrás cuando te queda poco suelto.
 > Versión 1.0 · 12/12/2026 · Estado: **reglas tradicionales + tabla de variantes**

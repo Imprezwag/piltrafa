@@ -1,4 +1,5 @@
 # Desconfío — Reglas completas
+<!-- piltrafa: n=09 · mazo=espanola40 · dados=0 · papel=no · jugadores=3-8 · acento=#2B4C7E -->
 
 > Juego de mentir y descubrir mentiras: tirás cartas boca abajo diciendo qué son, y cualquiera puede gritar "¡Desconfío!". Gana el que se queda sin cartas. Misma familia que el *Cheat* / *Mentiroso*.
 > Versión 1.0 · 12/12/2026 · Estado: **variante de Santi confirmada (canto libre)**

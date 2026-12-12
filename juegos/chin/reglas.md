@@ -1,4 +1,5 @@
 # Chin — Reglas completas
+<!-- piltrafa: n=11 · mazo=espanola40 · dados=0 · papel=no · jugadores=2 · acento=#2B4C7E -->
 
 > Juego de velocidad para dos, sin turnos: los dos tiran a la vez sobre dos pilas compartidas cartas un número arriba o abajo. Cuando las dos pilas muestran el mismo número, el primero que canta "¡Chin!" le manda todo el pozo al rival. De la familia del *Speed* / *Spit*; difundido en Uruguay y Argentina (también "chi", "chip" o "chis").
 > Versión 1.0 · 12/12/2026 · Estado: **ajustado a cómo lo juega Santi, en prueba de mesa**

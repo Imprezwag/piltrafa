@@ -1,4 +1,5 @@
 # Dash — Reglas completas
+<!-- piltrafa: n=02 · mazo=espanola40|poker|propio · dados=0 · papel=si · jugadores=2-6 · acento=#1C2233 -->
 
 > Juego de cartas de memoria y descarte: tenés 4 cartas boca abajo, solo conocés 2, y gana quien termina con la suma más baja. Es la versión con baraja española que Santi jugaba como "Dash"; pertenece a la familia de *Amnesia*, *Cabo*, *Cambio* y el *Golf* de cartas.
 > Versión 1.0 · 12/12/2026 · Estado: **variante confirmada (Amnesia), en prueba de mesa**
