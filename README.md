@@ -11,9 +11,10 @@ Todo sale bajo el sello editorial **Piltrafa**: sello común, cada juego con su 
 | 🂠 **Baraja española de 40** | [Truco](juegos/truco/reglas.md) · [Escoba del 15](juegos/escoba-del-15/reglas.md) · [Desconfío](juegos/desconfio/reglas.md) · [Chin](juegos/chin/reglas.md) · [Bazas](juegos/bazas/reglas.md) · [Jodete](juegos/jodete/reglas.md) (sin comodín) |
 | 🂠 **Baraja española de 50** (con comodines) | [Dash](juegos/dash/reglas.md) · [Chinchón](juegos/chinchon/reglas.md) · [Jodete](juegos/jodete/reglas.md) · más todos los de 40 sacando 8, 9 y comodines |
 | 🂡 **Mazo de póker** | [Póker](juegos/poker/reglas.md) · [Dash](juegos/dash/reglas.md) (adaptado) |
+| 🂡🂡 **Dos mazos de póker** (con comodines) | [Loba](juegos/loba/reglas.md) · [Canasta](juegos/canasta/reglas.md) · [Karioka](juegos/karioka/reglas.md) (con 2 jugadores alcanza uno) |
 | 🎲 **5 dados d6** | [Generala](juegos/generala/reglas.md) · [Diez mil](juegos/diez-mil/reglas.md) |
 | 🎲 **6 dados d6** (mejor de colores) | [Dados de Taberna](juegos/dados-de-taberna/reglas.md) |
-| ✏️ **Papel y lapicera** | Necesario para anotar en: Dados de Taberna, Dash, Generala, Diez mil, Truco, Escoba, Chinchón, Bazas. **No hace falta** en Desconfío ni Chin. |
+| ✏️ **Papel y lapicera** | Necesario para anotar en: Dados de Taberna, Dash, Generala, Diez mil, Truco, Escoba, Chinchón, Bazas, Karioka, Canasta, Loba. **No hace falta** en Desconfío ni Chin. |
 | 🖨️ **Impresora** | [Mazo de reglas de la baraja española](juegos/mazo-reglas-espanola/README.md) (Truco, Escoba, Chinchón y más en tarjetas), mazo propio de Dash, tarjetas de Dados de Taberna, tarjetas de Póker (ver `imprimibles/` de cada juego) |
 
 ## Todos los juegos
@@ -32,6 +33,9 @@ Todo sale bajo el sello editorial **Piltrafa**: sello común, cada juego con su 
 | 10 | [Jodete](juegos/jodete/reglas.md) | Española 50 (o 40) | 2–6 | 30–45 min | — |
 | 11 | [Chin](juegos/chin/reglas.md) | Española 40 o 50 | 2 | 3–10 min | — |
 | 12 | [Bazas](juegos/bazas/reglas.md) | Española 40 · papel y lapicera | 2–10 | 20–40 min | — |
+| 13 | [Karioka](juegos/karioka/reglas.md) | Póker (1 mazo cada 2–3 jugadores) con comodines · papel y lapicera | 2–8 | 60–90 min | — |
+| 14 | [Canasta](juegos/canasta/reglas.md) | 2 mazos de póker + 4 comodines · papel y lapicera | 4 en parejas (2–6) | 60–120 min | — |
+| 15 | [Loba](juegos/loba/reglas.md) | 2 mazos de póker + 4 comodines · papel y lapicera | 2–5 (6) | 30–60 min | — |
 
 Índice detallado (estado de cada juego, accesorios impresos en 3D): [`juegos/README.md`](juegos/README.md).
 

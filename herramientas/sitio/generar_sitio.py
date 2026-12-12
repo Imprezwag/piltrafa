@@ -32,7 +32,7 @@ SITIO = re.search(r'INDICE_URL\s*=\s*"([^"]+)"', open(os.path.join(ESTILO, "esti
 GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
 COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
-ORDEN = ["truco", "generala", "chinchon", "escoba-del-15", "poker", "jodete", "desconfio", "diez-mil",
+ORDEN = ["truco", "generala", "chinchon", "loba", "karioka", "canasta", "escoba-del-15", "poker", "jodete", "desconfio", "diez-mil",
          "chin", "bazas", "dash", "dados-de-taberna"]
 
 
