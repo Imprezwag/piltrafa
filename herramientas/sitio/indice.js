@@ -186,6 +186,20 @@
     else if (b.dataset.verTodos !== undefined) { e.preventDefault(); $("#todos").scrollIntoView({ behavior: "smooth" }); }
   });
 
+  // Instalar como app: Android muestra el botón; en iPhone se explica cómo.
+  let aviso = null;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const caja = $("#instalar");
+  addEventListener("beforeinstallprompt", ev => {
+    ev.preventDefault(); aviso = ev;
+    caja.innerHTML = `<button class="grande sec" data-instalar>📲 Instalar Piltrafa en el celu</button>`; caja.hidden = false;
+    caja.querySelector("[data-instalar]").onclick = async () => { aviso.prompt(); await aviso.userChoice; caja.hidden = true; };
+  });
+  if (ios && !standalone) {
+    caja.innerHTML = `<p class="tip">📲 Para tenerla como app: tocá <b>Compartir</b> y después <b>Agregar a inicio</b>.</p>`; caja.hidden = false;
+  }
+
   todos();
   if (location.hash.includes("m=") && completo()) resultados();
   else if (completo()) {
