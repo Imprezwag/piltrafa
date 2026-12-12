@@ -161,3 +161,7 @@ hojas = [E.pliego(frentes, "Póker · reglas"), E.pliego_dorsos(TEMA, 9),
          E.pliego(ayudas, "Póker · ranking de manos, una por jugador"), E.pliego_dorsos(TEMA, 9)]
 E.guardar(E.documento(TEMA, hojas, CSS), os.path.join(AQUI, "poker-imprimibles.html"))
 E.guardar(E.documento(TEMA, [E.sueltas(frentes + [E.dorso(TEMA)])], CSS), os.path.join(AQUI, "poker-sueltas.html"))
+
+# Imprenta: sangrado 3 mm, carta a carta + pliegos A3 (ver juegos/_estilo/GUIA.md §6c y ../imprenta/README.md)
+print(E.exportar_imprenta(TEMA, frentes + ayudas[:1], E.dorso(TEMA, sangrado=True), CSS,
+                          os.path.join(AQUI, "..", "imprenta"), "poker-imprenta", titulo="Póker · Piltrafa Nº 03"))

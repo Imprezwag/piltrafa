@@ -17,11 +17,13 @@ KW = dict(acento=ACENTO, acento2="#B23A2E", fuente_titulo="'Fraunces', serif",
           fuente_texto="'Inter', sans-serif", fuentes=["inter"], formato="poker")
 
 MAZO = E.tema("mazo", "Baraja española", 0, **KW)          # portada, índice y ayudas comunes
-JUEGOS = {  # clave: (nombre, Nº de colección del índice)
-    "truco": ("Truco", 6), "escoba": ("Escoba del 15", 7), "chinchon": ("Chinchón", 8),
-    "desconfio": ("Desconfío", 9), "jodete": ("Jodete", 10), "chin": ("Chin", 11), "bazas": ("Bazas", 12),
+# Cada juego tiene su color en el frente (cinta, títulos) para separarlos de un vistazo; el dorso es uno solo.
+JUEGOS = {  # clave: (nombre, Nº de colección del índice, acento)
+    "truco": ("Truco", 6, "#2B4C7E"), "escoba": ("Escoba del 15", 7, "#5C6B1A"), "chinchon": ("Chinchón", 8, "#5E3A78"),
+    "desconfio": ("Desconfío", 9, "#3E4A55"), "jodete": ("Jodete", 10, "#A0481A"), "chin": ("Chin", 11, "#1F6A78"),
+    "bazas": ("Bazas", 12, "#7A3E5C"),
 }
-T = {k: E.tema(k, n, num, **KW) for k, (n, num) in JUEGOS.items()}
+T = {k: E.tema(k, n, num, **dict(KW, acento=ac)) for k, (n, num, ac) in JUEGOS.items()}
 
 
 # ------------------------------------------------------------------ ayudas
@@ -73,7 +75,7 @@ def add(t, rotulo, cuerpo): CARTAS.append((t, rotulo, cuerpo))
 
 # ---- Mazo: portada e índice
 add(MAZO, "Portada",
-    '<div class="mz-sello">' + E.sello(20, E.TINTA, E.PAPEL, uid="mz") + '</div>'
+    '<div class="mz-sello">' + E.sello(16, E.TINTA, E.PAPEL, uid="mz") + '</div>'
     + '<div class="t-t portada c">Juegos con<br>baraja española</div>'
     + '<div class="t-sub c">mazo de reglas · 7 juegos</div>'
     + caja('Guardalo en la caja con un <b>mazo español</b>. Cada juego tiene su portada con lo que hace falta; '
@@ -92,28 +94,28 @@ add(MAZO, "Índice",
 add(MAZO, "Ayuda", c_jerarquia())
 
 # ---- Truco (Nº 06)
-add(T["truco"], "Portada", portada("truco", "bazas y apuestas · sin flor",
+add(T["truco"], "Portada", portada("truco", "manos y apuestas · sin flor",
     [("jugadores", "2, 4 o 6"), ("duracion", "20–40′ a 30"), ("naipes", "Española 40"), ("lapiz", "Lápiz o porotos")],
-    "Ganá <b>2 de 3 bazas</b> y apostá con <b>envido</b> y <b>truco</b>. Gana quien llega a <b>30</b> (15 malas + 15 buenas) o a 15."))
+    "Ganá <b>2 de 3 manos</b> y apostá con <b>envido</b> y <b>truco</b>. Gana quien llega a <b>30</b> (15 malas + 15 buenas) o a 15."))
 
-add(T["truco"], "Reglas", E.titulo("Reparto y bazas")
+add(T["truco"], "Reglas", E.titulo("Reparto y manos")
     + pasos("<b>3 cartas</b> a cada uno, hacia la derecha. El de la derecha del que da es <b>mano</b>: sale primero y gana los empates.",
-            "Cada baza: una carta cada uno; gana la más alta (ver <b>jerarquía</b>). El que gana sale en la siguiente.",
-            "Gana la mano quien gana <b>2 bazas</b>: 1 punto si no se cantó truco.")
+            "Se juega <b>una carta por vez</b>: cada vuelta es una <b>mano</b> y la gana la carta más alta (ver <b>jerarquía</b>). El que gana sale en la siguiente.",
+            "Gana <b>el truco</b> quien gana <b>2 de 3 manos</b>: 1 punto si no se cantó truco.")
     + caja("<b>Parda en la 1ª:</b> define la 2ª (y si no, la 3ª; si todo es parda, gana el mano). <b>Parda en la 2ª o 3ª:</b> gana quien ganó la 1ª."))
 
 add(T["truco"], "Reglas", E.titulo("Irse al mazo", "y equipos")
     + lista("En cualquier momento podés <b>irte al mazo</b>: el rival gana lo que estaba en juego.",
-            "Si te vas en la <b>1ª baza sin envido cantado</b>, el rival suma <b>2</b>.",
+            "Si te vas en la <b>1ª mano sin envido cantado</b>, el rival suma <b>2</b>.",
             "<b>Equipos</b> (2 vs 2 o 3 vs 3) sentados alternados. El último de cada equipo es el <b>pie</b> y dirige.",
             "<b>Señas</b> entre compañeros: guiño = un 3, morro = 1 de espada, cejas = 1 de basto… Si te ven, las usan.",
-            "<b>Pica-pica</b> (6): en la mitad de la partida se alternan manos de a 6 con duelos mano a mano."))
+            "<b>Pica-pica</b> (6): en la mitad de la partida se alternan rondas de a 6 con duelos mano a mano."))
 
 add(T["truco"], "Envido", E.titulo("Envido: los tantos")
     + lista("<b>Dos del mismo palo:</b> 20 + sus valores. Las figuras valen 0. Máximo: <b>33</b> (7 y 6).",
             "<b>Tres del mismo palo:</b> las dos más altas.",
             "<b>Ninguna del mismo palo:</b> vale la carta más alta (figuras 0).")
-    + caja("Se canta solo en la <b>1ª baza</b>. Si cantan truco, podés contestar <b>«el envido está primero»</b>.")
+    + caja("Se canta <b>una vez</b>, solo en la <b>1ª mano</b>. Si cantan truco, podés contestar <b>«el envido está primero»</b>.")
     + lista("Canta los tantos primero el mano; los demás dicen el suyo solo si ganan, o <b>«son buenas»</b>.",
             "<b>Empate:</b> gana el mano. Si te lo piden, mostrás los tantos al final."))
 
@@ -126,10 +128,10 @@ add(T["truco"], "Puntos", E.titulo("Envido: puntos")
 
 add(T["truco"], "Puntos", E.titulo("Truco: puntos")
     + tabla([("Truco", "2", "1"), ("Retruco", "3", "2"), ("Vale cuatro", "4", "3")], cab=("Canto", "Quiero", "No"), clase="t3")
-    + lista("Se canta en cualquier momento de la mano, en tu turno.",
+    + lista("Se canta en cualquier momento de la ronda, en tu turno.",
             "Se contesta <b>quiero</b>, <b>no quiero</b> o se sube.",
             "Solo sube el que <b>aceptó</b> el último canto (tiene el quiero).",
-            "No querido: termina la mano y el que cantó cobra.")
+            "No querido: termina la ronda y el que cantó cobra.")
     + nota("Flor: no se juega (opcional, ver reglas completas)."))
 
 add(T["truco"], "Ayuda", E.titulo("Anotar", "cuadrados de 5")
@@ -287,6 +289,7 @@ def numerar(cartas):
     for t, *_ in cartas: tot[t["clave"]] = tot.get(t["clave"], 0) + 1
     for t, rot, cuerpo in cartas:
         idx[t["clave"]] = idx.get(t["clave"], 0) + 1
+        rot = rot if t is MAZO else f'{t["nombre"]} · {rot}'
         html = E.carta(t, cuerpo, rot, idx[t["clave"]], tot[t["clave"]], clase="c-" + t["clave"])
         if t is MAZO: html = html.replace("Nº 00", "Reglas")
         out.append(html)
@@ -340,3 +343,8 @@ SUELTAS_CSS = "@page { size: 63mm 88mm; margin: 0; } html, body { background: #f
 sueltas = E.sueltas(frentes + [E.dorso(MAZO).replace("Nº 00", "Reglas")])
 E.guardar(E.documento(temas, [sueltas], CSS + SUELTAS_CSS, "Mazo de reglas · baraja española · sueltas"), os.path.join(AQUI, SALIDA + "-sueltas.html"))
 print(len(frentes), "tarjetas")
+
+# Imprenta: sangrado 3 mm, carta a carta + pliegos A3 (ver juegos/_estilo/GUIA.md §6c y ../imprenta/README.md)
+print(E.exportar_imprenta(temas, frentes, E.dorso(MAZO, sangrado=True).replace("Nº 00", "Reglas"), CSS,
+                          os.path.join(AQUI, "..", "imprenta"), "mazo-reglas-espanola-imprenta",
+                          titulo="Mazo de reglas · baraja española · Piltrafa"))

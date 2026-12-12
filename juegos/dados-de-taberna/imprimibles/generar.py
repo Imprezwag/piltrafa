@@ -1,5 +1,6 @@
 # Generador de imprimibles: Dados de Taberna
-# Uso: python3 generar.py <salida.html> [fonts-inline.css]
+# Uso: python3 generar.py <salida.html> [fonts-inline.css] [imprenta]
+#   imprenta: además arma ../imprenta/ (sangrado 3 mm, carta a carta y pliegos A3).
 # Tarjetas de póker 63x88 mm, 9 por A4 con marcas de corte.
 import sys, html
 
@@ -373,6 +374,22 @@ p, li, td {{ font-size: 8.4pt; line-height: 1.18; }}
 .ptip {{ font-size: 9pt; font-style: italic; text-align: center; margin: 3mm 0 2.5mm; }}
 .prem {{ font-size: 9pt; text-align: center; border: .3mm solid #8a6a44; border-radius: 1.2mm; padding: 2mm 3mm; background: rgba(255,250,235,.7); line-height: 1.3; }}
 """
+
+
+# ---------- imprenta: sangrado 3 mm, carta a carta + pliegos A3 (juegos/_estilo/estilo.py) ----------
+# Sin sombras con desenfoque: Chrome las convierte en imagen y en imprenta conviene que todo sea vectorial.
+CSS_IMPRENTA = ".big .die { filter: none !important; }"
+
+def _imprenta(nombre, frentes, titulo):
+    import os
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(aqui, "..", "..", "_estilo"))
+    import estilo as E
+    cabeza = f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>{titulo}</title><style>{CSS}{CSS_IMPRENTA}</style></head>'
+    print(E.imprenta_desde_html(cabeza, frentes, dorso(), os.path.join(aqui, "..", "imprenta"), nombre, titulo=titulo))
+
+if len(sys.argv) > 3 and sys.argv[3] == "imprenta":
+    _imprenta("dados-de-taberna-imprenta", reglas + dados, "Dados de Taberna · Piltrafa Nº 01")
 
 htmlout = (
     '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Dados de Taberna · Imprimibles</title>'

@@ -52,6 +52,8 @@ def guardar(m, nombre):
     m.export(os.path.join(STL, nombre)); print('  ', nombre, [round(x, 1) for x in m.extents])
 
 
+subprocess.run(['python3', os.path.join(AQUI, 'qr_a_scad.py'), os.path.join(AQUI, 'qr_indice.scad')], check=True)
+
 for modelo in ['completa', 'bolsillo']:
     print(modelo)
     t = lambda p: scad('caja-anotador.scad', os.path.join(TMP, f'{modelo}-{p}.stl'), modelo=modelo, parte=p)
@@ -85,3 +87,4 @@ vista('caja-anotador.scad', 'bolsillo-armada.png', '35,52,10,52,0,25,230', model
 vista('dadito-clic.scad', 'dadito-armado.png', '12.5,12.5,12.5,60,0,35,95', parte='armado')
 vista('dadito-clic.scad', 'dadito-cuerpo.png', '12.5,12.5,12.5,40,0,30,95', parte='cuerpo')
 vista('dadito-clic.scad', 'dadito-tecla.png', '10,10,3,180,0,0,60', parte='tecla')
+vista('dadito-clic.scad', 'dadito-qr.png', '12.5,12.5,0,180,0,0,60', parte='cuerpo')

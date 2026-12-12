@@ -2,6 +2,7 @@
 # Uso: python3 generar.py <salida.html> [fonts-dash.css] [ayudas|mazo]
 #   ayudas (por defecto): tarjetas de reglas, especiales, ayudas, dorsos y planilla.
 #   mazo: las 50 cartas del mazo propio de Dash + 4 ayudas rápidas, y dorsos.
+#   imprenta: arma ../imprenta/ (ayudas y mazo con sangrado 3 mm, carta a carta y pliegos A3). La salida html no se usa.
 # Tarjetas de póker 63x88 mm, 9 por A4 con marcas de corte + dorsos + planilla A4.
 # Los colores y tipografías están arriba (TOKENS) para poder cambiarlos por el estilo común de juegos/_estilo/.
 import sys
@@ -546,6 +547,21 @@ svg {{ display: block; }}
 
 reglas = [t_portada(), t_preparacion(), t_turno(), t_cortar(), t_valores(), t_especiales(), t_dash(), t_castigos(), t_fin()]
 hoja2 = [t_especial(e) for e in ESPECIALES] + [t_poker()] + [t_ayuda() for _ in range(3)]
+
+
+# ---------- imprenta: sangrado 3 mm, carta a carta + pliegos A3 (juegos/_estilo/estilo.py) ----------
+def _imprenta(nombre, frentes, titulo):
+    import os
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(aqui, "..", "..", "_estilo"))
+    import estilo as E
+    cabeza = f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>{titulo}</title><style>{CSS}</style></head>'
+    print(E.imprenta_desde_html(cabeza, frentes, dorso(), os.path.join(aqui, "..", "imprenta"), nombre, titulo=titulo))
+
+if MODO == "imprenta":
+    _imprenta("dash-ayudas-imprenta", reglas + hoja2, "Dash · reglas y ayudas · Piltrafa Nº 02")
+    _imprenta("dash-mazo-imprenta", mazo() + [t_ayuda() for _ in range(4)], "Dash · mazo de 50 + 4 ayudas · Piltrafa Nº 02")
+    sys.exit()
 
 if MODO == "mazo":
     cartas = mazo() + [t_ayuda() for _ in range(4)]

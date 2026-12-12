@@ -82,6 +82,14 @@ La **ficha** de la portada siempre muestra: jugadores · duración · qué mazo 
 - `E.sueltas(cartas)`: una tarjeta por página, del tamaño del naipe. **Para importar a Canva** y retocar (Canva → Crear → Importar archivo → PDF; el texto queda editable).
 - `E.guardar(html, "salida.html")` escribe HTML + PDF con Chrome headless.
 
+## 6c. Imprenta (sangrado)
+
+- Versión para imprenta en `juegos/<juego>/imprenta/`: `…-carta-a-carta.pdf` (frente, dorso, frente, dorso…, 69 × 94 mm con 3 mm de sangrado, TrimBox/BleedBox) y `…-pliegos-A3.pdf` (16 por A3, marcas de corte, dorsos espejados). Specs y qué preguntar: [`../_imprenta/README.md`](../_imprenta/README.md).
+- Juegos con este módulo: `E.exportar_imprenta(temas, frentes, E.dorso(t, sangrado=True), css, carpeta, nombre)`. Juegos con CSS propio: `E.imprenta_desde_html(cabeza, frentes, dorso, carpeta, nombre)`. Ambas terminan en `E.imprenta(frentes_pdf, dorsos_pdf, salida)`, que trabaja sobre cualquier PDF de una tarjeta por página.
+- El sangrado se fabrica estirando el último 0,25 mm de cada borde (sigue siendo vectorial). `E.dorso(t, sangrado=True)` dibuja el mantel hasta el borde del sangrado.
+- Diseño: nada importante a menos de 3 mm del corte (`SEGURIDAD`). Fondos, cintas y bandas sí llegan al borde.
+- Color en RGB: la imprenta convierte a CMYK con su perfil (acá no hay perfil ni Ghostscript para hacerlo con fidelidad).
+
 ## 6b. QR al índice
 
 - **Toda tarjeta de portada y la última tarjeta de reglas de cada juego llevan `E.indice()`**: QR de 12–13 mm + "Más juegos y reglas" + marca + link corto. Así desde cualquier juego se llega a las demás reglas.
@@ -105,6 +113,8 @@ La **ficha** de la portada siempre muestra: jugadores · duración · qué mazo 
 - No usar la generación con IA de Canva para importar: rediseña las tarjetas (probado el 12/12). Se importa el PDF tal cual.
 
 ## Decisiones
+
+- **12/12 (Claude, hilo imprenta):** sangrado 3 mm, margen de seguridad 3 mm, carta a carta + pliego A3, RGB para que convierta la imprenta. Supuestos hasta que Santi elija imprenta. En imprenta el dorso pierde el filete blanco de 3 mm (en casa sirve para disimular el desfasaje; en imprenta el registro es preciso).
 
 - **12/12 (Santi):** todas las reglas llevan QR y link al índice del repo para acceder a las otras reglas.
 
