@@ -81,6 +81,9 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: #1F1
 .dorso .d-n { font: 700 6pt 'Archivo Narrow'; letter-spacing: .2em; background: var(--acento); padding: .3mm 1.6mm; }
 .dorso.ahorro .d-in { background: #fff; border: .5mm solid var(--acento); color: var(--acento); }
 .dorso.ahorro .d-j, .dorso.ahorro .d-n { background: #fff; }
+/* imprenta: el mantel llega al borde del sangrado (sin papel blanco) */
+.dorso.sangra { width: calc(var(--cw) + 6mm); height: calc(var(--ch) + 6mm); padding: 0; outline: none; }
+.dorso.sangra .d-in { border-radius: 0; }
 
 /* ---- planilla ---- */
 .planilla .p-in { position: absolute; inset: 12mm; display: flex; flex-direction: column; gap: 5mm; color: var(--tinta); font-family: var(--f-texto); }

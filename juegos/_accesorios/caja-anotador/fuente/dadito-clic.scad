@@ -9,6 +9,8 @@
 //  openscad -D 'parte="cuerpo"' -o dadito-cuerpo.stl dadito-clic.scad
 // =====================================================================
 
+include <qr_indice.scad>   // QR al índice (generado por qr_a_scad.py desde estilo.py)
+
 parte = "armado";
 
 D      = 25;     // lado del dado
@@ -32,6 +34,8 @@ cruz_a     = 1.35;   //                    ancho de cada brazo (1,3-1,4)
 cruz_prof  = 3.8;
 hundida    = 0.8;    // la tecla queda 0,8 mm por debajo del borde
 
+qr_lado = 18;    // lado del QR en la base (29 módulos → 0,62 mm cada uno; la cara plana mide 18,6)
+qr_prof = 0.6;   // grabado: 3 capas de 0,2 → cambio de color en z = 0,6
 pip_d   = 4.4;
 pip_pro = 0.9;
 $fn = 48;
@@ -65,14 +69,14 @@ module cuerpo() {
         translate([(D - mx_corte)/2, (D - mx_corte)/2, placa_top - mx_placa - 1]) cube([mx_corte, mx_corte, mx_placa + 2]);
         // lugar del cuerpo del switch y las pestañas
         translate([(D - mx_hueco)/2, (D - mx_hueco)/2, piso]) cube([mx_hueco, mx_hueco, placa_top - mx_placa - piso]);
-        // caras: abajo 4 (opuesta al 3), costados 1-2-6-5
-        translate([D/2, D/2, 0]) rotate([180, 0, 0]) cara(4);
+        // base: QR al índice de Piltrafa (en el lugar del 4), espejado porque se mira desde abajo
+        translate([D/2 + qr_lado/2, D/2 - qr_lado/2, -1]) mirror([1, 0, 0])
+            linear_extrude(qr_prof + 1) scale(qr_lado / QR_N) qr_indice();
+        // costados 1-2-6-5
         translate([D/2, 0, D*0.45]) rotate([90, 0, 0]) cara(1, D*0.8);
         translate([D, D/2, D*0.45]) rotate([0, 90, 0]) rotate([0, 0, 90]) cara(2, D*0.8);
         translate([D/2, D, D*0.45]) rotate([-90, 0, 0]) cara(6, D*0.8);
         translate([0, D/2, D*0.45]) rotate([0, -90, 0]) rotate([0, 0, 90]) cara(5, D*0.8);
-        // ventanita para sacar el switch con una uña o pinza (abajo)
-        translate([D/2, D/2, -1]) cylinder(d=5, h=piso + 2);
     }
 }
 

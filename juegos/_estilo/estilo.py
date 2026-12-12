@@ -218,14 +218,15 @@ def carta(t, cuerpo, rotulo="", n=None, total=None, clase="", pie_texto=None, si
     return (f'<div class="carta frente j-{t["clave"]} {clase}" style="{_vars(t)}">{c}'
             f'<div class="cuerpo">{cuerpo}</div>{pie(t, n, total, pie_texto)}</div>')
 
-def dorso(t, ahorro=False):
+def dorso(t, ahorro=False, sangrado=False):
     """Dorso común: mantel a cuadros del color del juego + sello + nombre y Nº. Margen de 3 mm de papel
     para que un desfasaje del doble faz no se note."""
     if ahorro:
         return (f'<div class="carta dorso ahorro j-{t["clave"]}" style="{_vars(t)}"><div class="d-in">'
                 f'{sello(22, t["acento"], "#FFFFFF", uid="d" + t["clave"] + "h")}'
                 f'<div class="d-j">{t["nombre"]}</div><div class="d-n">Nº {t["numero"]:02d}</div></div></div>')
-    return (f'<div class="carta dorso j-{t["clave"]}" style="{_vars(t)}"><div class="d-in">'
+    extra = " sangra" if sangrado else ""
+    return (f'<div class="carta dorso{extra} j-{t["clave"]}" style="{_vars(t)}"><div class="d-in">'
             f'{sello(24, t["tinta"], PAPEL, uid="d" + t["clave"])}'
             f'<div class="d-j">{t["nombre"]}</div><div class="d-n">Nº {t["numero"]:02d}</div></div></div>')
 
@@ -339,6 +340,9 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: %(TI
 .dorso .d-n { font: 700 6pt 'Archivo Narrow'; letter-spacing: .2em; background: var(--acento); padding: .3mm 1.6mm; }
 .dorso.ahorro .d-in { background: #fff; border: .5mm solid var(--acento); color: var(--acento); }
 .dorso.ahorro .d-j, .dorso.ahorro .d-n { background: #fff; }
+/* imprenta: el mantel llega al borde del sangrado (sin papel blanco) */
+.dorso.sangra { width: calc(var(--cw) + 6mm); height: calc(var(--ch) + 6mm); padding: 0; outline: none; }
+.dorso.sangra .d-in { border-radius: 0; }
 
 /* ---- planilla ---- */
 .planilla .p-in { position: absolute; inset: 12mm; display: flex; flex-direction: column; gap: 5mm; color: var(--tinta); font-family: var(--f-texto); }
@@ -377,3 +381,147 @@ def guardar(html_txt, salida_html, pdf=True, chrome="google-chrome"):
                         f"--print-to-pdf={os.path.abspath(salida_pdf)}", "file://" + os.path.abspath(salida_html)],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return salida_pdf
+
+
+# ------------------------------------------------------------------ imprenta (sangrado + pliegos)
+# Versión para mandar a una imprenta: cada tarjeta con 3 mm de sangrado, una página por cara
+# (frente, dorso, frente, dorso…) y pliegos A3 imponibles con marcas de corte. Ver GUIA.md §6c.
+# Requiere `pip install pikepdf`. Trabaja sobre PDF, así que sirve también para generadores que no usan
+# este módulo (Taberna, Dash): basta con que exporten una tarjeta por página del tamaño del naipe.
+SANGRADO = 3        # mm por lado
+SEGURIDAD = 3       # mm: margen interior donde no conviene poner texto
+_PT = 72 / 25.4     # puntos por mm
+_BORDE = .25        # mm del borde de la tarjeta que se estira para fabricar el sangrado
+
+def sueltas_imprenta(cartas, formato="poker", ya_con_sangrado=False):
+    """Como sueltas(), sin márgenes ni contornos. Con ya_con_sangrado=True la página mide naipe + 6 mm
+    (para piezas que se dibujan con su propio sangrado, como dorso(t, sangrado=True))."""
+    cw, ch = FORMATOS[formato]
+    if ya_con_sangrado: cw, ch = cw + 2 * SANGRADO, ch + 2 * SANGRADO
+    # La página es 2 mm más grande que la pieza: Chrome redondea el tamaño de página (±0,2 mm) y así nada
+    # queda cortado. imprenta() toma la pieza desde la esquina superior izquierda con su medida nominal.
+    pagina = (f'<style>@page {{ size: {cw + 2}mm {ch + 2}mm; margin: 0; }} html, body {{ background: #fff !important; }}'
+              f' .suelta {{ position: relative; margin: 0 !important; page-break-after: always; overflow: hidden; }}'
+              f' .carta, .card {{ outline: none !important; }}</style>')
+    return pagina + "".join(f'<section class="suelta" style="width:{cw}mm;height:{ch}mm">{c}</section>' for c in cartas)
+
+def _pdf_de_html(html_txt, ruta_pdf, chrome="google-chrome"):
+    tmp = re.sub(r"\.pdf$", "", ruta_pdf) + ".html"
+    guardar(html_txt, tmp, pdf=True, chrome=chrome)
+    os.remove(tmp)
+    return ruta_pdf
+
+def _con_sangrado(pdf_out, pagina_src, formato):
+    """Página nueva de naipe + sangrado. Si la fuente mide solo el naipe, el sangrado se fabrica estirando
+    los últimos 0,25 mm de cada borde (vectorial: el fondo, la cinta y las bandas siguen hasta el corte)."""
+    import pikepdf
+    cw, ch = (v * _PT for v in FORMATOS[formato]); b = SANGRADO * _PT
+    x0, y0, x1, y1 = (float(v) for v in pagina_src.mediabox)
+    W, H = cw + 2 * b, ch + 2 * b
+    # la pieza está arriba a la izquierda; la página puede ser exacta o un poco más grande (sueltas_imprenta)
+    w, h = (W, H) if (x1 - x0) > cw + 4 * _PT else (cw, ch)
+    if (x1 - x0) < w - 1 or (y1 - y0) < h - 1:
+        raise ValueError(f"página de {(x1 - x0) / _PT:.1f}×{(y1 - y0) / _PT:.1f} mm: se esperaba {FORMATOS[formato]} mm")
+    y0 = y1 - h; x1 = x0 + w
+    fx = pdf_out.copy_foreign(pikepdf.Page(pagina_src).as_form_xobject())
+    ops = []
+    def dibujar(a, d, e, f, clip):
+        cx, cy, cwid, chei = clip
+        ops.append(f"q {cx:.3f} {cy:.3f} {cwid:.3f} {chei:.3f} re W n {a:.6f} 0 0 {d:.6f} {e:.4f} {f:.4f} cm /F Do Q")
+    if w == W:                                        # ya trae sangrado
+        dibujar(1, 1, -x0, -y0, (0, 0, W, H))
+    else:
+        # d: los últimos 0,2 mm que dibuja Chrome pueden salir con un filete claro (redondeo a píxel): se tapan.
+        e, d, s = _BORDE * _PT, .2 * _PT, .3 * _PT     # e: franja que se estira · s: solapamiento entre piezas
+        k = (b + d) / e
+        cols = [(k, -(x0 + d) * k, 0, b + d + s), (1, b - x0, b, w), (k, b + w - d - (x1 - d - e) * k, b + w - d - s, b + d + s)]
+        filas = [(k, -(y0 + d) * k, 0, b + d + s), (1, b - y0, b, h), (k, b + h - d - (y1 - d - e) * k, b + h - d - s, b + d + s)]
+        for j, (sy, ty, cy, hh) in enumerate(filas):
+            for i, (sx, tx, cx, ww) in enumerate(cols):
+                if i == 1 and j == 1: continue
+                dibujar(sx, sy, tx, ty, (cx, cy, ww, hh))
+        dibujar(1, 1, b - x0, b - y0, (b + d, b + d, w - 2 * d, h - 2 * d))
+    pag = pikepdf.Dictionary(Type=pikepdf.Name.Page, MediaBox=[0, 0, W, H], BleedBox=[0, 0, W, H],
+                             TrimBox=[b, b, b + cw, b + ch], CropBox=[0, 0, W, H],
+                             Resources=pikepdf.Dictionary(XObject=pikepdf.Dictionary(F=fx)),
+                             Contents=pdf_out.make_stream("\n".join(ops).encode()))
+    pdf_out.pages.append(pikepdf.Page(pag))
+
+def _marcas(x_cortes, y_cortes, gx0, gy0, gx1, gy1):
+    """Marcas de corte fuera de la grilla (5 mm, a 2 mm del sangrado), en negro 100 % K."""
+    L, g = 5 * _PT, 2 * _PT
+    o = ["q 0 0 0 1 K 0.25 w"]
+    for x in x_cortes:
+        o += [f"{x:.3f} {gy1 + g:.3f} m {x:.3f} {gy1 + g + L:.3f} l S", f"{x:.3f} {gy0 - g:.3f} m {x:.3f} {gy0 - g - L:.3f} l S"]
+    for y in y_cortes:
+        o += [f"{gx0 - g:.3f} {y:.3f} m {gx0 - g - L:.3f} {y:.3f} l S", f"{gx1 + g:.3f} {y:.3f} m {gx1 + g + L:.3f} {y:.3f} l S"]
+    return o + ["Q"]
+
+def imprenta(frentes_pdf, dorsos_pdf, salida, formato="poker", pliego="A3", titulo=""):
+    """Arma la versión de imprenta a partir de PDFs de una tarjeta por página.
+    frentes_pdf: frentes (tamaño naipe o ya con sangrado). dorsos_pdf: 1 página (dorso común) o una por frente.
+    Escribe <salida>-carta-a-carta.pdf (F1, D1, F2, D2…, con TrimBox/BleedBox) y
+    <salida>-pliegos-<pliego>.pdf (frentes y dorsos impuestos, dorsos espejados para girar por el borde largo)."""
+    import pikepdf
+    src_f = pikepdf.open(frentes_pdf); src_d = pikepdf.open(dorsos_pdf)
+    nf, nd = len(src_f.pages), len(src_d.pages)
+    if nd not in (1, nf): raise ValueError("dorsos: 1 página o una por frente")
+    caras = pikepdf.new()
+    for i in range(nf):
+        _con_sangrado(caras, src_f.pages[i], formato)
+        _con_sangrado(caras, src_d.pages[i if nd > 1 else 0], formato)
+    caras.docinfo["/Title"] = f"{titulo} · imprenta carta a carta"
+    caras.docinfo["/Creator"] = f"{SELLO} · estilo.py"
+    a = f"{salida}-carta-a-carta.pdf"; caras.save(a)
+
+    # pliegos imponibles
+    PW, PH = {"A3": (297, 420), "SA3": (320, 450), "A4": (210, 297)}[pliego]
+    cw, ch = FORMATOS[formato]; pw, ph = cw + 2 * SANGRADO, ch + 2 * SANGRADO
+    cols, filas = int((PW - 20) // pw), int((PH - 20) // ph)
+    gx0 = (PW - cols * pw) / 2 * _PT; gy0 = (PH - filas * ph) / 2 * _PT
+    gx1, gy1 = gx0 + cols * pw * _PT, gy0 + filas * ph * _PT
+    xc = sorted({gx0 + (c * pw + SANGRADO + d) * _PT for c in range(cols) for d in (0, cw)})
+    yc = sorted({gy0 + (r * ph + SANGRADO + d) * _PT for r in range(filas) for d in (0, ch)})
+    pl = pikepdf.new(); n = cols * filas
+    fx = [pl.copy_foreign(p.as_form_xobject()) for p in caras.pages]
+    for ini in range(0, nf, n):
+        for lado in (0, 1):  # 0 frentes, 1 dorsos
+            ops, xo = [], pikepdf.Dictionary()
+            for k, i in enumerate(range(ini, min(ini + n, nf))):
+                r, c = divmod(k, cols)
+                if lado: c = cols - 1 - c
+                x = gx0 + c * pw * _PT; y = gy1 - (r + 1) * ph * _PT
+                nombre = f"/C{k}"; xo[nombre] = fx[2 * i + lado]
+                ops.append(f"q 1 0 0 1 {x:.3f} {y:.3f} cm {nombre} Do Q")
+            ops += _marcas(xc, yc, gx0, gy0, gx1, gy1)
+            pag = pikepdf.Dictionary(Type=pikepdf.Name.Page, MediaBox=[0, 0, PW * _PT, PH * _PT],
+                                     Resources=pikepdf.Dictionary(XObject=xo),
+                                     Contents=pl.make_stream("\n".join(ops).encode()))
+            pl.pages.append(pikepdf.Page(pag))
+    pl.docinfo["/Title"] = f"{titulo} · pliegos {pliego} ({cols}×{filas}, frente y dorso)"
+    b = f"{salida}-pliegos-{pliego}.pdf"; pl.save(b)
+    return a, b, dict(tarjetas=nf, por_pliego=n, pliegos=-(-nf // n))
+
+def imprenta_desde_html(cabeza_html, frentes, dorso_html, carpeta, nombre, formato="poker", titulo=None):
+    """Para generadores con su propio CSS (Taberna, Dash): cabeza_html = '<!DOCTYPE html>…<style>…</style></head>'.
+    Las tarjetas se exportan a tamaño naipe y el sangrado se fabrica estirando el borde."""
+    os.makedirs(carpeta, exist_ok=True)
+    base = os.path.join(carpeta, nombre)
+    tf, td = base + ".frentes.tmp.pdf", base + ".dorso.tmp.pdf"
+    _pdf_de_html(cabeza_html + "<body>" + sueltas_imprenta(frentes, formato) + "</body></html>", tf)
+    _pdf_de_html(cabeza_html + "<body>" + sueltas_imprenta([dorso_html], formato) + "</body></html>", td)
+    r = imprenta(tf, td, base, formato, titulo=titulo or nombre)
+    os.remove(tf); os.remove(td)
+    return r
+
+def exportar_imprenta(temas, frentes, dorso_html, css, carpeta, nombre, formato="poker", titulo=None, dorso_con_sangrado=True):
+    """Atajo para generadores que usan este módulo: HTML de frentes + un dorso → carpeta imprenta/.
+    dorso_html: normalmente dorso(tema, sangrado=True)."""
+    os.makedirs(carpeta, exist_ok=True)
+    base = os.path.join(carpeta, nombre)
+    tf, td = base + ".frentes.tmp.pdf", base + ".dorso.tmp.pdf"
+    _pdf_de_html(documento(temas, [sueltas_imprenta(frentes, formato)], css), tf)
+    _pdf_de_html(documento(temas, [sueltas_imprenta([dorso_html], formato, ya_con_sangrado=dorso_con_sangrado)], css), td)
+    r = imprenta(tf, td, base, formato, titulo=titulo or nombre)
+    os.remove(tf); os.remove(td)
+    return r

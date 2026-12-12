@@ -11,7 +11,7 @@ Diseño propio de Claude para Piltrafa. Paramétrico en OpenSCAD: se cambian las
 | **Caja completa** (elegida por Santi 12/12) | 136 × 105 × 28 mm | `stl/completa-caja.stl` + `stl/completa-tapa.stl` | Mazo español de 50 + tarjetas de reglas + bandejita para fichas. Tapa con tanteador a la izquierda y logo Piltrafa a la derecha. |
 | **Caja de bolsillo** | 71 × 105 × 23 mm | `stl/bolsillo-caja.stl` + `stl/bolsillo-tapa.stl` | Sin mazo ("mazos hay en todos lados"): solo tarjetas de reglas + fichas. Tapa = tanteador entero; logo grabado en la base. |
 | Fichas | Ø 6,5 mm | `stl/fichas-x6.stl` | 6 clavijas (2 en juego + repuestos). Viven en la bandejita o en el agujero 0. |
-| **Dadito clic** | 25 mm | `stl/dadito-cuerpo.stl` + `stl/dadito-tecla.stl` | Dado fijo con un switch MX. Tecla = cara del 3 despintado y rayado; las otras caras: 4 abajo, 1-2-6-5 a los costados. |
+| **Dadito clic** | 25 mm | `stl/dadito-cuerpo.stl` + `stl/dadito-tecla.stl` | Dado fijo con un switch MX. Tecla = cara del 3 despintado y rayado; abajo, en el lugar del 4, un **QR al índice de Piltrafa**; a los costados 1-2-6-5. |
 
 Tapas en dos versiones: `*-tapa.stl` (una pieza: cambio de filamento en la capa donde empieza el relieve) y `*-tapa-base.stl` + `*-tapa-relieve.stl` (mismo origen, para impresoras multicolor tipo AMS).
 
@@ -45,6 +45,8 @@ Vistas: `vistas/*.png`.
 - 1 switch mecánico **tipo MX de 3 patitas o 5 patitas** (Cherry, Gateron, Outemu, Akko…). Para que sea "satisfactorio": **clicky (azul)** si querés ruido, **táctil (marrón)** si es para la oficina. En Argentina se consiguen sueltos o en sets de repuesto en Mercado Libre.
 - Se arma sin pegamento: el switch traba en la placa del cuerpo (agujero 14 × 14 mm, placa 1,5 mm) y la tecla se encastra en la cruz.
 - La cruz de la tecla (4,15 × 1,35 mm) es lo más delicado de imprimir: si queda floja o no entra, ajustar `cruz_l` / `cruz_a` en `dadito-clic.scad`.
+- **QR de la base** (Santi 12/12): apunta al índice público de Piltrafa, `https://imprezwag.github.io/piltrafa/` (`INDICE_URL` de `juegos/_estilo/estilo.py`). Si cambia, se corre `armar.py` y se regenera solo. 29 × 29 módulos de 0,62 mm, 18 mm de lado. Verificado: la vista `vistas/dadito-qr.png` se decodifica con OpenCV.
+- **Cómo imprimir el QR para que se lea**: el cuerpo se imprime boca arriba, así la base (con el QR grabado 0,6 mm) queda sobre la cama. Arrancar con filamento **claro** y cambiar a **oscuro** en **z = 0,6 mm** (M600 / pausa): el oscuro rellena los huecos desde arriba y desde abajo se ve un QR negro sobre blanco, sin pintar. Si se quiere el resto del dado claro, volver al color claro en z = 1,2 mm. Con una impresora multicolor no hace falta pausa.
 - El 3 está grabado 0,9 mm: se puede rellenar con pintura o cera (como los pips de los dados) para que contraste, dejando sin pintar la parte "despintada" del pip del medio.
 
 ## Referencias consultadas (inspiración, nada copiado)

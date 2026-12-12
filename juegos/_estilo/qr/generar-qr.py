@@ -26,3 +26,7 @@ css = """
 html = E.documento(T, [E.pliego([carta] * 9, "Tarjeta del índice (QR)"), E.pliego_dorsos(T, 9)], css_extra=css,
                    titulo_doc="Tarjeta QR del índice")
 print(E.guardar(html, os.path.join(AQUI, "piltrafa-qr-tarjetas.html")))
+
+# Imprenta: la tarjeta del índice con sangrado 3 mm (carta a carta + pliego A3 de 16)
+print(E.exportar_imprenta(T, [carta], E.dorso(T, sangrado=True), css, os.path.join(AQUI, "imprenta"),
+                          "piltrafa-qr-imprenta", titulo="Tarjeta QR del índice · Piltrafa"))

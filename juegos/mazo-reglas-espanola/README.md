@@ -22,6 +22,7 @@ Dash (Nº 02) no está acá: tiene su propio mazo; el índice del mazo lo nombra
 - `imprimibles/generar.py`: genera los dos (`pip install segno` para el QR).
 
 ## Decisiones
-- Un solo acento para todo el mazo (azul tinta `#2B4C7E`) y un solo dorso, así se mezcla en la caja como un mazo. Cada tarjeta muestra el Nº de su juego en la cinta y el nombre en el pie. *(Claude, 12/12/2026)*
-- QR + link al índice en la portada y la última tarjeta de cada juego (regla de la guía). La URL sale de `INDICE_URL` en `_estilo/estilo.py`: cuando esté el repo, se cambia ahí y se regenera.
+- Un solo dorso para todo el mazo (azul tinta `#2B4C7E`), así se mezcla en la caja como un mazo. *(Claude, 12/12/2026)*
+- Cada juego tiene **su color en el frente** y su nombre en la cinta, porque en la hoja impresa Chin, Bazas y Jodete parecían mezclados. Colores: Truco `#2B4C7E`, Escoba `#5C6B1A`, Chinchón `#5E3A78`, Desconfío `#3E4A55`, Jodete `#A0481A`, Chin `#1F6A78`, Bazas `#7A3E5C`. *(Santi lo marcó, Claude lo resolvió, 12/12/2026)*
+- QR + link al índice en la portada y la última tarjeta de cada juego (regla de la guía). Apunta a https://imprezwag.github.io/piltrafa/ (`INDICE_URL` en `_estilo/estilo.py`); regenerado el 12/12/2026.
 - Quedan 28 lugares libres en el bolsillo de 60 para sumar juegos.
