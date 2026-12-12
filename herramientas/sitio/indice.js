@@ -150,6 +150,9 @@
       <div class="lista">${si.map(([j, e]) => tarjeta(j, e)).join("")}</div>
       ${casi.length ? `<h3>Te falta una sola cosa</h3><div class="lista casi">${casi.map(([j, e]) => tarjeta(j, e)).join("")}</div>` : ""}
       ${tieneDados() && s.tipos.includes("rol") ? `<p class="sub">Todavía no hay juegos para dados de rol: van a ir apareciendo acá.</p>` : ""}
+      ${si.length ? `<div class="compartir-fila"><button class="compartir" data-compartir data-titulo="Piltrafa: qué podemos jugar"
+        data-texto="Con lo que hay en la mesa podemos jugar a ${si.length} juego${si.length > 1 ? "s" : ""}: ${si.slice(0, 4).map(([j]) => j.nombre).join(", ")}${si.length > 4 ? "…" : ""}. Mirá las reglas acá:"
+        data-url="${location.href.split("#")[0] + location.hash}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>Mandarle esto a los que juegan</button></div>` : ""}
       <button class="grande sec" data-reiniciar>↺ Elegir de nuevo desde cero</button>`;
     mostrar("r");
   }

@@ -28,6 +28,12 @@ JUEGOS = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(REP
 SALIDA = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(REPO, "sitio")
 ESTILO = os.path.join(JUEGOS, "_estilo")
 
+SITIO = re.search(r'INDICE_URL\s*=\s*"([^"]+)"', open(os.path.join(ESTILO, "estilo.py"), encoding="utf-8").read()).group(1)
+GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
+COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
+                 "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
+CREDITO = '<span class="credito">Hecho por <a href="https://github.com/Imprezwag/piltrafa">Imprezwag</a></span>'
+
 # Nombres lindos para los PDF conocidos; el resto sale del nombre del archivo.
 ETIQUETAS = {
     "dados-de-taberna-tarjetas.pdf": ("Tarjetas y planilla", "18 tarjetas póker con dorsos + planilla A4"),
@@ -238,11 +244,19 @@ def material_corto(j):
 MARCA = None
 
 
-def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17"):
+def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17", ruta="", desc=COMPARTIR_TXT):
+    og = (f'<meta name="description" content="{esc(desc)}">'
+          f'<meta property="og:type" content="website"><meta property="og:site_name" content="Piltrafa">'
+          f'<meta property="og:locale" content="es_AR">'
+          f'<meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}">'
+          f'<meta property="og:url" content="{SITIO}{ruta}"><meta property="og:image" content="{SITIO}iconos/og.png">'
+          f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          f'<meta name="twitter:card" content="summary_large_image">')
     return f"""<!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(titulo)}</title>
+{og}
 <meta name="theme-color" content="#F3ECDF" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1F1A17" media="(prefers-color-scheme: dark)">
@@ -256,8 +270,15 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17"):
 <link rel="stylesheet" href="{raiz}fuentes/sello.css"><link rel="stylesheet" href="{raiz}fuentes/inter.css">
 <link rel="stylesheet" href="{raiz}piltrafa.css">{extra_head}
 </head><body class="{clase}" style="--ac:{acento}">{cuerpo}
+<script src="{raiz}compartir.js" defer></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("{raiz}sw.js").catch(() => {{}}));</script>
 </body></html>"""
+
+
+def boton_compartir(titulo, texto, url, etiqueta="Compartir"):
+    return (f'<button class="compartir" data-compartir data-titulo="{esc(titulo)}" data-texto="{esc(texto)}" '
+            f'data-url="{esc(url)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/>'
+            f'<circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>{esc(etiqueta)}</button>')
 
 
 def pagina_juego(j, claves):
@@ -300,8 +321,10 @@ def pagina_juego(j, claves):
   {pdfs}
   <p class="version">{esc(j['version'])}</p>
 </main>
-<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a></footer>"""
-    return pagina(f"{j['nombre']} · reglas · Piltrafa", cuerpo, "../", clase="pag-juego", acento=j["acento"])
+<div class="compartir-fila">{boton_compartir(f"{j['nombre']}: reglas en Piltrafa", f"Mirá las reglas de {j['nombre']} en Piltrafa. " + GANCHO, SITIO + j['clave'] + "/", "Compartir estas reglas")}</div>
+<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{CREDITO}</footer>"""
+    return pagina(f"{j['nombre']} · reglas · Piltrafa", cuerpo, "../", clase="pag-juego", acento=j["acento"],
+                  ruta=j["clave"] + "/", desc=j["bajada"])
 
 
 def pagina_indice(juegos):
@@ -317,17 +340,19 @@ def pagina_indice(juegos):
 <main id="app">
   <section class="portada" id="portada">
     {logo}
+    <p class="gancho">¿No sabés a qué jugar? <b>No seas una piltrafa.</b></p>
     <p class="intro">Juegos para jugar con lo que haya en la mesa: <b>un mazo de cartas, unos dados, papel y lapicera</b>.
     Reglas completas para leer acá mismo y tarjetas tamaño naipe para imprimir y guardar con el mazo.</p>
     <button class="grande" data-ir="mesa">¿Qué tenés para jugar? →</button>
     <a class="discreto" href="#todos" data-ver-todos>o mirá los {len(juegos)} juegos</a>
     <div id="instalar" hidden></div>
+    {boton_compartir("Piltrafa · juegos de mesa caseros", COMPARTIR_TXT, SITIO, "Compartir Piltrafa")}
   </section>
   <section class="pregunta" id="q" hidden></section>
   <section class="resultados" id="r" hidden></section>
   <section class="todos" id="todos"></section>
 </main>
-<footer class="pie"><picture><source srcset="marca-negativo.svg" media="(prefers-color-scheme: dark)"><img src="marca.svg" alt=""></picture> Piltrafa · juegos de mesa caseros</footer>
+<footer class="pie"><picture><source srcset="marca-negativo.svg" media="(prefers-color-scheme: dark)"><img src="marca.svg" alt=""></picture> Piltrafa · juegos de mesa caseros<br>{CREDITO}</footer>
 <script>const JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 <script>{js}</script>"""
     return pagina("Piltrafa · juegos de mesa caseros", cuerpo, "", clase="pag-indice")
@@ -378,6 +403,7 @@ def main():
                             ("piltrafa-vertical-positivo", "logo-positivo"), ("piltrafa-vertical-negativo", "logo-negativo")):
         shutil.copy(os.path.join(svg, origen + ".svg"), os.path.join(SALIDA, destino + ".svg"))
     shutil.copy(os.path.join(AQUI, "piltrafa.css"), SALIDA)
+    shutil.copy(os.path.join(AQUI, "compartir.js"), SALIDA)
     open(os.path.join(SALIDA, "costado.svg"), "w", encoding="utf-8").write(costado_svg())
     for j in juegos:
         os.makedirs(os.path.join(SALIDA, j["clave"]))
