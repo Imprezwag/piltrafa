@@ -1,11 +1,13 @@
 /* Sitio índice de Piltrafa · paleta y tipografías de juegos/_estilo/GUIA.md */
 :root {
+  color-scheme: only light; forced-color-adjust: none;
   --papel: #F3ECDF; --tinta: #1F1A17; --grafito: #6B625A; --linea: #D6CAB6; --blanco: #FBF7EE;
   --voz: "Archivo Narrow", "Arial Narrow", sans-serif; --marca: "Fraunces", Georgia, serif;
   --texto: "Inter", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { background: #F3ECDF; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 16px/1.5 var(--texto); }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }

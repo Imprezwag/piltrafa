@@ -244,6 +244,8 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17"):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(titulo)}</title>
 <meta name="theme-color" content="#F3ECDF">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <link rel="icon" href="{raiz}marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{raiz}fuentes/sello.css"><link rel="stylesheet" href="{raiz}fuentes/inter.css">
 <link rel="stylesheet" href="{raiz}piltrafa.css">{extra_head}
