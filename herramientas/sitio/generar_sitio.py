@@ -32,7 +32,9 @@ SITIO = re.search(r'INDICE_URL\s*=\s*"([^"]+)"', open(os.path.join(ESTILO, "esti
 GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
 COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
-CREDITO = '<span class="credito">Hecho por <a href="https://github.com/Imprezwag/piltrafa">Imprezwag</a></span>'
+def credito(raiz=""):
+    return (f'<span class="credito">© 2026 <a href="https://github.com/Imprezwag/piltrafa">Imprezwag</a> · Piltrafa™ · '
+            f'<a href="{raiz}aviso-legal/">Aviso legal</a></span>')
 
 # Nombres lindos para los PDF conocidos; el resto sale del nombre del archivo.
 ETIQUETAS = {
@@ -322,7 +324,7 @@ def pagina_juego(j, claves):
   <p class="version">{esc(j['version'])}</p>
 </main>
 <div class="compartir-fila">{boton_compartir(f"{j['nombre']}: reglas en Piltrafa", f"Mirá las reglas de {j['nombre']} en Piltrafa. " + GANCHO, SITIO + j['clave'] + "/", "Compartir estas reglas")}</div>
-<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{CREDITO}</footer>"""
+<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>"""
     return pagina(f"{j['nombre']} · reglas · Piltrafa", cuerpo, "../", clase="pag-juego", acento=j["acento"],
                   ruta=j["clave"] + "/", desc=j["bajada"])
 
@@ -352,10 +354,51 @@ def pagina_indice(juegos):
   <section class="resultados" id="r" hidden></section>
   <section class="todos" id="todos"></section>
 </main>
-<footer class="pie"><picture><source srcset="marca-negativo.svg" media="(prefers-color-scheme: dark)"><img src="marca.svg" alt=""></picture> Piltrafa · juegos de mesa caseros<br>{CREDITO}</footer>
+<footer class="pie"><picture><source srcset="marca-negativo.svg" media="(prefers-color-scheme: dark)"><img src="marca.svg" alt=""></picture> Piltrafa · juegos de mesa caseros<br>{credito()}</footer>
 <script>const JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 <script>{js}</script>"""
     return pagina("Piltrafa · juegos de mesa caseros", cuerpo, "", clase="pag-indice")
+
+
+def pagina_aviso():
+    cuerpo = f"""
+<header class="cinta" style="--ac:#1F1A17;--ac-t:#F3ECDF">
+  <a href="../" class="volver" aria-label="Volver al índice">‹</a>
+  <a href="../" class="sello-mini"><img src="../marca.svg" alt="">PILTRAFA</a>
+</header>
+<main class="reglas aviso">
+  <h1>Aviso legal</h1>
+  <p class="bajada">Piltrafa · juegos de mesa caseros es un proyecto de <b>Imprezwag</b>. © 2026 Imprezwag.</p>
+  <article>
+  <h2>Marca</h2>
+  <p><b>Piltrafa™</b>, el logotipo, la mesita (el naipe y el dado) y el sello son marca de Imprezwag. No se pueden usar para
+  identificar otros productos ni para presentar una obra derivada como oficial.</p>
+  <h2>Reglas e imprimibles</h2>
+  <p>Los textos de las reglas, las tarjetas, los mazos, las planillas y los diseños 3D se comparten con licencia
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">Creative Commons BY-NC-SA 4.0</a>. Eso quiere decir que:</p>
+  <ul>
+    <li><b>Podés</b> imprimirlos, jugar con ellos, compartirlos y adaptarlos para tu mesa.</li>
+    <li><b>Citá la fuente:</b> "Piltrafa · Imprezwag", con el link a este sitio.</li>
+    <li><b>No se venden</b>, ni impresos ni en digital.</li>
+    <li>Si los modificás y los compartís, va con la <b>misma licencia</b>.</li>
+  </ul>
+  <h2>Código y tipografías</h2>
+  <p>El código del sitio y de los generadores es <a href="https://github.com/Imprezwag/piltrafa/blob/main/LICENSE">licencia MIT</a>.
+  Las tipografías (Fraunces, Archivo Narrow, Inter, Cinzel y EB Garamond) son de sus autores, con licencia
+  <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
+  <h2>Juegos tradicionales y nombres de terceros</h2>
+  <p>Los juegos tradicionales, como el Truco, la Escoba, el Chinchón, la Generala o el Póker, son de <b>dominio público</b>:
+  lo que es de Piltrafa es la forma de contar las reglas y el diseño de las piezas, no el juego.
+  Los nombres de juegos, productos o marcas de terceros que aparecen como referencia (por ejemplo Amnesia, Farkle o
+  Kingdom Come: Deliverance) pertenecen a sus dueños, y Piltrafa no tiene relación con ellos.</p>
+  <h2>Sin garantía</h2>
+  <p>Todo se comparte como está, para jugar en casa. Si encontrás un error en una regla, contanos en el
+  <a href="https://github.com/Imprezwag/piltrafa">repositorio</a>.</p>
+  </article>
+</main>
+<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>"""
+    return pagina("Aviso legal · Piltrafa", cuerpo, "../", clase="pag-juego", ruta="aviso-legal/",
+                  desc="Marca, licencias y créditos de Piltrafa · juegos de mesa caseros.")
 
 
 def app(juegos):
@@ -411,6 +454,8 @@ def main():
         for carpeta, nombre in j["pdfs"]:
             shutil.copy(os.path.join(JUEGOS, carpeta, "imprimibles", nombre), os.path.join(SALIDA, "pdf", nombre))
     open(os.path.join(SALIDA, "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos))
+    os.makedirs(os.path.join(SALIDA, "aviso-legal"))
+    open(os.path.join(SALIDA, "aviso-legal", "index.html"), "w", encoding="utf-8").write(pagina_aviso())
     open(os.path.join(SALIDA, ".nojekyll"), "w").close()
     app(juegos)
     print(f"Sitio en {SALIDA}: {len(juegos)} juegos")
