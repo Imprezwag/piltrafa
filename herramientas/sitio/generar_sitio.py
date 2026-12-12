@@ -247,9 +247,17 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17"):
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1F1A17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{raiz}marca.svg" type="image/svg+xml">
+<link rel="manifest" href="{raiz}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{raiz}iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piltrafa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="{raiz}fuentes/sello.css"><link rel="stylesheet" href="{raiz}fuentes/inter.css">
 <link rel="stylesheet" href="{raiz}piltrafa.css">{extra_head}
-</head><body class="{clase}" style="--ac:{acento}">{cuerpo}</body></html>"""
+</head><body class="{clase}" style="--ac:{acento}">{cuerpo}
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("{raiz}sw.js").catch(() => {{}}));</script>
+</body></html>"""
 
 
 def pagina_juego(j, claves):
@@ -313,6 +321,7 @@ def pagina_indice(juegos):
     Reglas completas para leer acá mismo y tarjetas tamaño naipe para imprimir y guardar con el mazo.</p>
     <button class="grande" data-ir="mesa">¿Qué tenés para jugar? →</button>
     <a class="discreto" href="#todos" data-ver-todos>o mirá los {len(juegos)} juegos</a>
+    <div id="instalar" hidden></div>
   </section>
   <section class="pregunta" id="q" hidden></section>
   <section class="resultados" id="r" hidden></section>
@@ -322,6 +331,38 @@ def pagina_indice(juegos):
 <script>const JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 <script>{js}</script>"""
     return pagina("Piltrafa · juegos de mesa caseros", cuerpo, "", clase="pag-indice")
+
+
+def app(juegos):
+    """App instalable (PWA): manifest, íconos y service worker que guarda todo menos los PDF para usar sin internet."""
+    import hashlib
+    shutil.copytree(os.path.join(AQUI, "iconos"), os.path.join(SALIDA, "iconos"))
+    manifest = {
+        "name": "Piltrafa · juegos de mesa caseros", "short_name": "Piltrafa", "lang": "es-AR",
+        "description": "Qué jugar con lo que hay a mano: reglas de juegos con cartas, dados y papel.",
+        "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+        "background_color": "#F3ECDF", "theme_color": "#F3ECDF",
+        "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+        "shortcuts": [{"name": j["nombre"], "url": f'{j["clave"]}/'} for j in juegos[:4]],
+    }
+    json.dump(manifest, open(os.path.join(SALIDA, "manifest.webmanifest"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    archivos = []
+    for raiz, _, nombres in os.walk(SALIDA):
+        for n in nombres:
+            rel = os.path.relpath(os.path.join(raiz, n), SALIDA).replace(os.sep, "/")
+            if rel.startswith("pdf/") or rel in ("sw.js", ".nojekyll"):
+                continue
+            archivos.append("./" if rel == "index.html" else rel[:-len("index.html")] if rel.endswith("/index.html") else rel)
+    archivos.sort()
+    h = hashlib.sha1()
+    for a in archivos:
+        f = os.path.join(SALIDA, a if not a.endswith("/") else a + "index.html") if a != "./" else os.path.join(SALIDA, "index.html")
+        h.update(open(f, "rb").read())
+    sw = open(os.path.join(AQUI, "sw.js"), encoding="utf-8").read()
+    sw = sw.replace("__VERSION__", h.hexdigest()[:10]).replace("__ARCHIVOS__", json.dumps(archivos))
+    open(os.path.join(SALIDA, "sw.js"), "w", encoding="utf-8").write(sw)
 
 
 def main():
@@ -345,6 +386,7 @@ def main():
             shutil.copy(os.path.join(JUEGOS, carpeta, "imprimibles", nombre), os.path.join(SALIDA, "pdf", nombre))
     open(os.path.join(SALIDA, "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos))
     open(os.path.join(SALIDA, ".nojekyll"), "w").close()
+    app(juegos)
     print(f"Sitio en {SALIDA}: {len(juegos)} juegos")
 
 

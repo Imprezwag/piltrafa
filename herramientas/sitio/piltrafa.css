@@ -25,6 +25,8 @@ main { max-width: 640px; margin: 0 auto; padding: 0 18px; }
   background: var(--tinta); color: var(--papel); font: 700 17px/1.2 var(--texto); box-shadow: 0 3px 0 #000; }
 .grande:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
 .grande.sec { background: transparent; color: var(--tinta); border: 2px solid var(--tinta); box-shadow: none; }
+#instalar { margin-top: 18px; width: 100%; }
+.tip { font-size: 14px; color: var(--grafito); margin: 0; }
 .discreto { display: inline-block; background: none; border: 0; padding: 10px; color: var(--grafito); font-size: 15px; text-decoration: underline; }
 
 .pregunta { min-height: 92svh; padding: 18px 0 32px; display: flex; flex-direction: column; }
