@@ -110,7 +110,8 @@
       <div class="nav">
         <button class="grande sec" data-atras>‹ ${desdeResultados ? "Volver" : i ? "Volver" : "Inicio"}</button>
         ${p.multi || (val !== null && val !== undefined) ? `<button class="grande" data-seguir>Seguir →</button>` : ""}
-      </div>`;
+      </div>
+      ${i > 0 || desdeResultados ? `<button class="discreto" data-reiniciar>↺ Borrar todo y empezar de nuevo</button>` : ""}`;
     mostrar("q");
   }
 
@@ -142,14 +143,14 @@
       ["papel", s.papel ? "Papel y lapicera" : "Sin papel"], ["impresora", s.impresora ? "Impresora" : "Sin impresora"],
       ["jugadores", s.jugadores ? (s.jugadores >= 10 ? "9 o más" : s.jugadores + " jugadores") : "Cualquier cantidad"]];
     $("#r").innerHTML = `
-      <div class="mesa"><span class="mesa-t">En tu mesa</span>${chips.map(([k, t]) =>
+      <div class="mesa"><span class="mesa-t">En tu mesa <button class="reini" data-reiniciar>↺ Empezar de nuevo</button></span>${chips.map(([k, t]) =>
         `<button class="chip" data-cambiar="${k}">${t}</button>`).join("")}</div>
       <h2>${si.length ? `Podés jugar ${si.length === 1 ? "a esto" : `a ${si.length} juegos`}` : "Con eso no alcanza todavía"}</h2>
       ${si.length ? "" : `<p class="sub">Mirá abajo qué te falta para cada uno.</p>`}
       <div class="lista">${si.map(([j, e]) => tarjeta(j, e)).join("")}</div>
       ${casi.length ? `<h3>Te falta una sola cosa</h3><div class="lista casi">${casi.map(([j, e]) => tarjeta(j, e)).join("")}</div>` : ""}
       ${tieneDados() && s.tipos.includes("rol") ? `<p class="sub">Todavía no hay juegos para dados de rol: van a ir apareciendo acá.</p>` : ""}
-      <button class="discreto" data-reiniciar>Empezar de nuevo</button>`;
+      <button class="grande sec" data-reiniciar>↺ Elegir de nuevo desde cero</button>`;
     mostrar("r");
   }
 
@@ -160,7 +161,7 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("button, a[data-ver-todos]");
     if (!b) return;
-    if (b.dataset.ir) { desdeResultados = false; pregunta("mesa"); }
+    if (b.dataset.ir) { s = VACIO(); desdeResultados = false; pregunta("mesa"); }
     else if (b.dataset.v !== undefined && paso) {
       const v = b.dataset.v;
       if (P[paso].multi) {
@@ -180,7 +181,7 @@
     else if (b.dataset.reiniciar !== undefined) {
       s = VACIO();
       try { localStorage.removeItem(CLAVE); } catch (e) {}
-      history.replaceState(null, "", location.pathname); mostrar("portada");
+      history.replaceState(null, "", location.pathname); desdeResultados = false; pregunta("mesa");
     }
     else if (b.dataset.verTodos !== undefined) { e.preventDefault(); $("#todos").scrollIntoView({ behavior: "smooth" }); }
   });

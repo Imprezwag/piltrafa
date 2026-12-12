@@ -55,7 +55,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 18px; }
 
 .resultados { padding: 18px 0 8px; }
 .mesa { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 12px; border: 1.5px dashed var(--linea); border-radius: 14px; }
-.mesa-t { width: 100%; font: 600 12px var(--voz); letter-spacing: .2em; text-transform: uppercase; color: var(--grafito); }
+.mesa-t { width: 100%; display: flex; justify-content: space-between; align-items: center; font: 600 12px var(--voz); letter-spacing: .2em; text-transform: uppercase; color: var(--grafito); }
 .chip { border: 1.5px solid var(--tinta); background: var(--blanco); border-radius: 99px; padding: 6px 12px; font-size: 14px; }
 .chip::after { content: " ✎"; color: var(--grafito); }
 .resultados h2 { font-size: 28px; margin: 24px 0 12px; }
@@ -132,3 +132,7 @@ article hr { border: 0; border-top: 1px solid var(--linea); margin: 20px 0; }
 @media print {
   .cinta, .pie, .toc, .boton-imp { display: none; } body { background: #fff; }
 }
+
+.reini { border: 0; background: none; padding: 6px 0 6px 10px; font: 700 13px var(--voz); letter-spacing: .06em; color: var(--tinta); text-decoration: underline; text-transform: none; }
+.pregunta .discreto { align-self: center; margin-top: 6px; }
+.resultados > .grande.sec { margin-top: 28px; }
