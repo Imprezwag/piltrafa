@@ -243,9 +243,9 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17"):
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(titulo)}</title>
-<meta name="theme-color" content="#F3ECDF">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F3ECDF" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1F1A17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{raiz}marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{raiz}fuentes/sello.css"><link rel="stylesheet" href="{raiz}fuentes/inter.css">
 <link rel="stylesheet" href="{raiz}piltrafa.css">{extra_head}
@@ -297,8 +297,8 @@ def pagina_juego(j, claves):
 
 
 def pagina_indice(juegos):
-    logo = open(os.path.join(ESTILO, "marca", "svg", "piltrafa-vertical-positivo.svg"), encoding="utf-8").read()
-    logo = re.sub(r"<\?xml.*?\?>", "", logo).replace("<svg ", '<svg class="logo" role="img" aria-label="Piltrafa" ', 1)
+    logo = ('<picture class="logo"><source srcset="logo-negativo.svg" media="(prefers-color-scheme: dark)">'
+            '<img src="logo-positivo.svg" alt="Piltrafa"></picture>')
     datos = [{k: j[k] for k in ("clave", "n", "nombre", "bajada", "mazo", "dados", "colores", "papel", "jugadores", "acento")}
              | {"pdfs": len(j["pdfs"]), "material": material_corto(j),
                 "jug_txt": jug_txt(j["jugadores"]),
@@ -318,7 +318,7 @@ def pagina_indice(juegos):
   <section class="resultados" id="r" hidden></section>
   <section class="todos" id="todos"></section>
 </main>
-<footer class="pie"><img src="marca.svg" alt=""> Piltrafa · juegos de mesa caseros</footer>
+<footer class="pie"><picture><source srcset="marca-negativo.svg" media="(prefers-color-scheme: dark)"><img src="marca.svg" alt=""></picture> Piltrafa · juegos de mesa caseros</footer>
 <script>const JUEGOS = {json.dumps(datos, ensure_ascii=False)};</script>
 <script>{js}</script>"""
     return pagina("Piltrafa · juegos de mesa caseros", cuerpo, "", clase="pag-indice")
@@ -332,7 +332,10 @@ def main():
     os.makedirs(os.path.join(SALIDA, "pdf"))
     shutil.copytree(os.path.join(ESTILO, "fuentes"), os.path.join(SALIDA, "fuentes"),
                     ignore=shutil.ignore_patterns("taberna.css", "*.md"))
-    shutil.copy(os.path.join(ESTILO, "marca", "svg", "piltrafa-marca-positivo.svg"), os.path.join(SALIDA, "marca.svg"))
+    svg = os.path.join(ESTILO, "marca", "svg")
+    for origen, destino in (("piltrafa-marca-positivo", "marca"), ("piltrafa-marca-negativo", "marca-negativo"),
+                            ("piltrafa-vertical-positivo", "logo-positivo"), ("piltrafa-vertical-negativo", "logo-negativo")):
+        shutil.copy(os.path.join(svg, origen + ".svg"), os.path.join(SALIDA, destino + ".svg"))
     shutil.copy(os.path.join(AQUI, "piltrafa.css"), SALIDA)
     open(os.path.join(SALIDA, "costado.svg"), "w", encoding="utf-8").write(costado_svg())
     for j in juegos:
