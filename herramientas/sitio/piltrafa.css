@@ -181,3 +181,21 @@ article h2::before { content: ""; position: absolute; left: 0; top: -15px; width
   article code { color: var(--tinta); }
   .pag-indice::before, .pag-indice::after { background-color: #5A4E43; }
 }
+
+/* ---------- gancho, compartir y crédito ---------- */
+.gancho { font: 800 23px/1.2 var(--marca); margin: 0 0 12px; max-width: 18em; }
+.gancho b { display: block; }
+.compartir { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 18px; border-radius: 99px;
+  border: 1.5px solid var(--tinta); background: transparent; font: 600 15px var(--texto); }
+.compartir svg { width: 18px; height: 18px; fill: var(--tinta); stroke: var(--tinta); stroke-width: 1.8; }
+.compartir-fila { text-align: center; position: relative; z-index: 1; margin-top: 8px; }
+.credito { display: inline-block; margin-top: 8px; letter-spacing: .14em; }
+.credito a { color: var(--tinta); }
+#compartir-panel { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.45); display: grid; place-items: end center; padding: 16px; }
+.cp-caja { width: 100%; max-width: 420px; background: var(--papel); color: var(--tinta); border-radius: 18px; padding: 18px; display: grid; gap: 10px; }
+.cp-t { font: 800 20px var(--marca); }
+.cp-wa { margin: 0; text-align: center; text-decoration: none; }
+.cp-link { display: flex; gap: 8px; } .cp-link input { flex: 1; min-width: 0; font: 15px var(--texto); padding: 10px; border-radius: 10px;
+  border: 1.5px solid var(--linea); background: var(--blanco); color: var(--tinta); }
+.cp-link .grande { margin: 0; width: auto; padding: 12px 16px; font-size: 15px; }
+@media (min-width: 700px) { #compartir-panel { place-items: center; } }
