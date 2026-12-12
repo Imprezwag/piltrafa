@@ -1,0 +1,54 @@
+# Piltrafa · juegos de mesa con lo que haya a mano
+
+Juegos para jugar con componentes simples: **baraja española**, **mazo de póker**, **dados** y **papel y lapicera**. Cada juego tiene sus reglas completas (para leer en pantalla o en la mesa) y, cuando corresponde, material imprimible en tamaño naipe con marcas de corte.
+
+Todo sale bajo el sello editorial **Piltrafa**: sello común, cada juego con su tono. Guía: [`juegos/_estilo/GUIA.md`](juegos/_estilo/GUIA.md).
+
+## ¿Qué tengo a mano? → ¿qué puedo jugar?
+
+| Si tenés… | Podés jugar |
+|---|---|
+| 🂠 **Baraja española de 40** | [Truco](juegos/truco/reglas.md) · [Escoba del 15](juegos/escoba-del-15/reglas.md) · [Desconfío](juegos/desconfio/reglas.md) · [Chin](juegos/chin/reglas.md) · [Bazas](juegos/bazas/reglas.md) · [Jodete](juegos/jodete/reglas.md) (sin comodín) |
+| 🂠 **Baraja española de 50** (con comodines) | [Dash](juegos/dash/reglas.md) · [Chinchón](juegos/chinchon/reglas.md) · [Jodete](juegos/jodete/reglas.md) · más todos los de 40 sacando 8, 9 y comodines |
+| 🂡 **Mazo de póker** | [Póker](juegos/poker/reglas.md) · [Dash](juegos/dash/reglas.md) (adaptado) |
+| 🎲 **5 dados d6** | [Generala](juegos/generala/reglas.md) · [Diez mil](juegos/diez-mil/reglas.md) |
+| 🎲 **6 dados d6** (mejor de colores) | [Dados de Taberna](juegos/dados-de-taberna/reglas.md) |
+| ✏️ **Papel y lapicera** | Necesario para anotar en: Dados de Taberna, Dash, Generala, Diez mil, Truco, Escoba, Chinchón, Bazas. **No hace falta** en Desconfío ni Chin. |
+| 🖨️ **Impresora** | Mazo propio de Dash, tarjetas de Dados de Taberna, tarjetas de Póker (ver `imprimibles/` de cada juego) |
+
+## Todos los juegos
+
+| Nº | Juego | Material | Jugadores | Duración | Imprimibles |
+|---|---|---|---|---|---|
+| 01 | [Dados de Taberna](juegos/dados-de-taberna/reglas.md) | 6 dados d6 · papel y lapicera | 2+ | 15–40 min | ✅ tarjetas + planilla |
+| 02 | [Dash](juegos/dash/reglas.md) | Española 50 (o 40, o póker) · papel y lapicera | 2–6 | 20–45 min | ✅ mazo propio + ayudas |
+| 03 | [Póker](juegos/poker/reglas.md) | Póker 52 · fichas o sustituto | 2–10 | 30 min a horas | ✅ reglas y ranking |
+| 04 | [Generala](juegos/generala/reglas.md) | 5 dados d6 · planilla o papel | 2–6 | 20–40 min | — |
+| 05 | [Diez mil](juegos/diez-mil/reglas.md) | 5 dados d6 · papel y lapicera | 2–8 | 30–60 min | — |
+| 06 | [Truco](juegos/truco/reglas.md) | Española 40 · papel o porotos | 2, 4, 6 | 20–40 min | — |
+| 07 | [Escoba del 15](juegos/escoba-del-15/reglas.md) | Española 40 · papel y lapicera | 2–4 (6) | 15–30 min | — |
+| 08 | [Chinchón](juegos/chinchon/reglas.md) | Española 40 + 2 comodines · papel y lapicera | 2–6 | 30–60 min | — |
+| 09 | [Desconfío](juegos/desconfio/reglas.md) | Española 40 o 50 | 3–8 | 10–25 min | — |
+| 10 | [Jodete](juegos/jodete/reglas.md) | Española 50 (o 40) | 2–6 | 30–45 min | — |
+| 11 | [Chin](juegos/chin/reglas.md) | Española 40 o 50 | 2 | 3–10 min | — |
+| 12 | [Bazas](juegos/bazas/reglas.md) | Española 40 · papel y lapicera | 2–10 | 20–40 min | — |
+
+Índice detallado (estado de cada juego, accesorios impresos en 3D): [`juegos/README.md`](juegos/README.md).
+
+## Estructura
+
+```
+juegos/
+  <juego>/reglas.md        reglas completas + decisiones + pendientes de prueba
+  <juego>/imprimibles/     PDF listo para imprimir al 100 % + generador (generar.py → HTML → PDF)
+  <juego>/fuente/          material de origen
+  _estilo/                 guía editorial, estilo.py común, marca, fuentes (SIL OFL, ver LICENCIAS.md)
+  _plantilla/              base para un juego nuevo
+  _accesorios/             caja anotador y dadito (OpenSCAD + STL)
+dados-de-taberna/compra-dados.md   qué dados de colores comprar
+herramientas/sincronizar.sh        trae lo último de los archivos del proyecto
+```
+
+## Cómo se actualiza
+
+El trabajo diario ocurre en los archivos del proyecto de Claude (`/mnt/project-files/`). Para pasar lo nuevo acá: `herramientas/sincronizar.sh`, revisar el diff, commit y push. Las versiones editables de los diseños también están en Canva (carpeta Piltrafa).
