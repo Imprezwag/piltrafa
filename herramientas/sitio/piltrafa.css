@@ -1,13 +1,13 @@
 /* Sitio índice de Piltrafa · paleta y tipografías de juegos/_estilo/GUIA.md */
 :root {
-  color-scheme: only light; forced-color-adjust: none;
+  color-scheme: light dark; --falta: #9A3324;
   --papel: #F3ECDF; --tinta: #1F1A17; --grafito: #6B625A; --linea: #D6CAB6; --blanco: #FBF7EE;
   --voz: "Archivo Narrow", "Arial Narrow", sans-serif; --marca: "Fraunces", Georgia, serif;
   --texto: "Inter", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-html { background: #F3ECDF; }
+html { background: var(--papel); }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 16px/1.5 var(--texto); }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -18,7 +18,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 18px; }
 /* ---------- índice ---------- */
 .portada { min-height: 92svh; display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; padding: 32px 0 24px; }
-.logo { width: min(66vw, 260px); height: auto; margin-bottom: 26px; }
+.logo { display: block; width: min(66vw, 260px); margin-bottom: 26px; } .logo img { width: 100%; height: auto; display: block; }
 .lema { font: 600 13px/1 var(--voz); letter-spacing: .28em; text-transform: uppercase; color: var(--grafito); margin: 14px 0 22px; }
 .intro { font-size: 17px; max-width: 30em; margin: 0 0 28px; }
 .grande { display: block; width: 100%; max-width: 420px; margin: 0 auto 12px; padding: 17px 20px; border: 0; border-radius: 14px;
@@ -72,7 +72,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 18px; }
 .j-dat { font-size: 14px; margin-top: 4px; }
 .j-mat { font: 600 13px var(--voz); letter-spacing: .06em; text-transform: uppercase; color: var(--grafito); }
 .j-nota { font-size: 13px; font-weight: 600; margin-top: 4px; }
-.j-nota.falta { color: #9A3324; }
+.j-nota.falta { color: var(--falta); }
 .casi .juego { opacity: .85; }
 .todos { padding-bottom: 32px; border-top: 1px solid var(--linea); margin-top: 24px; }
 
@@ -167,3 +167,15 @@ article h2::before { content: ""; position: absolute; left: 0; top: -15px; width
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .fila-dados { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 4px; }
 .dado.mini { width: 20px; height: 20px; }
+
+/* ---------- modo oscuro propio: "la mesa de noche" (para celulares en modo oscuro, Samsung Internet incluido) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root { --papel: #1F1A17; --tinta: #F3ECDF; --grafito: #BDB2A3; --linea: #3E362F; --blanco: #2A231E; --falta: #F08A73; }
+  .grande { box-shadow: 0 3px 0 #000; }
+  .boton-imp { color: var(--tinta); }
+  article h2::before { background-image: url(marca-negativo.svg); }
+  .dado rect { stroke: #F3ECDF; }
+  .sello-mini img { background: #F3ECDF; }
+  article code { color: var(--tinta); }
+  .pag-indice::before, .pag-indice::after { background-color: #5A4E43; }
+}
