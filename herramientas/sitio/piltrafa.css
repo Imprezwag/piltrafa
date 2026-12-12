@@ -186,8 +186,9 @@ article h2::before { content: ""; position: absolute; left: 0; top: -15px; width
 .gancho { font: 800 23px/1.2 var(--marca); margin: 0 0 12px; max-width: 18em; }
 .gancho b { display: block; }
 .compartir { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 18px; border-radius: 99px;
-  border: 1.5px solid var(--tinta); background: transparent; font: 600 15px var(--texto); }
-.compartir svg { width: 18px; height: 18px; fill: var(--tinta); stroke: var(--tinta); stroke-width: 1.8; }
+  border: 1.5px solid var(--tinta); background: transparent; color: var(--tinta); font: 600 15px var(--texto); cursor: pointer; }
+.compartir picture { display: flex; }
+.compartir img { width: 22px; height: 22px; display: block; }
 .compartir-fila { text-align: center; position: relative; z-index: 1; margin-top: 8px; }
 .credito { display: inline-block; margin-top: 8px; letter-spacing: .14em; }
 .credito a { color: var(--tinta); }

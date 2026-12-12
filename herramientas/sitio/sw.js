@@ -5,7 +5,7 @@ const VERSION = "piltrafa-__VERSION__";
 const ARCHIVOS = __ARCHIVOS__;
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("piltrafa-") && k !== VERSION && k !== "piltrafa-pdf")

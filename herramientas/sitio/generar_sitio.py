@@ -270,17 +270,29 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17", ruta
 <meta name="apple-mobile-web-app-title" content="Piltrafa">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="{raiz}fuentes/sello.css"><link rel="stylesheet" href="{raiz}fuentes/inter.css">
-<link rel="stylesheet" href="{raiz}piltrafa.css">{extra_head}
+<link rel="stylesheet" href="{raiz}piltrafa.css?v={ASSET_V}">{extra_head}
 </head><body class="{clase}" style="--ac:{acento}">{cuerpo}
-<script src="{raiz}compartir.js" defer></script>
+<script src="{raiz}compartir.js?v={ASSET_V}" defer></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("{raiz}sw.js").catch(() => {{}}));</script>
 </body></html>"""
 
 
-def boton_compartir(titulo, texto, url, etiqueta="Compartir"):
+def _asset_v():
+    import hashlib
+    h = hashlib.sha1()
+    for n in ("piltrafa.css", "compartir.js"):
+        h.update(open(os.path.join(AQUI, n), "rb").read())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _asset_v()
+
+
+def boton_compartir(titulo, texto, url, etiqueta="Compartir", raiz=""):
+    # La mesita de Piltrafa como ícono (negativo en modo oscuro). width/height fijos: aunque falle el CSS, queda chica.
     return (f'<button class="compartir" data-compartir data-titulo="{esc(titulo)}" data-texto="{esc(texto)}" '
-            f'data-url="{esc(url)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/>'
-            f'<circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>{esc(etiqueta)}</button>')
+            f'data-url="{esc(url)}"><picture><source srcset="{raiz}marca-negativo.svg" media="(prefers-color-scheme: dark)">'
+            f'<img src="{raiz}marca.svg" alt="" width="22" height="22"></picture>{esc(etiqueta)}</button>')
 
 
 def pagina_juego(j, claves):
@@ -323,7 +335,7 @@ def pagina_juego(j, claves):
   {pdfs}
   <p class="version">{esc(j['version'])}</p>
 </main>
-<div class="compartir-fila">{boton_compartir(f"{j['nombre']}: reglas en Piltrafa", f"Mirá las reglas de {j['nombre']} en Piltrafa. " + GANCHO, SITIO + j['clave'] + "/", "Compartir estas reglas")}</div>
+<div class="compartir-fila">{boton_compartir(f"{j['nombre']}: reglas en Piltrafa", f"Mirá las reglas de {j['nombre']} en Piltrafa. " + GANCHO, SITIO + j['clave'] + "/", "Compartir estas reglas", "../")}</div>
 <footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>"""
     return pagina(f"{j['nombre']} · reglas · Piltrafa", cuerpo, "../", clase="pag-juego", acento=j["acento"],
                   ruta=j["clave"] + "/", desc=j["bajada"])
@@ -422,10 +434,13 @@ def app(juegos):
             rel = os.path.relpath(os.path.join(raiz, n), SALIDA).replace(os.sep, "/")
             if rel.startswith("pdf/") or rel in ("sw.js", ".nojekyll"):
                 continue
+            if rel in ("piltrafa.css", "compartir.js"):
+                rel += "?v=" + ASSET_V  # igual que en las páginas: así nunca queda un estilo viejo guardado
             archivos.append("./" if rel == "index.html" else rel[:-len("index.html")] if rel.endswith("/index.html") else rel)
     archivos.sort()
     h = hashlib.sha1()
     for a in archivos:
+        a = a.split("?")[0]
         f = os.path.join(SALIDA, a if not a.endswith("/") else a + "index.html") if a != "./" else os.path.join(SALIDA, "index.html")
         h.update(open(f, "rb").read())
     sw = open(os.path.join(AQUI, "sw.js"), encoding="utf-8").read()
