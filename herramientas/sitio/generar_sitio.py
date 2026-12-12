@@ -34,7 +34,7 @@ COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Pilt
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
 def credito(raiz=""):
     return (f'<span class="credito">© 2026 <a href="https://github.com/Imprezwag/piltrafa">Imprezwag</a> · Piltrafa™ · '
-            f'<a href="{raiz}aviso-legal/">Aviso legal</a></span>')
+            f'<a href="{raiz}sugerir/">Sugerí un juego</a> · <a href="{raiz}aviso-legal/">Aviso legal</a></span>')
 
 # Nombres lindos para los PDF conocidos; el resto sale del nombre del archivo.
 ETIQUETAS = {
@@ -280,7 +280,7 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17", ruta
 def _asset_v():
     import hashlib
     h = hashlib.sha1()
-    for n in ("piltrafa.css", "compartir.js"):
+    for n in ("piltrafa.css", "compartir.js", "sugerir.js"):
         h.update(open(os.path.join(AQUI, n), "rb").read())
     return h.hexdigest()[:8]
 
@@ -361,6 +361,7 @@ def pagina_indice(juegos):
     <a class="discreto" href="#todos" data-ver-todos>o mirá los {len(juegos)} juegos</a>
     <div id="instalar" hidden></div>
     {boton_compartir("Piltrafa · juegos de mesa caseros", COMPARTIR_TXT, SITIO, "Compartir Piltrafa")}
+    <a class="discreto" href="sugerir/">¿Conocés otro juego? Sugerilo →</a>
   </section>
   <section class="pregunta" id="q" hidden></section>
   <section class="resultados" id="r" hidden></section>
@@ -413,6 +414,67 @@ def pagina_aviso():
                   desc="Marca, licencias y créditos de Piltrafa · juegos de mesa caseros.")
 
 
+def pagina_sugerir():
+    def campo(nombre, titulo, ayuda, ejemplo, filas=4, req=False):
+        return (f'<label class="campo"><b>{titulo}{" *" if req else ""}</b><small>{ayuda}</small>'
+                f'<textarea name="{nombre}" rows="{filas}" placeholder="{esc(ejemplo)}"></textarea></label>')
+    mats = [("esp40", "Mazo español de 40"), ("esp50", "Mazo español de 50"), ("poker", "Mazo de póker"),
+            ("d6", "Dados comunes (6 caras)"), ("colores", "Dados de colores"), ("rol", "Dados de rol"),
+            ("papel", "Papel y lapicera"), ("fichas", "Fichas, porotos o monedas"), ("tablero", "Tablero o algo para dibujar")]
+    chips = "".join(f'<label class="tilde"><input type="checkbox" name="material" value="{v}"><span>{t}</span></label>' for v, t in mats)
+    cuerpo = f"""
+<header class="cinta" style="--ac:#1F1A17;--ac-t:#F3ECDF">
+  <a href="../" class="volver" aria-label="Volver al índice">‹</a>
+  <a href="../" class="sello-mini"><img src="../marca.svg" alt="">PILTRAFA</a>
+</header>
+<main class="reglas sugerir">
+  <h1>Sugerí un juego</h1>
+  <p class="bajada">¿Conocés uno que se juegue con cartas, dados, papel o lo que haya en la casa? Contalo acá como si se lo
+  explicaras a alguien que nunca lo jugó. Sale ordenado igual que las reglas de Piltrafa.</p>
+  <p class="sub">Solo el nombre, qué se necesita, el objetivo, el turno y cómo se gana son importantes. Lo demás, si lo sabés.
+  Lo que escribas queda en este teléfono o compu hasta que lo mandes.</p>
+  <form id="sug" autocomplete="off">
+    <fieldset><legend>1 · El juego</legend>
+      <label class="campo"><b>Nombre *</b><small>Como le dicen ustedes.</small><input name="nombre" required placeholder="Ej.: Culo sucio, La guerra, Dudo"></label>
+      <label class="campo"><b>En una línea, qué tipo de juego es</b><small>De velocidad, de mentir, de sumar puntos, de bazas…</small><input name="linea" placeholder="Ej.: de mentir con los dados, gana el último que queda"></label>
+      <label class="campo"><b>¿De dónde sale?</b><select name="origen"><option value="">Elegí</option>
+        <option>Tradicional, se juega en todos lados</option><option>De mi familia o mi grupo, con reglas propias</option>
+        <option>Lo inventamos nosotros</option><option>Es de un juego que se vende y lo adaptamos</option></select></label>
+    </fieldset>
+    <fieldset><legend>2 · Qué se necesita *</legend>
+      <div class="tildes">{chips}</div>
+      <label class="campo" id="cuantos-d6" hidden><b>¿Cuántos dados de 6?</b><input name="d6" inputmode="numeric" placeholder="Ej.: 5"></label>
+      <label class="campo"><b>¿Algo más?</b><input name="otro" placeholder="Ej.: un vaso para tirar los dados, un reloj"></label>
+      <div class="fila3">
+        <label class="campo"><b>Mínimo</b><small>jugadores</small><input name="jmin" inputmode="numeric" placeholder="2"></label>
+        <label class="campo"><b>Máximo</b><small>jugadores</small><input name="jmax" inputmode="numeric" placeholder="6"></label>
+        <label class="campo"><b>Duración</b><small>aprox.</small><input name="duracion" placeholder="20 min"></label>
+      </div>
+      <label class="campo"><b>Edad</b><small>Si hay que saber sumar, mentir bien, etc.</small><input name="edad" placeholder="Ej.: desde 8 años"></label>
+    </fieldset>
+    <fieldset><legend>3 · Cómo se juega</legend>
+      {campo("objetivo", "Objetivo", "Qué hay que lograr para ganar, en una o dos frases.", "Ej.: quedarse sin cartas antes que los demás.", 2, True)}
+      {campo("prep", "Preparación", "Cuántas cartas se reparten, quién empieza, qué va en la mesa.", "Ej.: se reparten 5 cartas a cada uno, se da vuelta una y el resto queda boca abajo como pozo. Empieza el de la derecha del que reparte.")}
+      {campo("turno", "Un turno, paso a paso", "Qué hace el que juega y qué pasa después. Usá una línea por paso.", "Ej.:\n1. Tirás una carta del mismo palo o número que la de arriba.\n2. Si no tenés, robás del pozo.\n3. Pasa al siguiente.", 6, True)}
+      {campo("puntos", "Puntos, cartas especiales o combinaciones", "Cuánto vale cada cosa. Si no hay, dejalo vacío.", "Ej.: el 2 hace robar dos al siguiente. Escalera = 50 puntos.")}
+      {campo("fin", "Fin de la partida y cómo se gana", "Cuándo termina y quién gana. Qué pasa si hay empate.", "Ej.: el primero que llega a 100. Si empatan, juegan una mano más.", 3, True)}
+      {campo("variantes", "Variantes y reglas de la casa", "Cómo lo juegan distinto en otros lados, o reglas opcionales.", "Ej.: en mi casa el que pierde baraja la próxima.", 3)}
+      {campo("notas", "Algo más", "Trucos, dudas, de dónde lo sacaste, si no te acordás de una parte.", "", 2)}
+    </fieldset>
+    <fieldset><legend>4 · ¿Quién lo manda?</legend>
+      <label class="campo"><b>Tu nombre o apodo</b><small>Opcional, para agradecerte en las reglas.</small><input name="quien" placeholder="Ej.: el Colo"></label>
+    </fieldset>
+    <button class="grande" type="submit">Ver cómo queda →</button>
+    <button class="discreto" type="button" data-sug-borrar>Borrar todo y empezar de nuevo</button>
+  </form>
+  <section id="sug-salida" class="sug-salida" hidden></section>
+</main>
+<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>
+<script src="../sugerir.js?v={ASSET_V}" defer></script>"""
+    return pagina("Sugerí un juego · Piltrafa", cuerpo, "../", clase="pag-juego", ruta="sugerir/",
+                  desc="¿Conocés un juego con cartas, dados o papel? Mandá las reglas para sumarlo a Piltrafa.")
+
+
 def app(juegos):
     """App instalable (PWA): manifest, íconos y service worker que guarda todo menos los PDF para usar sin internet."""
     import hashlib
@@ -434,7 +496,7 @@ def app(juegos):
             rel = os.path.relpath(os.path.join(raiz, n), SALIDA).replace(os.sep, "/")
             if rel.startswith("pdf/") or rel in ("sw.js", ".nojekyll"):
                 continue
-            if rel in ("piltrafa.css", "compartir.js"):
+            if rel in ("piltrafa.css", "compartir.js", "sugerir.js"):
                 rel += "?v=" + ASSET_V  # igual que en las páginas: así nunca queda un estilo viejo guardado
             archivos.append("./" if rel == "index.html" else rel[:-len("index.html")] if rel.endswith("/index.html") else rel)
     archivos.sort()
@@ -462,6 +524,7 @@ def main():
         shutil.copy(os.path.join(svg, origen + ".svg"), os.path.join(SALIDA, destino + ".svg"))
     shutil.copy(os.path.join(AQUI, "piltrafa.css"), SALIDA)
     shutil.copy(os.path.join(AQUI, "compartir.js"), SALIDA)
+    shutil.copy(os.path.join(AQUI, "sugerir.js"), SALIDA)
     open(os.path.join(SALIDA, "costado.svg"), "w", encoding="utf-8").write(costado_svg())
     for j in juegos:
         os.makedirs(os.path.join(SALIDA, j["clave"]))
@@ -471,6 +534,8 @@ def main():
     open(os.path.join(SALIDA, "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos))
     os.makedirs(os.path.join(SALIDA, "aviso-legal"))
     open(os.path.join(SALIDA, "aviso-legal", "index.html"), "w", encoding="utf-8").write(pagina_aviso())
+    os.makedirs(os.path.join(SALIDA, "sugerir"))
+    open(os.path.join(SALIDA, "sugerir", "index.html"), "w", encoding="utf-8").write(pagina_sugerir())
     open(os.path.join(SALIDA, ".nojekyll"), "w").close()
     app(juegos)
     print(f"Sitio en {SALIDA}: {len(juegos)} juegos")

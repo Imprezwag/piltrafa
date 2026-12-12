@@ -200,3 +200,33 @@ article h2::before { content: ""; position: absolute; left: 0; top: -15px; width
   border: 1.5px solid var(--linea); background: var(--blanco); color: var(--tinta); }
 .cp-link .grande { margin: 0; width: auto; padding: 12px 16px; font-size: 15px; }
 @media (min-width: 700px) { #compartir-panel { place-items: center; } }
+
+/* ---------- sugerí un juego ---------- */
+.sugerir fieldset { border: 0; margin: 26px 0 0; padding: 0; }
+.sugerir legend { font: 800 21px/1.2 var(--marca); padding: 0 0 6px; width: 100%; border-bottom: 3px solid var(--tinta); margin-bottom: 14px; }
+.campo { display: block; margin: 0 0 16px; }
+.campo b { display: block; font-size: 16px; }
+.campo small { display: block; color: var(--grafito); font-size: 14px; margin: 1px 0 6px; }
+.campo input, .campo textarea, .campo select { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px 14px;
+  font: 400 16px/1.45 var(--texto); color: var(--tinta); background: var(--blanco); border: 2px solid var(--linea); border-radius: 12px; }
+.campo textarea { resize: vertical; min-height: 64px; }
+.campo input:focus, .campo textarea:focus, .campo select:focus { outline: none; border-color: var(--tinta); }
+.campo ::placeholder { color: var(--grafito); opacity: .7; }
+.tildes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tilde input { position: absolute; opacity: 0; pointer-events: none; }
+.tilde span { display: inline-block; padding: 10px 14px; border: 2px solid var(--linea); border-radius: 99px; background: var(--blanco);
+  font-size: 15px; cursor: pointer; }
+.tilde input:checked + span { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.tilde input:checked + span::before { content: "✓ "; }
+.tilde input:focus-visible + span { outline: 3px solid var(--grafito); outline-offset: 2px; }
+.fila3 { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 10px; }
+.sugerir form > .grande { margin-top: 26px; }
+.sugerir form > .discreto { display: block; margin: 4px auto 0; }
+.sug-salida { margin-top: 34px; padding-top: 14px; border-top: 3px solid var(--tinta); }
+.sug-salida h2 { font-size: 26px; margin: 0 0 12px; }
+.sug-salida .grande { text-align: center; text-decoration: none; }
+.sug-salida .discreto { display: block; text-align: center; }
+.sug-pre { white-space: pre-wrap; word-break: break-word; font: 400 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--blanco);
+  border: 1px solid var(--linea); border-radius: 12px; padding: 14px; max-height: 340px; overflow: auto; }
+.aviso-falta { color: var(--falta); font-weight: 600; font-size: 15px; }
+.sug-link { text-align: center; color: var(--grafito); font-size: 15px; margin: 18px 0 0; }
