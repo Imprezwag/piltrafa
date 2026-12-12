@@ -59,3 +59,7 @@ herramientas/sitio/                generador del sitio índice
 ## Cómo se actualiza
 
 El trabajo diario ocurre en los archivos del proyecto de Claude (`/mnt/project-files/`). Para pasar lo nuevo acá: `herramientas/sincronizar.sh`, revisar el diff, commit y push. Las versiones editables de los diseños también están en Canva (carpeta Piltrafa).
+
+## Licencia
+
+© 2026 Imprezwag. Piltrafa™ y su logo son marca de Imprezwag. Reglas e imprimibles: CC BY-NC-SA 4.0 · código: MIT · tipografías: SIL OFL 1.1. Detalle en [LICENSE](LICENSE) y en el [aviso legal](https://imprezwag.github.io/piltrafa/aviso-legal/).

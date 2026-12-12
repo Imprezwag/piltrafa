@@ -1,0 +1,46 @@
+Piltrafa · juegos de mesa caseros
+© 2026 Imprezwag. Todos los derechos sobre la marca reservados.
+
+Este repositorio tiene tres licencias distintas, según el tipo de material.
+
+1. TEXTOS E IMPRIMIBLES — Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)
+   Aplica a: las reglas (juegos/*/reglas.md y sus versiones en el sitio), las tarjetas, mazos, planillas y
+   demás imprimibles (PDF y HTML), las ilustraciones y los diseños de las piezas 3D (STL y SCAD).
+   Podés copiarlos, imprimirlos, compartirlos y adaptarlos, siempre que:
+     - cites la fuente ("Piltrafa · Imprezwag", con link a https://imprezwag.github.io/piltrafa/),
+     - no los uses con fines comerciales (no se venden, ni impresos ni en digital),
+     - si los modificás, compartas el resultado con esta misma licencia.
+   Texto completo: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es
+
+2. CÓDIGO — Licencia MIT
+   Aplica a: los generadores y herramientas (herramientas/, juegos/_estilo/*.py, juegos/*/imprimibles/generar.py
+   y similares) y al código del sitio (HTML, CSS y JavaScript del sitio índice).
+
+   Copyright (c) 2026 Imprezwag
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+   to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions
+   of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+   THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+   IN THE SOFTWARE.
+
+3. TIPOGRAFÍAS — SIL Open Font License 1.1
+   Las fuentes embebidas (Fraunces, Archivo Narrow, Inter, Cinzel, EB Garamond) son de sus autores y se
+   distribuyen con su propia licencia. Detalle en juegos/_estilo/fuentes/LICENCIAS.md.
+
+MARCA
+   "Piltrafa"™, el logotipo, la marca gráfica (la mesita: naipe y dado) y el sello son marca de Imprezwag.
+   No están incluidos en las licencias anteriores: no se pueden usar para identificar otros productos ni
+   para sugerir que una obra derivada es oficial. Para citar la fuente alcanza con el nombre y el link.
+
+JUEGOS TRADICIONALES Y NOMBRES DE TERCEROS
+   Los juegos tradicionales (Truco, Escoba del 15, Chinchón, Generala, Póker, Diez mil y otros) son de
+   dominio público: lo que se licencia acá es la redacción de las reglas y el diseño de las piezas, no el juego.
+   Los nombres de juegos, productos o marcas de terceros que se mencionan como referencia (por ejemplo
+   Amnesia, Farkle o Kingdom Come: Deliverance) pertenecen a sus respectivos dueños, y Piltrafa no está
+   asociado a ellos.
