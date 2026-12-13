@@ -286,7 +286,7 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17", ruta
 def _asset_v():
     import hashlib
     h = hashlib.sha1()
-    for n in ("piltrafa.css", "compartir.js", "sugerir.js"):
+    for n in ("piltrafa.css", "compartir.js", "sugerir.js", "miset.js"):
         h.update(open(os.path.join(AQUI, n), "rb").read())
     return h.hexdigest()[:8]
 
@@ -299,6 +299,52 @@ def boton_compartir(titulo, texto, url, etiqueta="Compartir", raiz=""):
     return (f'<button class="compartir" data-compartir data-titulo="{esc(titulo)}" data-texto="{esc(texto)}" '
             f'data-url="{esc(url)}"><picture><source srcset="{raiz}marca-negativo.svg" media="(prefers-color-scheme: dark)">'
             f'<img src="{raiz}marca.svg" alt="" width="22" height="22"></picture>{esc(etiqueta)}</button>')
+
+
+def sets_por_jugador(j, h):
+    """Juegos con una tarjeta por jugador: una tabla de reglas.md con columnas Set y Poder (y Color, Uso opcionales).
+    Devuelve (botón, capa, datos) para el modo "Jugar con mi set" del celu, o ("", "") si el juego no tiene sets."""
+    filas, cab = [], None
+    for linea in j["cuerpo"].splitlines():
+        if not linea.strip().startswith("|"):
+            if filas:
+                break
+            cab = None
+            continue
+        celdas = [c.strip() for c in linea.strip().strip("|").split("|")]
+        if cab is None:
+            cab = [texto_plano(c).lower() for c in celdas]
+            if not ("set" in cab and "poder" in cab):
+                cab = []
+            continue
+        if not cab or set(linea) <= set("|-: "):
+            continue
+        filas.append(dict(zip(cab, celdas)))
+    if not filas:
+        return "", ""
+    sets = []
+    for i, f in enumerate(filas):
+        color = texto_plano(f.get("color", "")).strip()
+        hexa = COLORES.get(color.lower(), j["acento"])
+        nombre = re.sub(r"\s*\(.*?\)\s*$", "", texto_plano(f["set"])).strip()
+        apodo = re.search(r"\((.*?)\)", texto_plano(f["set"]))
+        sets.append({"id": re.sub(r"[^a-z0-9]+", "-", (color or nombre).lower()).strip("-") or str(i),
+                     "nombre": nombre, "color": color + (f" · {apodo.group(1)}" if apodo else ""),
+                     "poder": md_inline(f["poder"]), "uso": texto_plano(f.get("uso", "")),
+                     "hex": hexa, "texto": contraste_txt(hexa), "dado": dado_svg(5, hexa, "dado ms-dado")})
+    def tramo(patron, hasta):
+        m = re.search(patron + r"(.*?)(?=" + hasta + r"|$)", h, re.S)
+        return m.group(1).strip() if m else ""
+    reglas = tramo(r"<h3[^>]*>Cómo se usan</h3>", r"<h[23]|<p><strong>Variante")
+    puntos = tramo(r"<h2[^>]*>[^<]*Puntuaci[oó]n[^<]*</h2>", r"<h3[^>]*>Ejemplos|<h2")
+    datos = {"juego": j["clave"], "nombre": j["nombre"], "sets": sets, "reglas": reglas, "puntos": puntos,
+             "ayuda": "Todos tiran los mismos dados comunes. Cada uno elige un set y ese es su poder toda la partida."}
+    boton = '<button class="miset-boton" id="miset-abrir" type="button">Jugar con mi set</button>'
+    js_datos = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
+    capa = ('<div id="miset" class="miset" hidden role="dialog" aria-label="Mi set"></div>'
+            f'<script type="application/json" id="sets-datos">{js_datos}</script>'
+            f'<script src="../miset.js?v={ASSET_V}" defer></script>')
+    return boton, capa
 
 
 def pagina_juego(j, claves):
@@ -325,6 +371,7 @@ def pagina_juego(j, claves):
         pdfs = (f'<section id="imprimir" class="imprimir"><h2>Para imprimir</h2>{"".join(items)}'
                 '<p class="nota">A4, al <b>100 %</b> (sin "ajustar a la página"). Tarjetas tamaño naipe con marcas de corte; '
                 'los dorsos van en hojas aparte para doble faz, girando por el borde largo.</p></section>')
+    ms_boton, ms_capa = sets_por_jugador(j, h)
     cuerpo = f"""
 <header class="cinta" style="--ac:{j['acento']};--ac-t:{contraste_txt(j['acento'])}">
   <a href="../" class="volver" aria-label="Volver al índice">‹</a>
@@ -335,6 +382,7 @@ def pagina_juego(j, claves):
   <h1>{esc(j['nombre'])}</h1>
   <p class="bajada">{esc(j['bajada'])}</p>
   <div class="ficha">{''.join(chips)}</div>
+  {ms_boton}
   {'<a class="boton-imp" href="#imprimir">🖨 Material para imprimir</a>' if j['pdfs'] else ''}
   <details class="toc"><summary>Índice de las reglas</summary><ol>{indice}</ol></details>
   <article>{h}</article>
@@ -342,7 +390,7 @@ def pagina_juego(j, claves):
   <p class="version">{esc(j['version'])}</p>
 </main>
 <div class="compartir-fila">{boton_compartir(f"{j['nombre']}: reglas en Piltrafa", f"Mirá las reglas de {j['nombre']} en Piltrafa. " + GANCHO, SITIO + j['clave'] + "/", "Compartir estas reglas", "../")}</div>
-<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>"""
+<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>{ms_capa}"""
     return pagina(f"{j['nombre']} · reglas · Piltrafa", cuerpo, "../", clase="pag-juego", acento=j["acento"],
                   ruta=j["clave"] + "/", desc=j["bajada"])
 
@@ -502,7 +550,7 @@ def app(juegos):
             rel = os.path.relpath(os.path.join(raiz, n), SALIDA).replace(os.sep, "/")
             if rel.startswith("pdf/") or rel in ("sw.js", ".nojekyll"):
                 continue
-            if rel in ("piltrafa.css", "compartir.js", "sugerir.js"):
+            if rel in ("piltrafa.css", "compartir.js", "sugerir.js", "miset.js"):
                 rel += "?v=" + ASSET_V  # igual que en las páginas: así nunca queda un estilo viejo guardado
             archivos.append("./" if rel == "index.html" else rel[:-len("index.html")] if rel.endswith("/index.html") else rel)
     archivos.sort()
@@ -531,6 +579,7 @@ def main():
     shutil.copy(os.path.join(AQUI, "piltrafa.css"), SALIDA)
     shutil.copy(os.path.join(AQUI, "compartir.js"), SALIDA)
     shutil.copy(os.path.join(AQUI, "sugerir.js"), SALIDA)
+    shutil.copy(os.path.join(AQUI, "miset.js"), SALIDA)
     open(os.path.join(SALIDA, "costado.svg"), "w", encoding="utf-8").write(costado_svg())
     for j in juegos:
         os.makedirs(os.path.join(SALIDA, j["clave"]))
