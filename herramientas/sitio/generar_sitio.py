@@ -33,12 +33,12 @@ GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
 COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
 ORDEN = ["truco", "generala", "chinchon", "escoba-del-15", "poker", "jodete", "desconfio", "diez-mil",
-         "chin", "bazas", "dash", "dados-de-taberna"]
+         "ahorcado", "impostor", "garabatos", "quien-soy", "dibujo-en-la-espalda", "policia-y-ladron", "chin", "bazas", "dash", "dados-de-taberna"]
 
 
 def credito(raiz=""):
     return (f'<span class="credito">© 2026 <a href="https://github.com/Imprezwag/piltrafa">Imprezwag</a> · Piltrafa™ · '
-            f'<a href="{raiz}sugerir/">Sugerí un juego</a> · <a href="{raiz}aviso-legal/">Aviso legal</a></span>')
+            f'<a href="{raiz}pasatiempos/">Pasatiempos</a> · <a href="{raiz}sugerir/">Sugerí un juego</a> · <a href="{raiz}aviso-legal/">Aviso legal</a></span>')
 
 # Nombres lindos para los PDF conocidos; el resto sale del nombre del archivo.
 ETIQUETAS = {
@@ -286,7 +286,7 @@ def pagina(titulo, cuerpo, raiz, extra_head="", clase="", acento="#1F1A17", ruta
 def _asset_v():
     import hashlib
     h = hashlib.sha1()
-    for n in ("piltrafa.css", "compartir.js", "sugerir.js"):
+    for n in ("piltrafa.css", "compartir.js", "sugerir.js", "pasatiempos.js"):
         h.update(open(os.path.join(AQUI, n), "rb").read())
     return h.hexdigest()[:8]
 
@@ -367,6 +367,7 @@ def pagina_indice(juegos):
     <a class="discreto" href="#todos" data-ver-todos>o mirá todos los juegos</a>
     <div id="instalar" hidden></div>
     {boton_compartir("Piltrafa · juegos de mesa caseros", COMPARTIR_TXT, SITIO, "Compartir Piltrafa")}
+    <a class="discreto" href="pasatiempos/">¿Para uno solo? Sudokus y sopas de letras para imprimir →</a>
     <a class="discreto" href="sugerir/">¿Conocés otro juego? Sugerilo →</a>
   </section>
   <section class="pregunta" id="q" hidden></section>
@@ -481,6 +482,49 @@ def pagina_sugerir():
                   desc="¿Conocés un juego con cartas, dados o papel? Mandá las reglas para sumarlo a Piltrafa.")
 
 
+def pagina_pasatiempos():
+    """Sudokus y sopas de letras armados en el navegador (pasatiempos.js), 2 por A4, con soluciones al final."""
+    def radios(nombre, ops, marcado):
+        return "".join(f'<label class="tilde"><input type="radio" name="{nombre}" value="{v}"{" checked" if v == marcado else ""}><span>{t}</span></label>'
+                       for v, t in ops)
+    cuerpo = f"""
+<header class="cinta" style="--ac:#3D4450;--ac-t:#F3ECDF">
+  <a href="../" class="volver" aria-label="Volver al índice">‹</a>
+  <a href="../" class="sello-mini"><img src="../marca.svg" alt="">PILTRAFA</a>
+</header>
+<main class="reglas pasatiempos">
+  <h1>Pasatiempos</h1>
+  <p class="bajada">Para cuando no hay con quién jugar: <b>sudokus y sopas de letras</b> nuevos cada vez, armados acá mismo.
+  Elegí, tocá <b>Imprimir</b> y salen 2 por hoja A4 (se corta al medio), con las soluciones al final.</p>
+  <form id="pt-form" autocomplete="off">
+    <fieldset><legend>Qué querés</legend>
+      <div class="tildes">{radios("tipo", [("sudoku", "Sudoku"), ("sopa", "Sopa de letras"), ("mezcla", "Uno y uno")], "sudoku")}</div>
+    </fieldset>
+    <fieldset><legend>Dificultad</legend>
+      <div class="tildes">{radios("nivel", [("facil", "Fácil"), ("medio", "Medio"), ("dificil", "Difícil")], "facil")}</div>
+    </fieldset>
+    <fieldset id="pt-tema"><legend>Tema de la sopa</legend>
+      <label class="campo"><b>Tema</b><select name="tema"></select></label>
+      <label class="campo"><b>O tus propias palabras</b><small>Separadas por coma. Si escribís, se usan estas en lugar del tema.</small>
+        <textarea name="propias" rows="2" placeholder="Ej.: abuela, mate, verano, pileta, bicicleta, sandía"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Cuántas hojas</legend>
+      <label class="campo"><select name="hojas">{"".join(f'<option value="{n}">{n} hoja{"s" if n > 1 else ""} ({2 * n} pasatiempos)</option>' for n in range(1, 6))}</select></label>
+    </fieldset>
+    <button class="grande" type="button" id="pt-imprimir">🖨 Imprimir</button>
+    <button class="grande sec" type="submit">↻ Armar otros</button>
+  </form>
+  <div id="pt-salida" class="pt-salida"></div>
+  <p class="sub mas">¿Querés más tipos de acertijo para jugar en el celu o la compu? La
+  <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">colección de Simon Tatham</a> tiene 40 (en inglés),
+  gratis, sin publicidad y de código abierto.</p>
+</main>
+<footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>
+<script src="../pasatiempos.js?v={ASSET_V}" defer></script>"""
+    return pagina("Pasatiempos · Piltrafa", cuerpo, "../", clase="pag-juego", acento="#3D4450", ruta="pasatiempos/",
+                  desc="Sudokus y sopas de letras nuevos cada vez, para imprimir y resolver con lápiz.")
+
+
 def app(juegos):
     """App instalable (PWA): manifest, íconos y service worker que guarda todo menos los PDF para usar sin internet."""
     import hashlib
@@ -502,7 +546,7 @@ def app(juegos):
             rel = os.path.relpath(os.path.join(raiz, n), SALIDA).replace(os.sep, "/")
             if rel.startswith("pdf/") or rel in ("sw.js", ".nojekyll"):
                 continue
-            if rel in ("piltrafa.css", "compartir.js", "sugerir.js"):
+            if rel in ("piltrafa.css", "compartir.js", "sugerir.js", "pasatiempos.js"):
                 rel += "?v=" + ASSET_V  # igual que en las páginas: así nunca queda un estilo viejo guardado
             archivos.append("./" if rel == "index.html" else rel[:-len("index.html")] if rel.endswith("/index.html") else rel)
     archivos.sort()
@@ -531,6 +575,7 @@ def main():
     shutil.copy(os.path.join(AQUI, "piltrafa.css"), SALIDA)
     shutil.copy(os.path.join(AQUI, "compartir.js"), SALIDA)
     shutil.copy(os.path.join(AQUI, "sugerir.js"), SALIDA)
+    shutil.copy(os.path.join(AQUI, "pasatiempos.js"), SALIDA)
     open(os.path.join(SALIDA, "costado.svg"), "w", encoding="utf-8").write(costado_svg())
     for j in juegos:
         os.makedirs(os.path.join(SALIDA, j["clave"]))
@@ -542,6 +587,8 @@ def main():
     open(os.path.join(SALIDA, "aviso-legal", "index.html"), "w", encoding="utf-8").write(pagina_aviso())
     os.makedirs(os.path.join(SALIDA, "sugerir"))
     open(os.path.join(SALIDA, "sugerir", "index.html"), "w", encoding="utf-8").write(pagina_sugerir())
+    os.makedirs(os.path.join(SALIDA, "pasatiempos"))
+    open(os.path.join(SALIDA, "pasatiempos", "index.html"), "w", encoding="utf-8").write(pagina_pasatiempos())
     open(os.path.join(SALIDA, ".nojekyll"), "w").close()
     app(juegos)
     print(f"Sitio en {SALIDA}: {len(juegos)} juegos")
