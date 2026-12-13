@@ -47,7 +47,7 @@ Convenciones:
 | 18 | ¿Quién soy? | Lápiz y papel: papelito en la frente, preguntas de sí o no (personaje, objeto, número o dibujo) | Papelitos, lapicera y cinta o post-it (o un mazo: carta en la frente) | 3–10 | 15–30 min | v0.2, borrador | [quien-soy/](quien-soy/reglas.md) |
 | 19 | Garabatos (+ variante +18) | Lápiz y papel: dibujar y adivinar por equipos contra reloj | Hojas, lapiceras, papelitos · cronómetro (celu) · 1 dado opcional | 4–12 en equipos | 30–45 min | v0.2, borrador · variante picante solo adultos marcada aparte | [garabatos/](garabatos/reglas.md) |
 | 20 | Ahorcado | Lápiz y papel: adivinar una palabra letra por letra | Papel y lapicera (o pizarrón) | 2 o más | 3–5 min por palabra | v0.2, reglas tradicionales | [ahorcado/](ahorcado/reglas.md) |
-| 21 | Policía y ladrón (poliladron) | Al aire libre: equipos, atrapar y rescatar | Nada · lugar para correr y algo que marque la cárcel | 6 o más | 10–20 min | v0.2, borrador (a confirmar que es este juego) | [policia-y-ladron/](policia-y-ladron/reglas.md) |
+| 21 | Mafia | Lápiz y papel: roles secretos con narrador, noche y día, encontrar a los asesinos | Papelitos y birome, o un mazo español o de póker para repartir roles · 1 narrador que no juega | 6–20 + narrador | 20–45 min | v0.1, reglas clásicas, a probar | [mafia/](mafia/reglas.md) |
 
 **Pasatiempos para uno** (sudokus y sopas de letras para imprimir): página [Pasatiempos](https://imprezwag.github.io/piltrafa/pasatiempos/) del sitio, se generan ahí mismo.
 

@@ -33,7 +33,7 @@ GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
 COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
 ORDEN = ["truco", "generala", "chinchon", "escoba-del-15", "poker", "jodete", "desconfio", "diez-mil",
-         "ahorcado", "impostor", "garabatos", "quien-soy", "dibujo-en-la-espalda", "policia-y-ladron", "chin", "bazas", "dash", "dados-de-taberna"]
+         "ahorcado", "impostor", "garabatos", "quien-soy", "dibujo-en-la-espalda", "mafia", "chin", "bazas", "dash", "dados-de-taberna"]
 
 
 def credito(raiz=""):
