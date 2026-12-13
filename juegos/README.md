@@ -42,6 +42,7 @@ Convenciones:
 | 13 | Karioka | Cartas: 7 rondas con contratos de piernas y escaleras (rummy, pariente de la Loba) | 2 mazos de póker con comodines para 3–5 (1 mazo para 2; 3 mazos para 6–8) · papel y lapicera | 2–8 (ideal 4) | 60–90 min (7 rondas) | v1.0, reglas de Maite, comodines y pozo confirmados por ella | [karioka/](karioka/reglas.md) |
 | 14 | Canasta | Cartas: rummy en parejas, juntar canastas de 7 | 2 mazos de póker + 4 comodines (108) · papel y lapicera | 4 en parejas (2–3 y 6 en variantes) | 60–120 min (a 5000) | v1.0, reglas clásicas + variantes | [canasta/](canasta/reglas.md) |
 | 15 | Loba | Cartas: rummy de bajar piernas y escaleras, eliminación a 101 | 2 mazos de póker + 4 comodines (108) · papel y lapicera | 2–5 (6 con 3 mazos) | 30–60 min | v1.0, Loba de menos tradicional + variantes | [loba/](loba/reglas.md) |
+| 22 | Solitario | Cartas para uno: Klondike (el de la compu) + Reloj y Pirámide de yapa | 1 mazo de póker o 1 baraja española de 40 (o 48) · sin papel | 1 | 5–15 min por mano | v1.0, Klondike clásico + versión española | [solitario/](solitario/reglas.md) |
 
 ## Accesorios
 

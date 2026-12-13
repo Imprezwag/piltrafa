@@ -8,9 +8,9 @@ Todo sale bajo el sello editorial **Piltrafa**: sello común, cada juego con su 
 
 | Si tenés… | Podés jugar |
 |---|---|
-| 🂠 **Baraja española de 40** | [Truco](juegos/truco/reglas.md) · [Escoba del 15](juegos/escoba-del-15/reglas.md) · [Desconfío](juegos/desconfio/reglas.md) · [Chin](juegos/chin/reglas.md) · [Bazas](juegos/bazas/reglas.md) · [Jodete](juegos/jodete/reglas.md) (sin comodín) |
+| 🂠 **Baraja española de 40** | [Truco](juegos/truco/reglas.md) · [Solitario](juegos/solitario/reglas.md) (para uno) · [Escoba del 15](juegos/escoba-del-15/reglas.md) · [Desconfío](juegos/desconfio/reglas.md) · [Chin](juegos/chin/reglas.md) · [Bazas](juegos/bazas/reglas.md) · [Jodete](juegos/jodete/reglas.md) (sin comodín) |
 | 🂠 **Baraja española de 50** (con comodines) | [Dash](juegos/dash/reglas.md) · [Chinchón](juegos/chinchon/reglas.md) · [Jodete](juegos/jodete/reglas.md) · más todos los de 40 sacando 8, 9 y comodines |
-| 🂡 **Mazo de póker** | [Póker](juegos/poker/reglas.md) · [Dash](juegos/dash/reglas.md) (adaptado) |
+| 🂡 **Mazo de póker** | [Solitario](juegos/solitario/reglas.md) (para uno) · [Póker](juegos/poker/reglas.md) · [Dash](juegos/dash/reglas.md) (adaptado) |
 | 🂡🂡 **Dos mazos de póker** (con comodines) | [Loba](juegos/loba/reglas.md) · [Canasta](juegos/canasta/reglas.md) · [Karioka](juegos/karioka/reglas.md) (con 2 jugadores alcanza uno) |
 | 🎲 **5 dados d6** | [Generala](juegos/generala/reglas.md) · [Diez mil](juegos/diez-mil/reglas.md) |
 | 🎲 **6 dados d6** (mejor de colores) | [Dados de Taberna](juegos/dados-de-taberna/reglas.md) |
@@ -36,6 +36,7 @@ Todo sale bajo el sello editorial **Piltrafa**: sello común, cada juego con su 
 | 13 | [Karioka](juegos/karioka/reglas.md) | Póker (1 mazo cada 2–3 jugadores) con comodines · papel y lapicera | 2–8 | 60–90 min | — |
 | 14 | [Canasta](juegos/canasta/reglas.md) | 2 mazos de póker + 4 comodines · papel y lapicera | 4 en parejas (2–6) | 60–120 min | — |
 | 15 | [Loba](juegos/loba/reglas.md) | 2 mazos de póker + 4 comodines · papel y lapicera | 2–5 (6) | 30–60 min | — |
+| 22 | [Solitario](juegos/solitario/reglas.md) | Póker 52 o española 40/48 | 1 | 5–15 min | — |
 
 Índice detallado (estado de cada juego, accesorios impresos en 3D): [`juegos/README.md`](juegos/README.md).
 
