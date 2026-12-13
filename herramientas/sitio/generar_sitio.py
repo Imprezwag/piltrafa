@@ -515,9 +515,17 @@ def pagina_pasatiempos():
     <button class="grande sec" type="submit">↻ Armar otros</button>
   </form>
   <div id="pt-salida" class="pt-salida"></div>
-  <p class="sub mas">¿Querés más tipos de acertijo para jugar en el celu o la compu? La
-  <a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">colección de Simon Tatham</a> tiene 40 (en inglés),
-  gratis, sin publicidad y de código abierto.</p>
+  <section class="mas">
+  <h2>¿Querés más?</h2>
+  <p class="sub">Sitios gratis con montones de pasatiempos ya hechos (no son de Piltrafa, tienen su propia publicidad):</p>
+  <ul>
+    <li><a href="https://cvc.cervantes.es/ensenanza/pasatiempos/">Instituto Cervantes</a>: crucigramas, sopas de letras y juegos de lógica en castellano.</li>
+    <li><a href="https://www.pasatiempos10.com/pasatiempos-gratis/">Pasatiempos10</a>: crucigramas, sopas y sudokus en PDF para imprimir.</li>
+    <li><a href="https://quiz.es/juegos-online/">iQuiz</a>: crucigramas, sudokus, sopas y jeroglíficos, con descargas.</li>
+    <li><a href="https://elpais.com/juegos/">Juegos de El País</a>: crucigrama, sudoku y sopa del día, para jugar online.</li>
+    <li><a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">Colección de Simon Tatham</a>: 40 acertijos de lógica, sin publicidad (en inglés).</li>
+  </ul>
+  </section>
 </main>
 <footer class="pie"><a href="../">← Todos los juegos de Piltrafa</a><br>{credito("../")}</footer>
 <script src="../pasatiempos.js?v={ASSET_V}" defer></script>"""

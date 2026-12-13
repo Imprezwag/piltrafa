@@ -1,7 +1,7 @@
 # Policía y ladrón (poliladrón) — Reglas completas
 <!-- piltrafa: n=21 · mazo=- · dados=0 · papel=no · jugadores=6-30 · acento=#3D4450 -->
 
-> El de la plaza y el recreo: unos son la cana, los otros los chorros. La cana atrapa y lleva a la comisaría; los chorros que siguen sueltos rescatan a los presos tocándoles la mano. No hace falta nada más que lugar para correr y ganas de transpirar.
+> **Ojo: es un juego de chicos corriendo, no de cartas ni de papel.** El de la plaza y el recreo: unos son la cana, los otros los chorros. La cana atrapa y lleva a la comisaría; los chorros que siguen sueltos rescatan a los presos tocándoles la mano. No hace falta nada más que lugar para correr y ganas de transpirar.
 > Versión 0.2 · 12/12/2026 · Estado: borrador, reglas de patio
 
 | Ficha | |

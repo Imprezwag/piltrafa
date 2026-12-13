@@ -68,7 +68,7 @@ Gana el primero que llega a **10**. Si dos llegan en la misma vuelta, desempatan
 
 - Nombre propio **"Garabatos"**, genérico, para no usar el nombre registrado del juego comercial de dibujar y adivinar ni el de su versión adulta.
 - Reglas del dibujo (5 segundos para pensar, nada de letras, números ni rayitas, la X solo para tachar, "todos juegan") tomadas de cómo se juega el juego comercial (ver fuentes). Claude cambió el tablero por **puntos a 10**, que no necesita nada impreso, y puso las categorías en un **dado**.
-- La variante **+18** va dentro del mismo juego como sección marcada y **sin lista de palabras escrita**: las pone cada mesa. *(Claude, a confirmar con Santi: si prefiere, se separa como juego aparte para que no salga en el índice general.)*
+- La variante **+18** es la versión adulta del juego de dibujar que pidió Santi (13/12). Va dentro del mismo juego, como sección marcada y **sin lista de palabras escrita**: las pone cada mesa, y no usa el nombre comercial de la versión adulta.
 - Fuentes: [reglas resumidas del juego comercial](https://lehi-innovation.github.io/boardgame-rules/rules/pictionary/) · [Que.es, "Cómo jugar"](https://www.que.es/2020/12/23/como-jugar-pictionary/).
 
 ### Pendiente de prueba

@@ -43,7 +43,7 @@ Convenciones:
 | 14 | Canasta | Cartas: rummy en parejas, juntar canastas de 7 | 2 mazos de póker + 4 comodines (108) · papel y lapicera | 4 en parejas (2–3 y 6 en variantes) | 60–120 min (a 5000) | v1.0, reglas clásicas + variantes | [canasta/](canasta/reglas.md) |
 | 15 | Loba | Cartas: rummy de bajar piernas y escaleras, eliminación a 101 | 2 mazos de póker + 4 comodines (108) · papel y lapicera | 2–5 (6 con 3 mazos) | 30–60 min | v1.0, Loba de menos tradicional + variantes | [loba/](loba/reglas.md) |
 | 16 | Dibujo en la espalda | Lápiz y papel: adivinar por el tacto (parejas o cadena tipo teléfono descompuesto) | Hojas y lapicera · sin cartas ni dados | 2 o más (ideal 4–10) | 10–20 min | v0.2, borrador | [dibujo-en-la-espalda/](dibujo-en-la-espalda/reglas.md) |
-| 17 | Impostor | Lápiz y papel: deducción social, uno no sabe la palabra (solo la categoría) | Papelitos y lapicera · un repartidor que no juega (rota) | 4–12 | 5–10 min por partida | v0.2, base de Santi, detalles a confirmar | [impostor/](impostor/reglas.md) |
+| 17 | Impostor | Lápiz y papel: deducción social, uno no sabe la palabra (solo la categoría) | Papelitos y lapicera · un repartidor que no juega (rota) | 4–12 | 5–10 min por partida | v0.3, base confirmada por Santi | [impostor/](impostor/reglas.md) |
 | 18 | ¿Quién soy? | Lápiz y papel: papelito en la frente, preguntas de sí o no (personaje, objeto, número o dibujo) | Papelitos, lapicera y cinta o post-it (o un mazo: carta en la frente) | 3–10 | 15–30 min | v0.2, borrador | [quien-soy/](quien-soy/reglas.md) |
 | 19 | Garabatos (+ variante +18) | Lápiz y papel: dibujar y adivinar por equipos contra reloj | Hojas, lapiceras, papelitos · cronómetro (celu) · 1 dado opcional | 4–12 en equipos | 30–45 min | v0.2, borrador · variante picante solo adultos marcada aparte | [garabatos/](garabatos/reglas.md) |
 | 20 | Ahorcado | Lápiz y papel: adivinar una palabra letra por letra | Papel y lapicera (o pizarrón) | 2 o más | 3–5 min por palabra | v0.2, reglas tradicionales | [ahorcado/](ahorcado/reglas.md) |
@@ -61,4 +61,4 @@ Convenciones:
 
 | Mazo | Qué trae | Tarjetas | Carpeta |
 |---|---|---|---|
-| Juegos con baraja española | Portada, índice, jerarquía del truco + Truco, Escoba del 15, Chinchón, Desconfío, Jodete, Chin y Bazas | 32 póker + dorsos | [mazo-reglas-espanola/](mazo-reglas-espanola/README.md) |
+| Juegos con baraja española | Portada, índice, jerarquía del truco + Truco, Escoba del 15, Chinchón, Desconfío, Jodete, Chin y Bazas | 34 póker + dorsos | [mazo-reglas-espanola/](mazo-reglas-espanola/README.md) |

@@ -2,7 +2,7 @@
 <!-- piltrafa: n=17 · mazo=- · dados=0 · papel=si · jugadores=4-12 · acento=#3D4450 -->
 
 > El de la juntada: todos saben la palabra secreta menos uno, el impostor, que tiene que caretearla sabiendo solo la categoría. Cada uno tira una palabra por vuelta y al final se echa a alguien. Se gana mintiendo bien o sacando al mentiroso.
-> Versión 0.2 · 12/12/2026 · Estado: base de Santi, detalles a confirmar
+> Versión 0.3 · 13/12/2026 · Estado: base confirmada por Santi, falta probarlo en la mesa
 
 | Ficha | |
 |---|---|
@@ -61,7 +61,8 @@ Comidas · Animales · Lugares del barrio · Laburos · Deportes · Cosas de la 
 ## 7. Decisiones
 
 - **De Santi:** papelitos, se dice **solo la categoría**, **una palabra por vuelta** y **se echa a uno** por votación.
-- **Sumado por Claude a partir de cómo se juega hoy** (ver fuentes), a confirmar: el repartidor que no juega y rota, el voto señalando a la cuenta de tres, empate = otra vuelta, el tiro del impostor para adivinar la palabra, 2 impostores desde 8 jugadores, dos vueltas de pistas con 4 a 6 y la versión con mazo.
+- **Santi confirmó (13/12):** el que pone la palabra **no juega** esa partida (repartidor que rota).
+- **Sumado por Claude a partir de cómo se juega hoy** (ver fuentes), sin objeción de Santi: el voto señalando a la cuenta de tres, empate = otra vuelta, el tiro del impostor para adivinar la palabra, 2 impostores desde 8 jugadores, dos vueltas de pistas con 4 a 6 y la versión con mazo.
 - Nombre genérico "Impostor", como le dice todo el mundo. No se usa el nombre de ninguna app.
 - Fuentes: [El Destape, "Juego del impostor: reglas y cómo jugar"](https://www.eldestapeweb.com/atr/juegos/juego-del-impostor-reglas-y-como-jugar-20251231163030) · [Guezzer, reglas, variantes y puntos](https://guezzer.com/es/blog/juego-del-impostor-reglas.html).
 
