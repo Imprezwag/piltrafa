@@ -2,7 +2,7 @@
 <!-- piltrafa: n=13 · mazo=poker · dados=0 · papel=si · jugadores=2-8 · acento=#1E5A43 -->
 
 > Siete rondas, siete contratos, y cada ronda te piden algo más jodido: primero dos piernitas, al final tres escaleras. Rummy con mazo de póker, primo hermano de la Loba y del Carioca chileno. El que corta se ríe, el que se queda con el joker en la mano llora.
-> Versión 0.9 · 12/12/2026 · Estado: **reglas de Maite, corregidas y completadas · falta confirmar comodines y el manotazo al pozo**
+> Versión 1.0 · 13/12/2026 · Estado: **reglas de Maite, corregidas y confirmadas por ella**
 > Origen: tradicional · Lo mandó: **Maite** (por "Sugerí un juego"). Lo que escribió, tal cual, en [`fuente/maite-original.md`](fuente/maite-original.md).
 
 | Ficha | |
@@ -57,7 +57,11 @@ Fijate que en cada ronda el contrato justo te deja **una carta suelta**: esa es 
 4. **Tirás** una al pozo, boca arriba.
 
 ### El manotazo al pozo
-Si al que le toca **no le sirve** la carta del pozo y levanta del mazo, cualquier otro la puede **pedir** antes de que la tapen. Si saltan dos a la vez, gana el que está **más cerca hacia la derecha** del que la tiró (el que juega antes). El que la manotea se la queda **sin tirar nada** (queda con una carta de más) y el juego sigue como venía. Cuando cae otra carta encima, la de abajo queda **tapada** y ya fue.
+Si al que le toca **no le sirve** la carta del pozo y levanta del mazo, cualquier otro la puede **pedir** antes de que la tapen. Es gratis: no hay carta de castigo. El que la manotea se la queda **sin tirar nada** (queda con una carta de más) y el juego sigue como venía.
+
+**¿Y si la quieren dos?** Manda el orden de juego: la prioridad va en **sentido antihorario arrancando del que la tiró**, o sea, el que juega antes tiene más derecho. Y vale aunque ya la hayas agarrado: si la tenés en la mano y otro te dice "no, pará, la quiero yo" y está **antes que vos en la vuelta** (a tu izquierda), cagaste: se la devolvés.
+
+Cuando cae otra carta encima, la de abajo queda **tapada** y ya fue.
 
 ### Se acabó el mazo
 Se da vuelta el pozo (menos la de arriba), se mezcla y sigue la joda.
@@ -93,7 +97,7 @@ Cada familia lo juega a su manera (en Chile ni siquiera hay dos casas que lo jue
 |---|---|---|
 | Comodines | jokers + ases rojos | solo jokers (el as rojo es un as y listo) · solo ases rojos, sin jokers · los 2 también son comodín |
 | Cuántos comodines | no más que las cartas de verdad | uno solo por combinación al bajar el contrato (Chile) · máximo 2 en la mano |
-| Manotazo al pozo | gratis | el que manotea levanta además una del mazo de castigo (Chile y el *Contract rummy*) · prohibido |
+| Manotazo al pozo | gratis, con prioridad por orden de juego | el que manotea levanta además una del mazo de castigo (Chile y el *Contract rummy*) · prohibido |
 | Joker en la mesa | queda fijo | el que tiene la carta que reemplaza la pone y se lleva el comodín |
 | Cartas por ronda | 7, 8, 9… hasta 13 | 12 en todas las rondas (Chile) |
 | As en la escalera | abajo o arriba, sin dar la vuelta | da la vuelta: Q-K-A-2 vale (muchas mesas chilenas) |
@@ -105,15 +109,14 @@ Cada familia lo juega a su manera (en Chile ni siquiera hay dos casas que lo jue
 - **Nombre:** queda "Karioka" con K, como lo mandó Maite. En Chile y en los libros aparece como *Carioca*. *(Claude, 12/12/2026.)*
 - **Errata:** la última ronda decía "Tercer ronda"; es la **séptima**. *(Claude.)*
 - **Puntos:** "las negras (J, Q y K) valen 10" se leyó como **las figuras**, de cualquier color. "El as rojo 20" se extendió a **todos los ases = 20**, y joker = 50. Así figura el Carioca argentino en pagat.com y coincide con las mesas chilenas (as 20, joker 30 o 50). *(Claude, a confirmar.)*
-- **Comodines:** el texto dice que el as rojo es comodín y aparte habla de "el comodín 50": se tomó que **jokers y ases rojos** son comodines. Un as rojo que te queda en la mano vale 20 (es un as). *(Claude, a confirmar: con 2 mazos son 8 comodines dando vueltas, bastante más que en el Carioca chileno.)*
+- **Comodines:** **jokers y ases rojos** son comodines, los dos. Un as rojo que te queda en la mano vale 20 (es un as). *(Maite lo confirmó, 13/12/2026: "el as rojo y el comodín".)*
 - **Mazos:** "con un mazo juegan dos, se suman 2/3 por mazo extra" → 1 mazo para 2, 2 para 3–5, 3 para 6–8. *(Claude.)*
 - **Bajar:** se aclaró que el contrato se baja entero en un turno y que para colgar cartas hay que esperar al turno siguiente (Maite dice "en su próximo turno"; las reglas chilenas dicen lo mismo). *(Claude.)*
 - **Escalera con as:** el texto no decía; se tomó abajo o arriba sin dar la vuelta. La vuelta queda como variante. *(Claude.)*
-- **Manotazo:** el texto no dice si tiene castigo. Base sin castigo; el castigo queda como variante. *(Claude, a confirmar.)*
+- **Manotazo:** **sin castigo**, y la prioridad va en sentido antihorario desde el que tiró, aunque el otro ya la haya agarrado. El castigo chileno queda como variante. *(Maite lo confirmó, 13/12/2026.)*
 - **Duración y jugadores:** 45 min y 4 jugadores pasaron a 60–90 min y 2–8, por lo que tarda una partida de 7 rondas y por los mazos. *(Claude.)*
 
 ### Pendiente de prueba
-- Que Santi (y Maite) confirmen si el as rojo es comodín **además** del joker, y si el manotazo al pozo es gratis.
 - Jugar una a 4 con 2 mazos y ver cuánto dura y si sobran comodines.
 
 ## 10. Material e impresión
