@@ -23,6 +23,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 # Nombre provisorio del sello. Cambiarlo acá cambia todos los imprimibles.
 SELLO = "Piltrafa"
 BAJADA = "juegos de mesa caseros"
+SLOGAN = "Excusas tienen los que no juegan."  # elegido por Santi, 14/12
 # Índice de juegos y reglas (QR y link en las tarjetas). Sitio público: herramientas/sitio → GitHub Pages.
 INDICE_URL = "https://imprezwag.github.io/piltrafa/"  # GitHub Pages, publicado y probado el 12/12/2026
 INDICE_TEXTO = "imprezwag.github.io/piltrafa"         # versión corta que se imprime debajo del QR

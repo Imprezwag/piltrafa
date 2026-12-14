@@ -174,7 +174,9 @@ P.append(pagina(2, "Qué es Piltrafa",
     '<div class="dos"><div><p class="lead">Piltrafa es la editorial casera de nuestros juegos de mesa: juegos que se arman con lo que hay a mano '
     '(un mazo español o de póker, unos dados, papel y lapicera) y unas tarjetas impresas en casa.</p>'
     '<p>El nombre es rioplatense y se ríe un poco de sí mismo: nada de cajas brillantes, juegos que se gastan de tanto usarlos, '
-    'que pasan de mano en mano y se juegan en la sobremesa.</p></div>'
+    'que pasan de mano en mano y se juegan en la sobremesa.</p>'
+    f'<div class="sub">Slogan</div><p class="lead"><b>“{E.SLOGAN}”</b></p>'
+    '<p>Va suelto (portada del sitio, al compartir, tapa de la caja, portadas), nunca pegado al logotipo.</p></div>'
     '<div><div class="sub">Personalidad</div><ul class="lst">'
     '<li><b>Casera, no improvisada.</b> Hecha en casa pero prolija: retícula, márgenes y tipografía cuidados.</li>'
     '<li><b>Con humor.</b> El nombre y algunos títulos juegan; las reglas, nunca: son claras.</li>'
@@ -197,7 +199,7 @@ P.append(pagina(3, "La marca",
     '<ul class="lst"><li>El espacio libre alrededor es <b>la altura del dado</b> de la mesita (marcado en punteado).</li>'
     '<li>Dos armados: <b>vertical</b> (principal, mesita arriba y nombre abajo) y <b>horizontal</b> (mesita a la izquierda), para espacios bajos y anchos.</li>'
     '<li>La bajada es opcional; si se usa, va <b>al ancho justo del nombre</b>, de punta a punta, y pegada a él.</li>'
-    '<li>Bajada actual: “juegos de mesa caseros” (provisoria).</li></ul></div>'))
+    '<li>Bajada actual: “juegos de mesa caseros” (provisoria). El slogan no es la bajada: va aparte.</li></ul></div>'))
 
 # 4 · versiones y usos incorrectos
 neg = inl(SVGS["piltrafa-logotipo-negativo.svg"])
