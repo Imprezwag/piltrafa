@@ -1,7 +1,7 @@
 # Manualitos plegables · un juego, un acordeón
 
 > Las reglas de cada juego en una tira de paneles tamaño naipe (63 × 88 mm) plegada en zigzag. Cerrado queda del tamaño de una carta y se apila al lado del mazo. Imprimís solo el juego que quieras.
-> v0.1 · 14/12/2026 · maqueta del Truco mostrada a Santi, a confirmar el formato
+> v0.1 · 14/12/2026 · formato confirmado por Santi con la maqueta del Truco
 
 | Juego | Nº | Páginas | Paneles | Hojas A4 | Casa | Imprenta |
 |---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ El texto sale del mazo de reglas (`../mazo-reglas-espanola/imprimibles/generar.p
 
 ## Decisiones
 - **Un manualito por juego** en vez de un mazo de tarjetas sueltas con todos: se imprime solo el que querés y se dobla fácil. *(Santi, 14/12/2026)*
-- **Doblado al medio en vez de doble faz** para la versión casera: no hace falta impresora doble faz ni alinear frente y dorso, y el doble espesor aguanta mejor. Tiras de hasta 4 paneles por A4; más largo, dos tiras con pestaña. *(Claude, 14/12/2026, propuesto a Santi con la maqueta del Truco)*
+- **Doblado al medio en vez de doble faz** para la versión casera: no hace falta impresora doble faz ni alinear frente y dorso, y el doble espesor aguanta mejor. Tiras de hasta 4 paneles por A4; más largo, dos tiras con pestaña. *(propuesto por Claude, Santi lo eligió el 14/12/2026)*
 - **El QR va una sola vez**, en la contratapa (que queda a la vista con el manualito cerrado), en vez de en cada portada y última tarjeta. *(Claude, 14/12/2026)*
 - **Tapa = el mantel del dorso** con el nombre grande: cerrado parece una carta del juego. *(Claude, 14/12/2026)*
 - El mazo de reglas de tarjetas sueltas sigue existiendo, pero el sitio muestra en cada juego solo su manualito. *(pedido de Santi, 14/12/2026)*
