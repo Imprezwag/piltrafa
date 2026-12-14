@@ -93,24 +93,30 @@ def svg_sello(tinta, papel, fondo=None):
             f'<circle cx="11" cy="50" r="1.6" fill="{tinta}"/><circle cx="89" cy="50" r="1.6" fill="{tinta}"/>'
             f'<g transform="translate(30 30)">{g_marca(tinta, papel)}</g></svg>')
 
+def track_al_ancho(t, f, size, objetivo):
+    """Espaciado (en em) para que el texto t mida justo `objetivo` de punta a punta."""
+    return (objetivo - ancho(t, f, size, 0)) / (size * max(len(t) - 1, 1))
+
+# Bajada (v0.3, corrección de Aldana en Canva, 14/12): va al ancho justo del nombre y más pegada a él.
 def svg_logotipo(tinta, papel, fondo=None, bajada=True):
     f, a = FR(), AN()
     wn = ancho(E.SELLO, f, 44, -.01)
-    wb = ancho(E.BAJADA.upper(), a, 10.5, .22)
-    W = 58 + max(wn, wb) + 6
-    H = 64 if bajada else 52
+    W = 58 + wn + 6
+    H = 60 if bajada else 52
     bg = f'<rect width="{W:.1f}" height="{H}" fill="{fondo}"/>' if fondo else ""
-    b = f'<g fill="{tinta}">{texto(E.BAJADA.upper(), a, 10.5, 60, 56, .22)}</g>' if bajada else ""
+    tb = track_al_ancho(E.BAJADA.upper(), a, 10.5, wn)
+    b = f'<g fill="{tinta}">{texto(E.BAJADA.upper(), a, 10.5, 60, 53, tb)}</g>' if bajada else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H}">{bg}'
             f'<g transform="translate(2 6) scale(1.2)">{g_marca(tinta, papel)}</g>'
             f'<g fill="{tinta}">{texto(E.SELLO, f, 44, 58, 41, -.01)}</g>{b}</svg>')
 
 def svg_vertical(tinta, papel, fondo=None, bajada=True):
     f, a = FR(), AN()
-    wn = ancho(E.SELLO, f, 40, -.01); wb = ancho(E.BAJADA.upper(), a, 8.6, .22) if bajada else 0
-    W = max(wn, wb, 64) + 8; H = 128 if bajada else 114
+    wn = ancho(E.SELLO, f, 40, -.01)
+    W = max(wn, 64) + 8; H = 123 if bajada else 114
     bg = f'<rect width="{W:.1f}" height="{H}" fill="{fondo}"/>' if fondo else ""
-    b = f'<g fill="{tinta}">{texto(E.BAJADA.upper(), a, 8.6, W/2, 120, .22, "middle")}</g>' if bajada else ""
+    tb = track_al_ancho(E.BAJADA.upper(), a, 8.6, wn)
+    b = f'<g fill="{tinta}">{texto(E.BAJADA.upper(), a, 8.6, W/2, 115, tb, "middle")}</g>' if bajada else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.1f} {H}">{bg}'
             f'<g transform="translate({W/2-34:.1f} 0) scale(1.7)">{g_marca(tinta, papel)}</g>'
             f'<g fill="{tinta}">{texto(E.SELLO, f, 40, W/2, 104, -.01, "middle")}</g>{b}</svg>')
@@ -160,7 +166,7 @@ P = []
 # 1 · portada
 P.append('<section class="hoja mm portada"><div class="pt-mantel"></div><div class="pt-in">'
          f'{inl(SVGS["piltrafa-vertical-positivo.svg"], w=72)}'
-         '<div class="pt-t">Manual de marca</div><div class="pt-s">Identidad editorial · versión 0.2 · diciembre 2026</div>'
+         '<div class="pt-t">Manual de marca</div><div class="pt-s">Identidad editorial · versión 0.3 · diciembre 2026</div>'
          '</div></section>')
 
 # 2 · qué es
@@ -181,7 +187,7 @@ P.append(pagina(2, "Qué es Piltrafa",
 
 # 3 · marca
 P.append(pagina(3, "La marca",
-    '<div class="tres al">'
+    '<div class="tres">'
     f'<div class="pz"><div class="pz-v">{inl(SVGS["piltrafa-marca-positivo.svg"], w=30)}</div><b>La mesita</b><span>Un naipe y un dado apoyados, usados pero no rotos: la carta con la punta comida y un pliegue; el dado entero, con el 3 despintado y rayitas de uso. Va en la cinta de cada tarjeta. Desde 3 mm.</span></div>'
     f'<div class="pz"><div class="pz-v">{inl(SVGS["piltrafa-vertical-positivo.svg"], w=34)}</div><b>El logotipo (principal)</b><span>Mesita arriba y PILTRAFA abajo. Para portadas, manuales y la caja. Desde 20 mm de ancho.</span></div>'
     f'<div class="pz"><div class="pz-v">{inl(SVGS["piltrafa-sello-positivo.svg"], w=42)}</div><b>El sello</b><span>Para dorsos, planillas y cierres. Desde 15 mm (por debajo, usar la mesita).</span></div>'
@@ -190,7 +196,7 @@ P.append(pagina(3, "La marca",
     f'<div class="resp"><div class="resp-in">{inl(SVGS["piltrafa-logotipo-positivo.svg"], w=80)}</div></div>'
     '<ul class="lst"><li>El espacio libre alrededor es <b>la altura del dado</b> de la mesita (marcado en punteado).</li>'
     '<li>Dos armados: <b>vertical</b> (principal, mesita arriba y nombre abajo) y <b>horizontal</b> (mesita a la izquierda), para espacios bajos y anchos.</li>'
-    '<li>La bajada es opcional; si se usa, alineada con el inicio del nombre.</li>'
+    '<li>La bajada es opcional; si se usa, va <b>al ancho justo del nombre</b>, de punta a punta, y pegada a él.</li>'
     '<li>Bajada actual: “juegos de mesa caseros” (provisoria).</li></ul></div>'))
 
 # 4 · versiones y usos incorrectos

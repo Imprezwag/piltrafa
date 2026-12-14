@@ -116,7 +116,7 @@ def logotipo(size_pt=22, tinta=TINTA, papel=PAPEL, nombre=None, bajada=None):
     nombre = nombre or SELLO; bajada = bajada or BAJADA
     return (f'<div class="logotipo" style="color:{tinta}">{marca(size_pt * .5, tinta, papel)}'
             f'<div><div class="lt-n" style="font-size:{size_pt}pt">{_html.escape(nombre)}</div>'
-            f'<div class="lt-b">{_html.escape(bajada)}</div></div></div>')
+            f'<div class="lt-b">{"".join(f"<span>{_html.escape(c) if c != chr(32) else chr(160)}</span>" for c in bajada)}</div></div></div>')
 
 
 # ------------------------------------------------------------------ iconografía (24×24, trazo)
@@ -359,7 +359,9 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: %(TI
 /* ---- logotipo ---- */
 .logotipo { display: inline-flex; align-items: center; gap: 2.4mm; }
 .lt-n { font-family: 'Fraunces'; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
-.lt-b { font: 600 6.6pt 'Archivo Narrow'; letter-spacing: .22em; text-transform: uppercase; margin-top: 1mm; }
+.logotipo > div { display: inline-grid; }
+/* bajada al ancho justo del nombre (v0.3): cada letra es un ítem y el flex las reparte */
+.lt-b { font: 600 6.6pt 'Archivo Narrow'; text-transform: uppercase; margin-top: .6mm; display: flex; justify-content: space-between; width: 0; min-width: 100%%; }
 
 @media print { html, body { background: none; } .hoja, .suelta { margin: 0; } .carta { outline: none; } }
 """ % dict(TINTA=TINTA, GRAFITO=GRAFITO, LINEA=LINEA)
