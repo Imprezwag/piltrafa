@@ -2,7 +2,7 @@
 <!-- piltrafa: n=21 · mazo=- · dados=0 · papel=si · jugadores=6-20 · acento=#3D4450 -->
 
 > El de la ciudad que duerme: uno hace de narrador y cuenta la historia, los demás cierran los ojos, y de noche la mafia se despierta y liquida a alguien. De día se arma el debate, todos se acusan y se echa a un sospechoso. Gana la mafia si se queda con el pueblo; gana el pueblo si los saca a todos.
-> Versión 0.1 · 13/12/2026 · Estado: borrador con reglas clásicas, falta probarlo en la mesa
+> Versión 0.2 · 14/12/2026 · Estado: borrador con reglas clásicas, falta probarlo en la mesa
 
 | Ficha | |
 |---|---|
@@ -61,9 +61,11 @@ El narrador llama a **todos los roles todas las noches**, aunque el que lo tení
 ### El día
 
 1. El narrador cuenta qué pasó, con todo el drama que quiera: "Encontraron a Lucas tirado en la vereda, con una zapatilla menos…". Si el médico lo salvó: "Hubo un intento de asesinato, pero la víctima zafó".
-2. El muerto **queda afuera**: no habla más, no vota, no hace caras. **No muestra su rol** (variante en §5).
+2. El muerto **queda afuera**: no habla más, no vota, no hace caras. ¿Muestra su carta? Se elige antes de empezar, las dos andan:
+   - **Se la lleva a la tumba** (no la muestra): más tensión y más difícil para el pueblo, nadie sabe a ciencia cierta quién cayó.
+   - **La muestra:** más rápido y más fácil, ideal para mesas nuevas o con chicos.
 3. **Debate:** 3 a 5 minutos. Todos acusan, se defienden, mienten, juran por su madre.
-4. **Votación:** a la cuenta de tres, todos **señalan** a uno. El que tiene **más de la mitad de los votos de los vivos** queda afuera y muestra su rol.
+4. **Votación:** a la cuenta de tres, todos **señalan** a uno. El que tiene **más de la mitad de los votos de los vivos** queda afuera (y muestra o no su carta, igual que el muerto de la noche).
    - Si nadie llega a la mitad, nadie sale ese día. (Para que no se estire: mano a mano entre los dos más votados.)
 5. Vuelve la noche.
 
@@ -77,7 +79,6 @@ Apenas se cumple una condición de §1, el narrador lo canta y todos muestran su
 - **Los enamorados:** la primera noche el narrador toca a dos jugadores; si muere uno, el otro se muere de pena. Si uno es de la mafia y el otro del pueblo, juegan para ellos dos.
 - **La curandera** (pueblo): tiene **una poción para salvar** y **una para matar**, una vez cada una en toda la partida.
 - **El padrino** (mafia): al comisario le aparece como del pueblo.
-- **Muertos que hablan:** el muerto muestra su rol al salir. Más rápido y más fácil para el pueblo.
 - **El chusma** (pueblo): de noche puede espiar entreabriendo los ojos mientras la mafia elige. Si lo pescan espiando, la mafia lo puede elegir en el acto.
 - **Sin narrador:** no se recomienda. Si no queda otra, los roles se reparten con cartas y la noche se juega con todos tocando la mesa, pero alguien igual tiene que ordenar los turnos.
 
@@ -100,11 +101,10 @@ Se separan **solo** las cartas que hacen falta, se mezclan y se reparte una boca
 
 - Lo pidió Santi (13/12): "uno juega de dios, cuenta una historia, el resto cierra los ojos, hay que encontrar al asesino, los jugadores abren los ojos por turnos según la carta que les toca, unos matan a otros y se arma debate". Es **Mafia**, creado por Dmitri Davidoff en la Universidad de Moscú (1986-87); el pariente con lobos es *Werewolf*.
 - Toma el Nº 21, que había quedado libre al sacar Policía y ladrón antes de publicarlo (Santi: no es estilo de juego de mesa).
-- Base clásica: mafia + médico + comisario + vecinos, victoria de la mafia al empatar en número, votación por mayoría. **Muertos callados que no muestran su rol** (más tensión): elección de Claude, a confirmar.
+- Base clásica: mafia + médico + comisario + vecinos, victoria de la mafia al empatar en número, votación por mayoría. Santi (14/12): mostrar o no la carta del muerto quedan como **dos alternativas** de tensión y dificultad, las dos funcionan.
 - Nombres de roles en rioplatense (comisario en vez de detective, vecino en vez de aldeano, curandera en vez de bruja, chusma en vez de niña): Claude. Cartas del mazo español: mapeo de Claude, siguiendo el de póker que se usa habitualmente.
 - Fuentes: [Wikipedia, "Mafia (party game)"](https://en.wikipedia.org/wiki/Mafia_(party_game)) (origen, proporción de mafiosos, roles) · [Cómo Jugar, "Mafia"](https://comojugar.com/estrategia/mafia/) · [PartyCard, guion del narrador, tabla de balance y reparto con mazo de póker](https://www.partycard.app/blog/mafia-game-rules).
 
 ### Pendiente de prueba
-- ¿El muerto muestra el rol o no? (base: no)
 - ¿Debate de 3 o de 5 minutos?
 - Tarjeta del narrador con el guion de la noche, tamaño naipe.
