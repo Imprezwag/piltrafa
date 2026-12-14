@@ -24,7 +24,7 @@
 
 En tu turno ponés **1 o más cartas boca abajo** en la pila del centro y **decís en voz alta** cuántas son y qué número son ("dos cincos"). Podés decir la verdad o **mentir** con el número. La cantidad no se puede falsear porque todos la ven.
 
-**Cómo lo juega Santi (base):** cada uno tira **la cantidad de cartas que quiera** y **declara** qué son; el otro puede desconfiar. No hay número obligado: es la variante **D (libre)** de §4. Las demás quedan como opcionales.
+**Cómo se juega acá (base):** cada uno tira **la cantidad de cartas que quiera** y **declara** qué son; cualquiera puede desconfiar. No hay número obligado: es la variante **D (libre)** de §4. Las demás quedan como opcionales.
 
 ## 3. ¡Desconfío!
 

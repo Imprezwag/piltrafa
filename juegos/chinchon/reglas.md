@@ -67,7 +67,7 @@ El que cerró suma su carta suelta (si le quedó una). Se anota todo en la plani
 
 ## 7. Variantes y reglas opcionales
 
-Santi no es jugador experto, así que se documentan las variantes más comunes para elegir en la mesa antes de empezar. La **base** es la de §1 a §6.
+Cada mesa juega el Chinchón a su manera y todas juran que la suya es la posta. Acá van las variantes que más circulan: arreglen antes de repartir y que nadie salga con "en mi casa se juega así" a mitad de la mano. La **base** es la de §1 a §6.
 
 | Tema | Base | Variantes que circulan |
 |---|---|---|

@@ -77,7 +77,7 @@ En cada mano, el que se queda sin cartas no suma nada. Los demás suman lo que l
 | Mazo agotado | se mezcla el pozo | se da vuelta el pozo sin mezclar (y el que tiene memoria la goza) |
 
 ### Loba "de más" (la otra Loba)
-En algunas mesas se juega al revés: se gana **sumando**. 11 cartas, los jokers y los 2 son comodines en escaleras (en piernas no), se levanta **todo el pozo**, cada carta bajada suma (as 3 o 1 según dónde esté, de 8 a K 2, de 3 a 7 1) y lo que te queda en la mano resta. El que corta suma +5 y la partida se termina a 150. Si Santi la quiere, se arma aparte con su número.
+En algunas mesas se juega al revés: se gana **sumando**. 11 cartas, los jokers y los 2 son comodines en escaleras (en piernas no), se levanta **todo el pozo**, cada carta bajada suma (as 3 o 1 según dónde esté, de 8 a K 2, de 3 a 7 1) y lo que te queda en la mano resta. El que corta suma +5 y la partida se termina a 150.<!-- interno --> Si Santi la quiere, se arma aparte con su número.<!-- /interno -->
 
 ## 8. Decisiones
 

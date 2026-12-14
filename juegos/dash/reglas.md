@@ -1,7 +1,7 @@
 # Dash — Reglas completas
 <!-- piltrafa: n=02 · mazo=espanola40|poker|propio · dados=0 · papel=si · jugadores=2-6 · acento=#1C2233 -->
 
-> Juego de cartas de memoria y descarte: tenés 4 cartas boca abajo, solo conocés 2, y gana quien termina con la suma más baja. Es la versión con baraja española que Santi jugaba como "Dash"; pertenece a la familia de *Amnesia*, *Cabo*, *Cambio* y el *Golf* de cartas.
+> Juego de cartas de memoria y descarte: tenés 4 cartas boca abajo, solo conocés 2, y gana quien termina con la suma más baja. Es la versión con baraja española de lo que en casa se jugaba como "Dash"; pertenece a la familia de *Amnesia*, *Cabo*, *Cambio* y el *Golf* de cartas.
 > Versión 1.0 · 12/12/2026 · Estado: **variante confirmada (Amnesia), en prueba de mesa**
 
 | Ficha | |
@@ -92,7 +92,7 @@ Las cartas de castigo se ponen al lado de tu cuadrado, boca abajo, y no se puede
 
 ## 6. Origen y otras variantes
 
-**Amnesia (la que jugaba Santi, base de estas reglas).** Juego comercial de 2021, 2 a 6 jugadores, mazo propio de 58 cartas. 4 cartas en 2 × 2, mirás las 2 de abajo, cantás "¡Amnesia!" con 6 o menos, cortes fuera de turno con castigo de 2 cartas, partida a 80 o 40 con prendas para el que pierde. Sus cartas especiales valen 11: Científico (mirarte), Detective (espiar), Ladrón (cambiar), Pescador (robar una carta a ciegas) y el 7 "DJ" (mezclar las cartas de otro). El comodín vale 0.
+**Amnesia (la base de estas reglas).** Juego comercial de 2021, 2 a 6 jugadores, mazo propio de 58 cartas. 4 cartas en 2 × 2, mirás las 2 de abajo, cantás "¡Amnesia!" con 6 o menos, cortes fuera de turno con castigo de 2 cartas, partida a 80 o 40 con prendas para el que pierde. Sus cartas especiales valen 11: Científico (mirarte), Detective (espiar), Ladrón (cambiar), Pescador (robar una carta a ciegas) y el 7 "DJ" (mezclar las cartas de otro). El comodín vale 0.
 
 Otras de la misma familia, por si se quieren probar:
 
@@ -104,7 +104,13 @@ Otras de la misma familia, por si se quieren probar:
 - **Rey de oros vale 0** (o −1), estilo el rey rojo del Cambio con póker.
 - **Prendas:** el que se pasa del límite cumple una prenda pactada antes.
 
-## 7. Decisiones (qué se tomó de dónde y por qué)
+## 7. Nota para mazo de póker
+
+- A = 1, 2–10 su número, J = 11, Q = 12, K = 13 (o figuras 10), comodín 0.
+- Especiales: **7** DJ, **9** Pescador, **J** Científico (mirarte), **Q** Detective (espiar), **K** Ladrón (cambiar). Comodines valen 0.
+- Opcional: **K roja vale 0**.
+
+## 8. Decisiones (qué se tomó de dónde y por qué)
 
 - **Base Amnesia (12/12, Santi):** Santi confirmó que es Amnesia, con varias cartas especiales (mezclar las de otro, ver una tuya, ver una de otro, etc.).
 - **Las 5 especiales de Amnesia en la baraja española:** el 7 sigue siendo el DJ como en el original; Científico, Detective y Ladrón van a Sota, Caballo y Rey, como la variante de Cabo con póker (J, Q, K); el Pescador va al 9, que solo está en el mazo de 50. Así ninguna carta baja (1 a 6) tiene poder y conviene guardarlas.
@@ -121,12 +127,6 @@ Otras de la misma familia, por si se quieren probar:
 ### Pendiente de prueba
 - ¿El Pescador se siente como castigo justo, o conviene que la carta pescada vaya a otro jugador?
 - ¿El umbral de 6 para cantar sirve con mazo de 40 (sin 0 ni comodines)? Puede que convenga subirlo a 7 u 8.
-
-## 8. Nota para mazo de póker
-
-- A = 1, 2–10 su número, J = 11, Q = 12, K = 13 (o figuras 10), comodín 0.
-- Especiales: **7** DJ, **9** Pescador, **J** Científico (mirarte), **Q** Detective (espiar), **K** Ladrón (cambiar). Comodines valen 0.
-- Opcional: **K roja vale 0**.
 
 ## 9. Material e impresión
 

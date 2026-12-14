@@ -77,7 +77,7 @@ Gana quien llega exacto a 10.000, o quien saca cinco 1 en una tirada.
 | **Robar el parcial** | Si te plantás con dados libres, el siguiente puede arrancar con tu parcial y esos dados en lugar de tirar 5 nuevos. Si hace cero, pierde. |
 | **Partida corta** | Meta 5.000. |
 
-## 6. Decisiones (qué se eligió y por qué)
+## 7. Decisiones (qué se eligió y por qué)
 
 Versión 0.1 escrita por Claude con la variante más difundida en Argentina, **sin confirmar por Santi**:
 
@@ -92,7 +92,7 @@ Versión 0.1 escrita por Claude con la variante más difundida en Argentina, **s
 - No juega reglas de la casa: "pisar", "tres ceros" y "robar el parcial" quedan solo como variantes opcionales.
 - Final exacto queda como en el punto 2 (Santi no lo objetó).
 
-## 6 bis. Diferencias con *Dados de Taberna*
+## 6. Diferencias con *Dados de Taberna*
 
 | | Diez mil | Dados de Taberna |
 |---|---|---|
@@ -110,9 +110,10 @@ Versión 0.1 escrita por Claude con la variante más difundida en Argentina, **s
 - Los poderes se usan igual que en *Dados de Taberna* v1.1 (1 dado por tirada, opcional; Par y Trinidad hasta 2; Maldito en todos).
 - **Prohibido usar un poder para armar los cinco 1** (Suerte, Pesado, Comodín o Diablo podrían dar la victoria instantánea demasiado fácil). Con poder, cinco 1 valen como trío de 1 + 200.
 - El final exacto hace interesantes al Maldito y al Dado Impar (te dejan "frenar" cerca de 10.000).
-- **No probado en mesa.** Si a Santi le interesa, se arman las tarjetas de set de *Dados de Taberna* con una línea extra para Diez mil.
+- **Ojo, que esto no se probó en la mesa todavía.** Si lo juegan, cuenten cómo les fue.
+<!-- interno -->Si Santi quiere, se arman las tarjetas de set de *Dados de Taberna* con una línea extra para Diez mil.<!-- /interno -->
 
-## 7. Material e impresión
+## 8. Material e impresión
 
 ### Tarjeta de ayuda (póker 63 × 88 mm, 9 por A4, contenido)
 - Frente: "DIEZ MIL" · tabla de puntos (§3) · "Entrás con 750 · Final exacto · Cinco 1 gana".

@@ -1,7 +1,7 @@
 # Bazas — Reglas completas
 <!-- piltrafa: n=12 · mazo=espanola40 · dados=0 · papel=si · jugadores=2-10 · acento=#2B4C7E -->
 
-> Juego de apostar manos exactas: al ver tus 4 cartas decís cuántas manos vas a ganar, con la **jerarquía del truco**. Si acertás no sumás nada; si le errás, sumás la diferencia. Gana el que menos suma. Así lo juega Santi; es pariente criollo de *La Podrida* española y del *Oh Hell!* inglés.
+> Juego de apostar manos exactas: al ver tus 4 cartas decís cuántas manos vas a ganar, con la **jerarquía del truco**. Si acertás no sumás nada; si le errás, sumás la diferencia. Gana el que menos suma. Es pariente criollo de *La Podrida* española y del *Oh Hell!* inglés.
 > Versión 1.0 · 12/12/2026 · Estado: **reglas de Santi, en prueba de mesa (el final de partida es propuesta de Claude)**
 
 | Ficha | |
@@ -28,7 +28,7 @@ Después de mirar las cartas, empezando por el de la derecha del que dio, cada u
 
 - Sale el de la derecha del que dio. Cada uno tira **una carta**, en orden.
 - Gana la mano la **carta más alta según la jerarquía del truco**. No hay triunfo ni obligación de seguir palo.
-- **Empate** (dos cartas del mismo escalón, ej. dos 3): gana la **primera que se tiró**. *(Propuesta de Claude, a probar.)*
+- **Empate** (dos cartas del mismo escalón, ej. dos 3): gana la **primera que se tiró**. <!-- interno -->*(Propuesta de Claude, a probar.)*<!-- /interno -->
 - El que gana **se guarda la mano** boca abajo frente a sí y sale en la siguiente.
 - Se juegan las 4 manos.
 
@@ -41,9 +41,10 @@ Al terminar la ronda, cada uno compara las manos ganadas con su apuesta:
 | **Acertaste** el número exacto | **0** |
 | **Le erraste** (por más o por menos) | **la diferencia**. Ej.: dijiste 2 y ganaste 0 → +2 |
 
-## 5. Fin de la partida (propuesta, a probar)
+## 5. Fin de la partida
 
-Santi no tenía definido cuándo termina. Dos opciones:
+<!-- interno -->Santi no tenía definido cuándo termina: propuesta de Claude, a probar.<!-- /interno -->
+Arreglen antes cuál de las dos juegan:
 - **Por rondas (base):** se juegan tantas rondas como para que todos den **2 veces** (con 4 jugadores, 8 rondas). Gana quien suma **menos**.
 - **Por límite:** el primero que llega a **10 puntos** pierde; gana el que menos tiene en ese momento.
 
