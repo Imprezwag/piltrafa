@@ -7,6 +7,7 @@
 ## 1. Nombre y marca
 
 - **Nombre: Piltrafa** (elegido por Santi, 12/12) · bajada "juegos de mesa caseros" (provisoria). Se cambia en una sola línea: `SELLO = "..."` en `estilo.py`.
+- **Slogan: "Excusas tienen los que no juegan."** (elegido por Santi, 14/12; `SLOGAN` en `estilo.py`). Va en la portada del sitio, al compartir, en la tapa de la caja y en portadas. No reemplaza a la bajada: el slogan va suelto, nunca pegado al logotipo.
 - **Marca ("la mesita"):** un naipe y un dado apoyados, **usados pero no rotos**: carta con la punta comida y un pliegue; dado negro entero, con el punto del centro raspado y rayitas de uso. Funciona a un color y desde 3 mm. Va en la cinta de cada tarjeta.
 - **Logotipo:** vertical (principal: mesita arriba, PILTRAFA abajo) y horizontal. SVG en `marca/svg/`.
 - **Sello circular:** anillo con el nombre arriba y la bajada abajo, marca al centro. Va en dorsos y planillas.

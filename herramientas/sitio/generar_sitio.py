@@ -36,8 +36,8 @@ SALIDA = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(REP
 ESTILO = os.path.join(JUEGOS, "_estilo")
 
 SITIO = re.search(r'INDICE_URL\s*=\s*"([^"]+)"', open(os.path.join(ESTILO, "estilo.py"), encoding="utf-8").read()).group(1)
-GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
-COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
+GANCHO = "Excusas tienen los que no juegan."
+COMPARTIR_TXT = ("Excusas tienen los que no juegan. Contale a Piltrafa qué tenés en la mesa "
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
 ORDEN = ["truco", "generala", "chinchon", "loba", "karioka", "canasta", "escoba-del-15", "poker", "jodete", "desconfio", "diez-mil",
          "ahorcado", "impostor", "garabatos", "quien-soy", "dibujo-en-la-espalda", "mafia", "chin", "bazas", "solitario", "dash", "dados-de-taberna"]
@@ -492,7 +492,7 @@ def pagina_indice(juegos):
 <main id="app">
   <section class="portada" id="portada">
     {logo}
-    <p class="gancho">¿No sabés a qué jugar? <b>No seas una piltrafa.</b></p>
+    <p class="gancho">Excusas tienen <b>los que no juegan.</b></p>
     <p class="intro">Juegos para jugar con lo que haya en la mesa: <b>un mazo de cartas, unos dados, papel y lapicera</b>.
     Reglas completas para leer acá mismo y tarjetas tamaño naipe para imprimir y guardar con el mazo.</p>
     <button class="grande" data-ir="mesa">¿Qué tenés para jugar? →</button>

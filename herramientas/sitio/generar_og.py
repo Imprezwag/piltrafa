@@ -19,11 +19,11 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}
 body{{background:{mantel};display:flex}}
 .hoja{{margin:0 32px;flex:1;background:#F3ECDF;display:flex;align-items:center;gap:80px;padding:0 0 0 46px}}
 .logo svg{{width:310px;height:auto;display:block}}
-h1{{font:800 56px/1.08 'Fraunces';color:#1F1A17;margin:0}}
+h1{{font:800 54px/1.08 'Fraunces';color:#1F1A17;margin:0 0 26px}}
 h2{{font:800 34px/1.2 'Fraunces';color:#1F1A17;margin:18px 0 26px}}
 p{{font:400 24px/1.5 'Inter';color:#6B625A;margin:0;max-width:640px}}
 </style><div class="hoja"><div class="logo">{logo}</div><div>
-<h1>¿No sabés<br>a qué jugar?</h1><h2>No seas una piltrafa.</h2>
+<h1>Excusas tienen<br>los que no juegan.</h1>
 <p>Decí qué tenés en la mesa (cartas, dados, papel) y mirá qué podés jugar, con las reglas.</p></div></div>"""
 with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as t:
     t.write(html)
