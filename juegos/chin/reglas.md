@@ -27,7 +27,7 @@
 - **Una mano por carta** y de a una carta por vez. Si los dos tiran a la vez a la misma pila, vale la que quedó abajo (la primera); el otro retira la suya.
 - **Encadenar:** se puede seguir de largo (5, 6, 7, sota...) mientras tengas.
 - Cuando tirás una carta de tu fila, **reponés el hueco robando** de tu mazo. Cada uno roba y juega a su ritmo, **sin turnos**.
-- **Las pilas son acumulativas** *(Santi)*: hay **2 pilas (filas) en el centro**, las cartas se van apilando y **siempre cuenta solo la de arriba**.
+- **Las pilas son acumulativas**: hay **2 pilas (filas) en el centro**, las cartas se van apilando y **siempre cuenta solo la de arriba**.
 - **Orden de números:** 1-2-3-4-5-6-7-(8-9)-10-11-12, y **da la vuelta**: sobre un 12 va un 1 y viceversa.
 
 ## 3. ¡Chin!
@@ -39,7 +39,7 @@ Cuando las cartas de arriba de las **dos pilas tienen el mismo número**, el pri
 
 ## 4. Trabados
 
-**Como lo juega Santi:** cuando las pilas del centro se llenan y **no hay movimientos**, se juntan las cartas de las pilas **menos la última de arriba** de cada una, se **mezclan** y se sigue jugando: las dos de arriba quedan como nuevas pilas. Lo mezclado **vuelve al mazo del que se roba**, que sirve tanto para jugar como para destrabar descartes. *(Santi, 12/12/2026.)*
+**Como se juega en casa:** cuando las pilas del centro se llenan y **no hay movimientos**, se juntan las cartas de las pilas **menos la última de arriba** de cada una, se **mezclan** y se sigue jugando: las dos de arriba quedan como nuevas pilas. Lo mezclado **vuelve al mazo del que se roba**, que sirve tanto para jugar como para destrabar descartes.
 
 *Variante (Wikipedia):* si ninguno puede tirar, a la cuenta de tres los dos dan vuelta una carta de su mazo encima de una pila del centro y se sigue.
 

@@ -17,6 +17,13 @@ Cada reglas.md tiene que traer, debajo del título, una línea como:
   jugadores  rangos y valores: 2-6 · 2,4,6 · 2-4,6
   acento     color del juego (guía de estilo §2)
 Un juego sin esa línea no entra al sitio. Así, sumar un juego = carpeta nueva + reglas.md con su línea.
+
+Notas internas: quedan en el repo pero NO salen en el sitio.
+  - Secciones "## Decisiones…", "## Material e impresión", "## Pendiente…" (ver SECCIONES_INTERNAS).
+  - Cualquier comentario HTML <!-- ... --> y los bloques <!-- interno --> ... <!-- /interno -->.
+  - En la línea de versión, todo lo que viene desde "Estado:" en adelante.
+Después de generar, revisar_filtraciones() busca en el texto público nombres propios, "a confirmar",
+"propuesta de Claude", nombres de archivos, etc. Si encuentra algo, corta con error (y el deploy no sale).
 """
 import html, json, os, re, shutil, sys
 
@@ -47,7 +54,7 @@ ETIQUETAS = {
     "dash-mazo.pdf": ("Mazo propio de Dash", "50 cartas + 4 ayudas: no hace falta otro mazo"),
     "poker-imprimibles.pdf": ("Tarjetas de reglas y ranking", "9 de reglas + 9 de ranking (una por jugador) + dorsos"),
     "mazo-reglas-espanola.pdf": ("Mazo de reglas de la baraja española",
-                                 "32 tarjetas: Truco, Escoba, Chinchón, Desconfío, Jodete, Chin y Bazas"),
+                                 "Tarjetas tamaño naipe: Truco, Escoba, Chinchón, Desconfío, Jodete, Chin y Bazas"),
 }
 # Colores de dados (sets trucados y similares): nombre en la tabla → relleno del dado
 COLORES = {"blanco": "#FBF7EE", "rojo": "#C8312B", "amarillo": "#F2C230", "verde": "#2E8B4E", "azul": "#2457A8",
@@ -109,6 +116,72 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# Secciones de reglas.md que son notas de trabajo: se quedan en el repo, no se publican.
+SECCIONES_INTERNAS = r"Decisiones|Material e impresi[oó]n|Pendiente|Notas internas|Para generar"
+
+
+def sacar_interno(md_txt):
+    """Saca del markdown lo que es de cocina: comentarios, bloques interno y secciones internas."""
+    md_txt = re.sub(r"<!--\s*interno\s*-->.*?<!--\s*/interno\s*-->\n?", "", md_txt, flags=re.S)
+    md_txt = re.sub(r"<!--.*?-->\n?", "", md_txt, flags=re.S)
+    partes = re.split(r"(?m)^(?=##\s)", md_txt)
+    vivas = [p for p in partes if not re.match(r"##\s+(?:[\d.]+\s*(?:bis\s*)?)?(?:" + SECCIONES_INTERNAS + r")", p)]
+    md_txt = "".join(vivas)
+    # Lo mismo para ### sueltos con esos nombres (hasta el próximo título del mismo nivel o mayor)
+    return re.sub(r"(?ms)^###\s+(?:" + SECCIONES_INTERNAS + r").*?(?=^#{1,3}\s|\Z)", "", md_txt)
+
+
+# Lo que no puede aparecer nunca en el sitio público (texto visible, títulos, descripciones).
+FILTRACIONES = [
+    (r"\bClaude\b|\bGemini\b|\bChatGPT\b|\bIA\b|\bprompt", "menciona a la IA"),
+    (r"\bSanti(?:ago)?\b|\bAldana\b|\bjeremis", "nombre de una persona del proyecto"),
+    (r"(?i)\b(?:a|sin|por) confirmar\b|confirmad[oa]s? por|propuesta de|propuso", "nota de trabajo"),
+    (r"\bTODO\b|\bFIXME\b|\bXXX\b", "nota de trabajo"),
+    (r"(?i)pendiente de (?:diseño|prueba|confirmar)|estilo común|<fecha>|\bplantilla\b", "nota de trabajo"),
+    (r"\b[\w-]+\.(?:py|md|scad|css)\b|juegos/_|imprimibles/", "nombre de archivo del repo"),
+    (r"(?i)\bestado:\s", "estado interno de la versión"),
+    (r"\bbazas?\b|\babanico\b|la que manda", "término que en la mesa no se usa (se dice mano)"),
+]
+
+
+def revisar_filtraciones(salida, extra_ok=()):
+    """Recorre el HTML generado y devuelve [(archivo, motivo, fragmento)] con lo que no debería verse."""
+    malos = []
+    for raiz, _, archivos in os.walk(salida):
+        for a in archivos:
+            if not a.endswith(".html"):
+                continue
+            ruta = os.path.join(raiz, a)
+            h = open(ruta, encoding="utf-8").read()
+            # el JS no se lee (los datos que lleva, como las bajadas, también salen en las páginas de cada juego)
+            h = re.sub(r"(?s)<style.*?</style>|<script.*?</script>|<link[^>]*>", " ", h)
+            # atributos que se leen (title, alt, content, aria-label) cuentan; los href/src no
+            h = re.sub(r'\s(?:href|src|srcset|class|id|style|rel|type|media|name|property|data-[\w-]+)="[^"]*"', " ", h)
+            texto = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r'<[^>]*\s(?:content|alt|title|aria-label)="([^"]*)"[^>]*>', r" \1 ", h)))
+            texto = re.sub(r"\s+", " ", re.sub(r"https?://\S+", " ", texto))
+            for patron, motivo in FILTRACIONES:
+                for m in re.finditer(patron, texto):
+                    frag = texto[max(0, m.start() - 50):m.end() + 50]
+                    if not any(ok in frag for ok in extra_ok):
+                        malos.append((os.path.relpath(ruta, salida), motivo, frag))
+    return malos
+
+
+def listas_ok(md_txt):
+    """Python-Markdown es más estricto que GitHub: quiere línea en blanco antes de una lista y 4 espacios
+    para las sublistas. Sin esto, "Dos opciones:\n- a\n- b" salía como un párrafo con guiones."""
+    md_txt = re.sub(r"(?m)^ {1,3}(?=(?:[-*+]|\d+\.)\s)", "    ", md_txt)
+    item = re.compile(r"^(?:\s*(?:[-*+]|\d+\.)\s|\s{2,}\S)")
+    out, prev = [], ""
+    for linea in md_txt.split("\n"):
+        if re.match(r"(?:[-*+]|\d+\.)\s", linea) and prev.strip() and not item.match(prev) \
+                and not prev.lstrip().startswith(("|", "#", ">")):
+            out.append("")
+        out.append(linea)
+        prev = linea
+    return "\n".join(out)
+
+
 def parse_meta(txt):
     m = re.search(r"<!--\s*piltrafa:(.*?)-->", txt)
     if not m:
@@ -162,7 +235,11 @@ def cargar():
         nombre = re.sub(r"\s+—\s+Reglas.*$", "", titulo).strip()
         cita = re.findall(r"^>\s?(.*)$", txt.split("\n|", 1)[0], re.M)
         bajada = cita[0] if cita else ""
-        version = " ".join(cita[1:])
+        version = re.split(r"\s*·?\s*Estado:", cita[1] if len(cita) > 1 else "")[0].strip(" ·")
+        # Crédito a quien lo mandó por "Sugerí un juego" (el formulario promete agradecerle en las reglas)
+        mando = re.search(r"Lo mandó:\s*\**([^*·.(]+?)\**\s*(?:\(|·|\.|$)", " ".join(cita[2:]))
+        if mando:
+            version += f" · Lo mandó {mando.group(1).strip()}: ¡gracias!"
         f, span = ficha(txt)
         cuerpo = txt
         if span:
@@ -170,6 +247,7 @@ def cargar():
         cuerpo = re.sub(r"^#\s.*\n", "", cuerpo, count=1)
         cuerpo = re.sub(r"<!--\s*piltrafa:.*?-->\n?", "", cuerpo)
         cuerpo = re.sub(r"^(>.*\n)+", "", cuerpo.lstrip("\n"), count=1)
+        cuerpo = listas_ok(sacar_interno(cuerpo))
         # PDFs: los propios (menos las versiones "sueltas" para Canva) + el mazo de reglas si lo nombra
         pdfs = []
         imp = os.path.join(JUEGOS, clave, "imprimibles")
@@ -205,19 +283,6 @@ def enlaces(h, j, claves):
         return 'data-sin-link=""'   # archivos internos del repo: el texto queda, el link no
     h = re.sub(r'href="([^"]*)"', rep, h)
     return re.sub(r'<a data-sin-link="">(.*?)</a>', r"\1", h)
-
-
-def notas_plegadas(h):
-    """Las secciones de Decisiones van plegadas: son notas de diseño, no hacen falta para jugar."""
-    partes = re.split(r"(?=<h2)", h)
-    out = []
-    for p in partes:
-        m = re.match(r"<h2[^>]*>(.*?)</h2>", p)
-        if m and re.search(r"Decisiones", m.group(1)):
-            out.append(f'<details class="notas"><summary>Notas de diseño: qué se decidió y por qué</summary>{p}</details>')
-        else:
-            out.append(p)
-    return "".join(out)
 
 
 def contraste_txt(hexa):
@@ -352,9 +417,8 @@ def sets_por_jugador(j, h):
 def pagina_juego(j, claves):
     md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"], extension_configs={"toc": {"toc_depth": "2"}})
     h = md.convert(j["cuerpo"])
-    h = notas_plegadas(dados_en_tablas(enlaces(h, j, claves)))
-    indice = "".join(f'<li><a href="#{t["id"]}">{esc(t["name"])}</a></li>' for t in md.toc_tokens
-                     if "Decisiones" not in t["name"])
+    h = dados_en_tablas(enlaces(h, j, claves))
+    indice = "".join(f'<li><a href="#{t["id"]}">{esc(t["name"])}</a></li>' for t in md.toc_tokens)
     f = j["ficha"]
     chips = []
     for k, ic in (("Jugadores", "👥"), ("Duración", "⏱"), ("Edad", "🎂")):
@@ -367,9 +431,9 @@ def pagina_juego(j, claves):
         items = []
         for carpeta, nombre in j["pdfs"]:
             t, d = ETIQUETAS.get(nombre, (nombre[:-4].replace("-", " ").capitalize(), ""))
-            kb = os.path.getsize(os.path.join(JUEGOS, carpeta, "imprimibles", nombre)) // 1024
+            kb = f'{os.path.getsize(os.path.join(JUEGOS, carpeta, "imprimibles", nombre)) // 1024:,}'.replace(",", ".")
             items.append(f'<a class="pdf" href="../pdf/{nombre}" download><span class="pdf-ic">PDF</span>'
-                         f'<span><b>{esc(t)}</b><small>{esc(d)}{" · " if d else ""}{kb:,} KB</small></span></a>'.replace(",", "."))
+                         f'<span><b>{esc(t)}</b><small>{esc(d)}{" · " if d else ""}{kb} KB</small></span></a>')
         pdfs = (f'<section id="imprimir" class="imprimir"><h2>Para imprimir</h2>{"".join(items)}'
                 '<p class="nota">A4, al <b>100 %</b> (sin "ajustar a la página"). Tarjetas tamaño naipe con marcas de corte; '
                 'los dorsos van en hojas aparte para doble faz, girando por el borde largo.</p></section>')
@@ -493,7 +557,7 @@ def pagina_sugerir():
   <form id="sug" autocomplete="off">
     <fieldset><legend>1 · El juego</legend>
       <label class="campo"><b>Nombre *</b><small>Como le dicen ustedes.</small><input name="nombre" required placeholder="Ej.: Culo sucio, La guerra, Dudo"></label>
-      <label class="campo"><b>En una línea, qué tipo de juego es</b><small>De velocidad, de mentir, de sumar puntos, de bazas…</small><input name="linea" placeholder="Ej.: de mentir con los dados, gana el último que queda"></label>
+      <label class="campo"><b>En una línea, qué tipo de juego es</b><small>De velocidad, de mentir, de sumar puntos, de ganar manos…</small><input name="linea" placeholder="Ej.: de mentir con los dados, gana el último que queda"></label>
       <label class="campo"><b>¿De dónde sale?</b><select name="origen"><option value="">Elegí</option>
         <option>Tradicional, se juega en todos lados</option><option>De mi familia o mi grupo, con reglas propias</option>
         <option>Lo inventamos nosotros</option><option>Es de un juego que se vende y lo adaptamos</option></select></label>
@@ -650,7 +714,13 @@ def main():
     open(os.path.join(SALIDA, "pasatiempos", "index.html"), "w", encoding="utf-8").write(pagina_pasatiempos())
     open(os.path.join(SALIDA, ".nojekyll"), "w").close()
     app(juegos)
-    print(f"Sitio en {SALIDA}: {len(juegos)} juegos")
+    malos = revisar_filtraciones(SALIDA)
+    if malos:
+        print(f"\n✗ Se colaron {len(malos)} textos internos en el sitio (arreglá el reglas.md o marcalo como interno):")
+        for ruta, motivo, frag in malos:
+            print(f"  {ruta}: {motivo}: …{frag}…")
+        sys.exit(1)
+    print(f"Sitio en {SALIDA}: {len(juegos)} juegos · sin textos internos")
 
 
 if __name__ == "__main__":

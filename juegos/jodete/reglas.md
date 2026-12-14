@@ -28,7 +28,7 @@ Tirás al pozo **una carta del mismo palo o del mismo número** que la de arriba
 - Si se acaba el mazo, se mezcla el pozo menos la de arriba.
 
 ### Espejito (con 2 mazos)
-Si se juega con **dos mazos mezclados**, hay cartas repetidas. Cuando alguien tira una carta y vos tenés **la misma exacta** (mismo número y palo), podés **espejarla**: la tirás encima al instante, aunque no sea tu turno. El juego **sigue desde el siguiente a vos** (si es especial, el efecto lo aplica tu espejito). *(Santi, 12/12/2026.)*
+Si se juega con **dos mazos mezclados**, hay cartas repetidas. Cuando alguien tira una carta y vos tenés **la misma exacta** (mismo número y palo), podés **espejarla**: la tirás encima al instante, aunque no sea tu turno. El juego **sigue desde el siguiente a vos** (si es especial, el efecto lo aplica tu espejito).
 
 ### ¡Una! / ¡Jodete!
 Cuando te queda **una sola carta** tenés que decir "**¡Una!**" (o "última") antes de que juegue el siguiente. Si alguien te gana de mano y grita "**¡Jodete!**", robás **5 cartas** de castigo *(variante: 2)*.
@@ -41,8 +41,8 @@ Jugar o robar fuera de turno: **2 cartas** de castigo.
 |---|---|---|
 | **2** | El siguiente **roba 2**. Si tiene un 2, lo tira y se acumula (4, 6, 8…) para el que sigue. | igual en casi todas |
 | **1 (as)** | **Cambia el palo:** elegís el palo que sigue. Se puede tirar sobre cualquier carta. | en otras mesas el 10 o el 12 cambia el palo |
-| **7** | El siguiente **roba 1**. *(Santi)* | en otras mesas lo hace la sota |
-| **4** | **Tirás de nuevo:** jugás otra carta. *(Santi)* | en otras mesas el 4 invierte |
+| **7** | El siguiente **roba 1**. | en otras mesas lo hace la sota |
+| **4** | **Tirás de nuevo:** jugás otra carta. | en otras mesas el 4 invierte |
 | **10 (sota)** | sin efecto | en otras mesas roba 1 o saltea |
 | **11 (caballo)** | **Cambia el sentido** de juego (con 2 jugadores, volvés a jugar vos). | en otras mesas es el 4 |
 | **12 (rey)** | **Saltea** al siguiente. | en otras mesas es el 10 |

@@ -66,7 +66,7 @@ Gana quien llega o pasa **15 puntos** al terminar una mano. Si varios lo pasan e
 - **En parejas (4 o 6):** los compañeros juntan sus montones y cuentan juntos.
 - **Escoba obligada:** si podés hacer escoba, estás obligado a hacerla.
 - **Mesa inicial:** algunas mesas vuelven a repartir si salen dos reyes en la mesa, o no cuentan escoba en el reparto.
-- **Escoba de 10 / del 11:** mismas reglas pero sumando otro número (figuras valen distinto). No se documenta aparte.
+- **Escoba de 10 / del 11:** mismas reglas pero sumando otro número (figuras valen distinto). Si en tu casa se juega así, ya sabés de qué va.
 
 ## 6. Decisiones
 
