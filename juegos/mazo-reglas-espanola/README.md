@@ -1,12 +1,12 @@
 # Mazo de reglas · juegos con baraja española
 
-> 34 tarjetas póker (63 × 88 mm) para guardar en la caja junto a un mazo español: portada, índice "qué jugar", jerarquía del truco (Truco y Bazas) y las reglas resumidas de 7 juegos. Estilo Piltrafa.
+> 35 tarjetas póker (63 × 88 mm) para guardar en la caja junto a un mazo español: portada, índice "qué jugar", jerarquía del truco (Truco y Bazas) y las reglas resumidas de 7 juegos. Estilo Piltrafa.
 > v1.1 · 13/12/2026 (señas del truco)
 
 | Juego | Nº | Tarjetas | Reglas completas |
 |---|---|---|---|
 | Portada, índice y jerarquía del truco | — | 3 | — |
-| Truco | 06 | 9 (con 2 de señas) | [truco/reglas.md](../truco/reglas.md) |
+| Truco | 06 | 10 (con 2 de señas) | [truco/reglas.md](../truco/reglas.md) |
 | Escoba del 15 | 07 | 4 | [escoba-del-15/reglas.md](../escoba-del-15/reglas.md) |
 | Chinchón | 08 | 5 | [chinchon/reglas.md](../chinchon/reglas.md) |
 | Desconfío | 09 | 3 | [desconfio/reglas.md](../desconfio/reglas.md) |

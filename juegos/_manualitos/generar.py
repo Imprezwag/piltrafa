@@ -24,8 +24,9 @@ CARPETA = {"truco": "truco", "escoba": "escoba-del-15", "chinchon": "chinchon", 
 # Orden de páginas de contenido por juego (índices de sus tarjetas en el mazo; "J" = jerarquía del truco)
 # y cuántas van del lado del frente. La tapa es la pág. 1 y la contratapa (QR) la última del frente.
 ORDEN = {
-    # 0 Portada · 1 Reparto y manos · 2 Irse al mazo · 3-4 Señas · 5 Envido tantos · 6 Envido puntos · 7 Truco puntos · 8 Anotar
-    "truco": ([0, 1, "J", 7], [5, 6, 2, 3, 4, 8]),
+    # 0 Portada · 1 Reparto y manos · 2 Irse al mazo · 3 Equipos · 4-5 Señas · 6 Envido tantos · 7 Envido puntos · 8 Truco puntos · 9 Anotar
+    # [1, 2] = dos tarjetas en la misma página (así la tira del Truco queda en 6 paneles y entra en un A3 para imprenta)
+    "truco": ([0, [1, 2], "J", 8], [6, 7, 3, 4, 5, 9]),
     # 0 Portada · 1 Apuesta y manos · 2 Puntos y final
     "bazas": ([0], [1, "J", 2]),
 }
@@ -37,7 +38,10 @@ def contenido(clave):
     frente, dorso = ORDEN.get(clave, (None, None))
     if frente is None:   # por defecto: en el orden del mazo, lo que entre adelante
         return t, propias, None
-    pag = lambda i: ("Ayuda", MZ.c_jerarquia()) if i == "J" else propias[i]
+    def pag(i):
+        if i == "J": return ("Ayuda", MZ.c_jerarquia())
+        if isinstance(i, list): return (propias[i[0]][0], "".join(propias[k][1] for k in i))
+        return propias[i]
     return t, [pag(i) for i in frente + dorso], len(frente)
 
 
