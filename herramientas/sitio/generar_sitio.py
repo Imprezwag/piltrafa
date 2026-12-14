@@ -147,6 +147,20 @@ def texto_plano(s):
     return re.sub(r"<[^>]+>", "", md_inline(s))
 
 
+# Secciones del reglas.md que son notas de trabajo del proyecto (quién decidió qué, cómo se regeneran
+# los imprimibles, qué falta): quedan en el repo como knowledge, pero no se publican en el sitio.
+SECCIONES_INTERNAS = r"(?:Decisiones|Material e impresi[oó]n|Pendiente)"
+
+
+def solo_para_jugar(md):
+    """Saca del markdown lo que no es para el que juega: bloques <!-- interno -->…<!-- /interno -->
+    y las secciones ## internas (hasta el próximo ##)."""
+    md = re.sub(r"<!--\s*interno\s*-->.*?<!--\s*/interno\s*-->", "", md, flags=re.S)
+    partes = re.split(r"(?m)^(?=## )", md)
+    interna = re.compile(r"## (?:\d+(?:\.\d+)*\.?\s*)?" + SECCIONES_INTERNAS)
+    return "".join(p for p in partes if not interna.match(p))
+
+
 def cargar():
     juegos = []
     for clave in sorted(os.listdir(JUEGOS)):
@@ -170,6 +184,7 @@ def cargar():
         cuerpo = re.sub(r"^#\s.*\n", "", cuerpo, count=1)
         cuerpo = re.sub(r"<!--\s*piltrafa:.*?-->\n?", "", cuerpo)
         cuerpo = re.sub(r"^(>.*\n)+", "", cuerpo.lstrip("\n"), count=1)
+        cuerpo = solo_para_jugar(cuerpo)
         # PDFs: los propios (menos las versiones "sueltas" para Canva) + el mazo de reglas si lo nombra
         pdfs = []
         imp = os.path.join(JUEGOS, clave, "imprimibles")
@@ -177,6 +192,7 @@ def cargar():
             pdfs += [(clave, x) for x in sorted(os.listdir(imp)) if x.endswith(".pdf") and "sueltas" not in x]
         if "mazo-reglas-espanola" in f.get("Imprimibles", ""):
             pdfs.append(("mazo-reglas-espanola", "mazo-reglas-espanola.pdf"))
+        version = re.split(r"\s*·\s*Estado:", version)[0]   # el estado de trabajo no va al sitio
         meta.update(clave=clave, nombre=nombre, bajada=texto_plano(bajada), version=texto_plano(version),
                     ficha=f, cuerpo=cuerpo, pdfs=[q for q in pdfs if os.path.isfile(
                         os.path.join(JUEGOS, q[0], "imprimibles", q[1]))])
