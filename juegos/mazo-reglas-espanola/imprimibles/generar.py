@@ -23,7 +23,7 @@ JUEGOS = {  # clave: (nombre, Nº de colección del índice, acento)
     "desconfio": ("Desconfío", 9, "#3E4A55"), "jodete": ("Jodete", 10, "#A0481A"), "chin": ("Chin", 11, "#1F6A78"),
     "bazas": ("Bazas", 12, "#7A3E5C"),
 }
-T = {k: E.tema(k, n, num, **dict(KW, acento=ac)) for k, (n, num, ac) in JUEGOS.items()}
+T = {k: E.tema(k, n, num, **dict(KW, acento=ac, fuentes=["inter"] + (["boceto"] if k == "truco" else []))) for k, (n, num, ac) in JUEGOS.items()}
 
 
 # ------------------------------------------------------------------ ayudas
@@ -70,6 +70,120 @@ def c_jerarquia():
             + nota("Mismo escalón = empate (parda en el Truco)."))
 
 
+# ---- Señas del truco: caritas simples, el gesto en rojo
+ROJO = "#D3261E"
+MARCADOR = "#EE4026"   # rojo marcador del estilo boceto
+def cara(gesto, size=17, boceto=False):
+    """Carita de línea (tinta suave); solo el gesto de la seña va en rojo. Vista de frente, como ves a tu compañero.
+    boceto=True: trazo de lápiz tembleque + marcador rojo con flechas, en un recuadro apaisado."""
+    T_, R_ = ("#262626", MARCADOR) if boceto else ("#3A322C", ROJO)
+    g = f'stroke="{T_}" stroke-width="1.1" fill="none" stroke-linecap="round"'
+    r = f'stroke="{R_}" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"'
+    if boceto:
+        g = f'stroke="{T_}" stroke-width=".85" fill="none" stroke-linecap="round" filter="url(#lapiz)"'
+        r = f'stroke="{R_}" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#marcador)"'
+    ojoI = f'<circle cx="14.5" cy="19" r="1.4" fill="{T_}"/>'; ojoD = f'<circle cx="25.5" cy="19" r="1.4" fill="{T_}"/>'
+    cejas = f'<path d="M11.5 14.6 Q14.5 13.4 17 14.4 M23 14.4 Q25.5 13.4 28.5 14.6" {g}/>'
+    boca = f'<path d="M15.5 28.5 Q20 29.6 24.5 28.5" {g}/>'
+    cab, rot = f'<circle cx="20" cy="21" r="15" {g}/>', ""
+    fx = ' filter="url(#marcador)"' if boceto else ""
+    extra = ""
+    if gesto == "cejas":
+        cejas = f'<path d="M11 12 Q14.5 9 17.5 11.4 M22.5 11.4 Q25.5 9 29 12" {r}/>'
+        extra = f'<path d="M14.3 7.6 V4.2 M12.8 5.6 L14.3 4.1 L15.8 5.6 M25.7 7.6 V4.2 M24.2 5.6 L25.7 4.1 L27.2 5.6" {r} stroke-width="1.3"/>'
+    elif gesto == "guino":
+        ojoI = f'<path d="M12 19.3 Q14.5 21.3 17 19.3" {r}/>'
+    elif gesto in ("boca-izq", "boca-der"):
+        # labios pintados, torcidos hacia un costado (boca-der = a SU derecha = tu izquierda)
+        ang, dx = (22, -1.6) if gesto == "boca-der" else (-22, 1.6)
+        boca = (f'<g transform="translate({dx} -.4) rotate({ang} 20 29)">'
+                f'<path d="{LABIOS_CERRADOS}" fill="{R_}"{fx}/>'
+                f'<path d="M16.2 28.7 Q20 29.3 23.8 28.7" stroke="{T_}" stroke-width=".5" fill="none" stroke-linecap="round"/>'
+                f'<path d="M18.4 30.3 Q19.4 30.7 20.4 30.6" {BRILLO}/></g>')
+    elif gesto == "muerde":
+        boca = (f'<path d="M15.6 28.4 C16.8 26.6 18.6 26.4 20 27.4 C21.4 26.4 23.2 26.6 24.4 28.4 C22 28.9 18 28.9 15.6 28.4 Z" fill="{R_}"{fx}/>'
+                f'<path d="M16.2 29.6 C18 29.2 22 29.2 23.8 29.6 C23 31.6 21.5 32.2 20 32.2 C18.5 32.2 17 31.6 16.2 29.6 Z" fill="{R_}"{fx}/>'
+                f'<path d="M17.4 28.6 H22.6 V30.2 Q20 30.8 17.4 30.2 Z" fill="#fff" stroke="{T_}" stroke-width=".35"/>'
+                f'<path d="M19.1 28.7 V30.5 M20.9 28.7 V30.5" stroke="{T_}" stroke-width=".3"/>'
+                f'<path d="M18.6 31.4 Q19.4 31.8 20.4 31.7" {BRILLO}/>')
+    elif gesto == "beso":
+        labios = ('M16.4 28.5 C17.3 26.3 18.8 25.9 20 27.2 C21.2 25.9 22.7 26.3 23.6 28.5 C22 29 18 29 16.4 28.5 Z '
+                  'M16.4 28.8 C18 29.3 22 29.3 23.6 28.8 C23 31.3 21.5 32 20 32 C18.5 32 17 31.3 16.4 28.8 Z')
+        boca = (f'<path d="{labios}" fill="{R_}"{fx}/>'
+                f'<path d="M17 28.65 Q20 29.4 23 28.65" stroke="{T_}" stroke-width=".5" fill="none" stroke-linecap="round"/>'
+                f'<path d="M18.6 30.4 Q19.4 30.9 20.4 30.8" {BRILLO}/>')
+        extra = (f'<g transform="translate(31.2 24.4) rotate(-18) scale(.55) translate(-20 -29)" opacity=".9">'
+                 f'<path d="{labios}" fill="{R_}"{fx}/></g>')
+    elif gesto == "abre":
+        boca = (f'<path d="M15.6 29.4 C15.6 25.9 18 25.3 20 26.6 C22 25.3 24.4 25.9 24.4 29.4 C24.4 33 22 34 20 34 C18 34 15.6 33 15.6 29.4 Z" fill="{R_}"{fx}/>'
+                f'<ellipse cx="20" cy="29.9" rx="2.5" ry="2.4" fill="#3A1414"/>'
+                f'<path d="M18.4 32.9 Q19.4 33.3 20.4 33.2" {BRILLO}/>')
+    elif gesto == "ciego":
+        ojoI = f'<path d="M12 19.3 Q14.5 21.3 17 19.3" {r}/>'; ojoD = f'<path d="M23 19.3 Q25.5 21.3 28 19.3" {r}/>'
+    elif gesto == "ladea":
+        rot = ' transform="rotate(-16 20 21)"'
+        extra = f'<path d="M31.5 6.5 Q36.5 10.5 37 16.5 M34.6 15.6 L37 16.8 L38.4 14.4" {r} stroke-width="1.4"/>'
+    elif gesto == "cachetes":
+        extra = (f'<path d="M24.8 24.2 Q32 22.6 32.4 27 Q31.8 31 25.2 30.4" {r}/>'
+                 f'<path d="M15.2 24.2 Q8 22.6 7.6 27 Q8.2 31 14.8 30.4" {r}/>')
+        boca = f'<ellipse cx="20" cy="28.6" rx="1.6" ry="1.2" {g}/>'
+    elif gesto == "nariz":
+        extra = (f'<path d="M20 21.8 L18.4 25.6 Q20 26.5 21.6 25.6" {r}/>'
+                 f'<path d="M18.4 18.2 q.8 -.7 1.6 0 t1.6 0 M18.4 20.2 q.8 -.7 1.6 0 t1.6 0" {r} stroke-width="1"/>')
+        ojoI = f'<path d="M12.6 19.6 Q14.5 18.2 16.4 19.6" {g} stroke-width="1.5"/>'
+        ojoD = f'<path d="M23.6 19.6 Q25.5 18.2 27.4 19.6" {g} stroke-width="1.5"/>'
+    if gesto in ("boca-izq", "boca-der", "muerde", "beso", "abre"):
+        boca = f'<g transform="translate(20 29.4) scale(1.22) translate(-20 -29.4)">{boca}</g>'   # labios pintados, más grandes
+    if boceto:
+        cab = (f'<path d="M20 6.2 C29.5 5.8 35.4 12.5 35 21.5 C34.6 30.5 28.5 36.2 20 36 C11 35.8 5.2 29.6 5.2 21 C5.2 12.4 11 6.4 20.6 6.1" {g}/>'
+               f'<path d="M7.6 27 l2.2 -3.2 M8.8 29.4 l2.4 -3.4 M10.4 31.6 l2.6 -3.6 M12.4 33.4 l2.4 -3.3" {g} stroke-width=".45" opacity=".55"/>')
+        flechas = "".join(_flecha(*f, r) for f in FLECHAS.get(gesto, []))
+        return (f'<svg class="cara bc" viewBox="0 0 60 26">{DEFS_BOCETO}'
+                f'<path d="M1 1.2 L59 .8 L59.2 25 L.8 25.2 Z" {g} stroke-width=".5"/><path d="M1.6 .9 L58.6 1.3 L58.8 25.4 L1.2 24.8 Z" {g} stroke-width=".3" opacity=".5"/>'
+                f'<g transform="translate(15.6 -1.9) scale(.72)">'
+                f'<g{rot} transform="translate(.45 .3)" opacity=".42" filter="url(#lapiz2)">{cab}{cejas}{ojoI}{ojoD}</g>'
+                f'<g{rot}>{cab}{cejas}{ojoI}{ojoD}{boca}</g>{extra}{flechas}</g></svg>')
+    return (f'<svg class="cara" style="width:{size}mm;height:{size}mm" viewBox="0 0 40 40">'
+            f'<g{rot}>{cab}{cejas}{ojoI}{ojoD}{boca}</g>{extra}</svg>')
+
+LABIOS_CERRADOS = ('M16 28.6 C17.1 26.9 18.7 26.7 20 27.6 C21.3 26.7 22.9 26.9 24 28.6 C22 29 18 29 16 28.6 Z '
+                   'M16 28.8 C18 29.2 22 29.2 24 28.8 C23.1 30.7 21.5 31.2 20 31.2 C18.5 31.2 16.9 30.7 16 28.8 Z')
+BRILLO = 'stroke="#fff" stroke-width=".45" fill="none" stroke-linecap="round" opacity=".8"'
+
+def _flecha(x1, y1, x2, y2, r):
+    import math
+    a = math.atan2(y2 - y1, x2 - x1); L = 2.4
+    hx1, hy1 = x2 - L * math.cos(a - .55), y2 - L * math.sin(a - .55)
+    hx2, hy2 = x2 - L * math.cos(a + .55), y2 - L * math.sin(a + .55)
+    return f'<path d="M{x1} {y1} L{x2} {y2} M{hx1:.2f} {hy1:.2f} L{x2} {y2} L{hx2:.2f} {hy2:.2f}" {r} stroke-width="1.4"/>'
+
+# Flechas de marcador que señalan el gesto (coordenadas de la carita, 40 × 40).
+FLECHAS = {"guino": [(2, 28, 10.5, 21.5)], "boca-der": [(2, 36, 12, 29.5)], "boca-izq": [(38, 36, 28, 29.5)],
+           "muerde": [(4, 38, 14.5, 32.5), (20, 40.5, 20, 34)], "beso": [(2, 34, 14.8, 30)],
+           "abre": [(37.5, 37, 25, 31)], "ciego": [(-1, 12, 10.5, 17.6), (41, 12, 29.5, 17.6)],
+           "cachetes": [(8.5, 27, 0.5, 27), (31.5, 27, 39.5, 27)], "nariz": [(4, 36, 16.5, 26), (36, 36, 23.5, 26)]}
+
+DEFS_BOCETO = ('<defs><filter id="lapiz" x="-10%" y="-10%" width="120%" height="120%">'
+               '<feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="w"/>'
+               '<feDisplacementMap in="SourceGraphic" in2="w" scale="2" result="d"/>'
+               '<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="g"/>'
+               '<feDisplacementMap in="d" in2="g" scale=".8"/></filter><filter id="lapiz2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="21" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.6"/></filter>'
+               '<filter id="marcador" x="-10%" y="-10%" width="120%" height="120%">'
+               '<feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="11" result="w"/>'
+               '<feDisplacementMap in="SourceGraphic" in2="w" scale="1.1"/></filter></defs>')
+
+def senas_bc(items, cols=2):
+    return f'<div class="senas-bc c{cols}">' + "".join(
+        f'<div class="sb">{cara(g, boceto=True)}<div class="sb-c">{c}</div><div class="sb-g">{t}</div></div>' for g, c, t in items) + "</div>"
+
+def titulo_bc(txt, sub):
+    return f'<div class="tbc"><span class="tbc-t">{txt}</span><span class="tbc-s">{sub}</span></div>'
+
+def senas(items):
+    return '<div class="senas">' + "".join(
+        f'<div class="sn">{cara(g)}<div class="sn-c">{c}</div><div class="sn-g">{t}</div></div>' for g, c, t in items) + "</div>"
+
+
 CARTAS = []   # (tema, rotulo, cuerpo)
 def add(t, rotulo, cuerpo): CARTAS.append((t, rotulo, cuerpo))
 
@@ -95,29 +209,46 @@ add(MAZO, "Ayuda", c_jerarquia())
 
 # ---- Truco (Nº 06)
 add(T["truco"], "Portada", portada("truco", "manos y apuestas · sin flor",
-    [("jugadores", "2, 4 o 6"), ("duracion", "20–40′ a 30"), ("naipes", "Española 40"), ("lapiz", "Lápiz o porotos")],
+    [("jugadores", "2, 4 o 6"), ("duracion", "20–40′ a 30 puntos"), ("naipes", "Española 40"), ("lapiz", "Lápiz o maíz")],
     "Ganá <b>2 de 3 manos</b> y apostá con <b>envido</b> y <b>truco</b>. Gana quien llega a <b>30</b> (15 malas + 15 buenas) o a 15."))
 
-add(T["truco"], "Reglas", E.titulo("Reparto y manos")
-    + pasos("<b>3 cartas</b> a cada uno, hacia la derecha. El de la derecha del que da es <b>mano</b>: sale primero y gana los empates.",
-            "Se juega <b>una carta por vez</b>: cada vuelta es una <b>mano</b> y la gana la carta más alta (ver <b>jerarquía</b>). El que gana sale en la siguiente.",
-            "Gana <b>el truco</b> quien gana <b>2 de 3 manos</b>: 1 punto si no se cantó truco.")
+add(T["truco"], "Reglas", E.titulo("La mano: 3 rondas")
+    + pasos("<b>3 cartas</b> a cada uno, hacia la derecha. El de la derecha del que da es <b>mano</b>: inicia el juego y gana los empates.",
+            "Se juega <b>una carta por vez</b>: cada vuelta es una <b>ronda</b> y la gana la carta más alta (ver <b>jerarquía</b>). El que gana inicia la siguiente.",
+            "Gana <b>el truco</b> (la mano) quien gana <b>2 de 3 rondas</b>: 1 punto si no se cantó truco.")
     + caja("<b>Parda en la 1ª:</b> define la 2ª (y si no, la 3ª; si todo es parda, gana el mano). <b>Parda en la 2ª o 3ª:</b> gana quien ganó la 1ª."))
 
-add(T["truco"], "Reglas", E.titulo("Irse al mazo", "y equipos")
+add(T["truco"], "Reglas", E.titulo("Irse al mazo")
     + lista("En cualquier momento podés <b>irte al mazo</b>: el rival gana lo que estaba en juego.",
-            "Si te vas en la <b>1ª mano sin envido cantado</b>, el rival suma <b>2</b>.",
-            "<b>Equipos</b> (2 vs 2 o 3 vs 3) sentados alternados. El último de cada equipo es el <b>pie</b> y dirige.",
-            "<b>Señas</b> entre compañeros: guiño = un 3, morro = 1 de espada, cejas = 1 de basto… Si te ven, las usan.",
-            "<b>Pica-pica</b> (6): en la mitad de la partida se alternan rondas de a 6 con duelos mano a mano."))
+            "Si te vas en la <b>1ª ronda sin envido cantado</b>, el rival suma <b>2</b>."))
+# Equipos en tarjeta propia (corrección de Aldana en Canva, 14/12/2026)
+add(T["truco"], "Reglas", E.titulo("Equipos")
+    + lista("<b>2 vs 2 o 3 vs 3</b>, sentados alternados.",
+            "El primero de cada equipo es su <b>mano</b>: desempata el envido. El último es el <b>pie</b>: dirige y canta el truco y el envido.",
+            "<b>Señas</b> entre compañeros para pasarse qué cartas tiene cada uno: ver las dos tarjetas de <b>señas</b>.",
+            "<b>Pica-pica</b> o <b>punta y hacha</b> (6): de las 5 malas a las 5 buenas se alternan manos de a 6 con duelos mano a mano."))
+
+add(T["truco"], "Señas", titulo_bc("Señas", "las que importan")
+    + senas_bc([("cejas", "1 de espada", "el macho: cejas arriba"), ("guino", "1 de basto", "la hembra: un guiño"),
+                ("boca-der", "7 de espada", "boca torcida a su derecha"), ("boca-izq", "7 de oro", "boca torcida a su izquierda"),
+                ("muerde", "Cualquier 3", "se muerde el labio"), ("beso", "Cualquier 2", "un besito disimulado")])
+    )
+
+add(T["truco"], "Señas", titulo_bc("Señas", "y la letra chica")
+    + senas_bc([("abre", "Ancho falso", "boca de pescado"), ("ciego", "Nada", "ojos cerrados: muerto"),
+                ("nariz", "Envido 30+", "nariz arrugada"), ("cachetes", "Flor", "cachetes inflados")])
+    + lista("Hacela cuando los rivales miran sus cartas, no a vos. Pasá las señas que sirven: no hace falta pasar toda la mano.",
+            "Si te la junan, es de ellos. La trucha vale, pero también lo engañás a tu compañero.",
+            "Mano a mano no hay señas. La flor, solo si juegan con flor.")
+    )
 
 add(T["truco"], "Envido", E.titulo("Envido: los tantos")
     + lista("<b>Dos del mismo palo:</b> 20 + sus valores. Las figuras valen 0. Máximo: <b>33</b> (7 y 6).",
             "<b>Tres del mismo palo:</b> las dos más altas.",
             "<b>Ninguna del mismo palo:</b> vale la carta más alta (figuras 0).")
-    + caja("Se canta <b>una vez</b>, solo en la <b>1ª mano</b>. Si cantan truco, podés contestar <b>«el envido está primero»</b>.")
+    + caja("Se canta <b>una vez</b>, solo en la <b>1ª ronda</b>. Si cantan truco, podés contestar <b>«el envido está primero»</b>.")
     + lista("Canta los tantos primero el mano; los demás dicen el suyo solo si ganan, o <b>«son buenas»</b>.",
-            "<b>Empate:</b> gana el mano. Si te lo piden, mostrás los tantos al final."))
+            "<b>Empate:</b> gana el mano, o el más cercano a él por la derecha. Si te lo piden, mostrás los tantos al final."))
 
 add(T["truco"], "Puntos", E.titulo("Envido: puntos")
     + tabla([("Envido", "2", "1"), ("Envido + envido", "4", "2"), ("Real envido", "3", "1"),
@@ -128,15 +259,15 @@ add(T["truco"], "Puntos", E.titulo("Envido: puntos")
 
 add(T["truco"], "Puntos", E.titulo("Truco: puntos")
     + tabla([("Truco", "2", "1"), ("Retruco", "3", "2"), ("Vale cuatro", "4", "3")], cab=("Canto", "Quiero", "No"), clase="t3")
-    + lista("Se canta en cualquier momento de la ronda, en tu turno.",
+    + lista("Se canta en cualquier momento de la mano, en tu turno.",
             "Se contesta <b>quiero</b>, <b>no quiero</b> o se sube.",
             "Solo sube el que <b>aceptó</b> el último canto (tiene el quiero).",
-            "No querido: termina la ronda y el que cantó cobra.")
+            "No querido: termina la mano y el que cantó cobra.")
     + nota("Flor: no se juega (opcional, ver reglas completas)."))
 
 add(T["truco"], "Ayuda", E.titulo("Anotar", "cuadrados de 5")
     + '<div class="porotos">' + "".join(f'<span class="pq{" d" if i == 4 else ""}"></span>' for i in range(5)) + '</div>'
-    + lista("Se anota con palitos en <b>cuadrados de 5</b>: cuatro lados y la diagonal. O con porotos.",
+    + lista("Se anota con palitos en <b>cuadrados de 5</b>: cuatro lados y la diagonal. O con porotos o <b>granos de maíz</b> (opcional).",
             "A 30: tres cuadrados son las <b>malas</b>, raya, y tres más las <b>buenas</b>.",
             "Variantes que se acuerdan antes: partida a 15, falta envido en malas, irse al mazo en la 1ª.")
     + E.indice(T["truco"], size=12, texto="Reglas completas"))
@@ -295,8 +426,6 @@ def numerar(cartas):
         out.append(html)
     return out
 
-frentes = numerar(CARTAS)
-
 CSS = """
 .carta { font-size: 7pt; line-height: 1.27; }
 .cuerpo { gap: 1.5mm; padding-top: 2.6mm; }
@@ -327,24 +456,45 @@ CSS = """
 .pq { display: none; }
 .porotos::before { content: ""; width: 9mm; height: 9mm; border: .5mm solid var(--tinta);
   background: linear-gradient(45deg, transparent calc(50% - .25mm), var(--tinta) calc(50% - .25mm), var(--tinta) calc(50% + .25mm), transparent calc(50% + .25mm)); }
+.senas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 1.5mm; }
+.senas .sn { display: grid; grid-template-columns: 11.5mm 1fr; grid-template-rows: auto 1fr; column-gap: 1.3mm; align-items: center;
+  background: #fff; border: .25mm solid #E4DCCB; border-radius: 1.4mm; padding: 1mm .9mm; min-height: 17mm; }
+.senas .cara { grid-row: 1 / 3; width: 11.5mm !important; height: 11.5mm !important; }
+.senas .sn-c { font: 700 7.6pt 'Archivo Narrow'; color: var(--acento); align-self: end; line-height: 1.05; }
+.senas .sn-g { font-size: 6.2pt; line-height: 1.15; align-self: start; color: #3A322C; }
+.tbc { display: flex; align-items: baseline; gap: 2mm; margin-bottom: .4mm; }
+.tbc-t { font: 400 21pt/0.9 'Archivo Black'; text-transform: uppercase; letter-spacing: -.02em; color: #111; }
+.tbc-s { font: 400 8pt 'Permanent Marker'; color: #EE4026; transform: rotate(-4deg); white-space: nowrap; }
+.senas-bc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 2.2mm; }
+.senas-bc .cara.bc { width: 100%; height: auto; display: block; background: #fff; }
+.senas-bc .sb-c { font: 400 6.6pt/1 'Archivo Black'; text-transform: uppercase; color: #111; margin-top: .9mm; letter-spacing: -.01em; }
+.senas-bc .sb-g { font: 400 6.4pt/1.05 'Permanent Marker'; color: #EE4026; transform: rotate(-3deg); transform-origin: left top;
+  margin: .5mm 0 0 2.5mm; }
+.nbc { font: 400 6.4pt 'Permanent Marker'; color: #555; text-align: center; margin-top: .6mm; }
+.c-truco .senas-bc + .lista { margin-top: .6mm; } .c-truco .senas-bc + .lista li { font-size: 6.2pt; line-height: 1.22; }
 .indice { gap: 1.8mm; padding-top: 1.2mm; }
 """
 
-hojas = []
-for i in range(0, len(frentes), 9):
-    grupo = frentes[i:i + 9]
-    hojas.append(E.pliego(grupo, f"Reglas · baraja española · hoja {i // 9 + 1}"))
-    hojas.append(E.pliego_dorsos(MAZO, len(grupo)).replace("Nº 00", "Reglas"))
 
-temas = [MAZO] + list(T.values())
-E.guardar(E.documento(temas, hojas, CSS, "Mazo de reglas · baraja española"), os.path.join(AQUI, SALIDA + ".html"))
-# Páginas del tamaño del naipe (el CSS común deja A4).
-SUELTAS_CSS = "@page { size: 63mm 88mm; margin: 0; } html, body { background: #fff; } .suelta { margin: 0; }"
-sueltas = E.sueltas(frentes + [E.dorso(MAZO).replace("Nº 00", "Reglas")])
-E.guardar(E.documento(temas, [sueltas], CSS + SUELTAS_CSS, "Mazo de reglas · baraja española · sueltas"), os.path.join(AQUI, SALIDA + "-sueltas.html"))
-print(len(frentes), "tarjetas")
+if __name__ == "__main__":
+    frentes = numerar(CARTAS)
 
-# Imprenta: sangrado 3 mm, carta a carta + pliegos A3 (ver juegos/_estilo/GUIA.md §6c y ../imprenta/README.md)
-print(E.exportar_imprenta(temas, frentes, E.dorso(MAZO, sangrado=True).replace("Nº 00", "Reglas"), CSS,
-                          os.path.join(AQUI, "..", "imprenta"), "mazo-reglas-espanola-imprenta",
-                          titulo="Mazo de reglas · baraja española · Piltrafa"))
+
+    hojas = []
+    for i in range(0, len(frentes), 9):
+        grupo = frentes[i:i + 9]
+        hojas.append(E.pliego(grupo, f"Reglas · baraja española · hoja {i // 9 + 1}"))
+        hojas.append(E.pliego_dorsos(MAZO, len(grupo)).replace("Nº 00", "Reglas"))
+
+    temas = [MAZO] + list(T.values())
+    E.guardar(E.documento(temas, hojas, CSS, "Mazo de reglas · baraja española"), os.path.join(AQUI, SALIDA + ".html"))
+    # Páginas del tamaño del naipe (el CSS común deja A4).
+    SUELTAS_CSS = "@page { size: 63mm 88mm; margin: 0; } html, body { background: #fff; } .suelta { margin: 0; }"
+    sueltas = E.sueltas(frentes + [E.dorso(MAZO).replace("Nº 00", "Reglas")])
+    E.guardar(E.documento(temas, [sueltas], CSS + SUELTAS_CSS, "Mazo de reglas · baraja española · sueltas"), os.path.join(AQUI, SALIDA + "-sueltas.html"))
+    print(len(frentes), "tarjetas")
+
+    # Imprenta: sangrado 3 mm, carta a carta + pliegos A3 (ver juegos/_estilo/GUIA.md §6c y ../imprenta/README.md)
+    print(E.exportar_imprenta(temas, frentes, E.dorso(MAZO, sangrado=True).replace("Nº 00", "Reglas"), CSS,
+                              os.path.join(AQUI, "..", "imprenta"), "mazo-reglas-espanola-imprenta",
+                              titulo="Mazo de reglas · baraja española · Piltrafa"))

@@ -10,7 +10,7 @@
 | Duración | 15–30 min (partida a 15 puntos) |
 | Edad | 7+ (sirve para practicar sumas) |
 | Material | 1 mazo español de **40 cartas** (sin 8, 9 ni comodines) · papel y lapicera |
-| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
+| Imprimibles | [manualito plegable](imprimibles/escoba-del-15-manualito.pdf): acordeón tamaño naipe con QR, de un solo lado en A4 (también está en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md)) |
 
 ---
 

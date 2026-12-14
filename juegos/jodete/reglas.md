@@ -10,7 +10,7 @@
 | Duración | 5–10 min por mano · 30–45 min a 100 puntos |
 | Edad | 7+ |
 | Material | 1 mazo español de **50 cartas** (con 2 comodines; con el de 40 se juega sin comodín) · con **2 mazos** se habilita el espejito · papel y lapicera si se juega a puntos |
-| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
+| Imprimibles | [manualito plegable](imprimibles/jodete-manualito.pdf): acordeón tamaño naipe con QR, de un solo lado en A4 (también está en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md)) |
 
 ---
 

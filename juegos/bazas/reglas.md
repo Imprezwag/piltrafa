@@ -10,7 +10,7 @@
 | Duración | 20–40 min |
 | Edad | 9+ |
 | Material | 1 mazo español de **40 cartas** (el de truco: sin 8, 9 ni comodines) · **papel y lapicera** (planilla) |
-| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
+| Imprimibles | [manualito plegable](imprimibles/bazas-manualito.pdf): acordeón tamaño naipe con QR, de un solo lado en A4 (también está en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md)) |
 
 ---
 
@@ -58,7 +58,7 @@ Arreglen antes cuál de las dos juegan:
 
 ## 7. Decisiones
 
-- **Términos (Santi, 12/12/2026):** se dice **manos**, no "bazas". "Bazas" es solo el nombre del juego.
+- **Términos (Santi, 12/12/2026):** se dice **manos**, no "bazas". "Bazas" es solo el nombre del juego. Confirmado el 14/12/2026: en Bazas sigue siendo "mano" cada carta que juegan todos, aunque en el Truco ahora se dice "ronda", porque acá se juega de a una carta y cada una es una mano.
 
 - Santi describió el juego (12/12/2026): se llama **Bazas**, **4 cartas** por jugador, mazo de truco de 40, apuesta con la escala del truco, **acertar = 0, errar = la diferencia**. Claude lo había documentado primero como *La Podrida* (rondas que suben y bajan, puntos por acertar); se cambió a la versión de Santi.
 - Empates (gana la primera) y final de partida son propuestas de Claude. *(12/12/2026)*

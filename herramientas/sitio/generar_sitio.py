@@ -248,13 +248,13 @@ def cargar():
         cuerpo = re.sub(r"<!--\s*piltrafa:.*?-->\n?", "", cuerpo)
         cuerpo = re.sub(r"^(>.*\n)+", "", cuerpo.lstrip("\n"), count=1)
         cuerpo = listas_ok(sacar_interno(cuerpo))
-        # PDFs: los propios (menos las versiones "sueltas" para Canva) + el mazo de reglas si lo nombra
+        # PDFs: solo los de este juego (menos las versiones "sueltas" para Canva). El manualito plegable va primero.
+        # El mazo de reglas de la baraja española (todos los juegos juntos) ya no se ofrece en cada juego.
         pdfs = []
         imp = os.path.join(JUEGOS, clave, "imprimibles")
         if os.path.isdir(imp):
-            pdfs += [(clave, x) for x in sorted(os.listdir(imp)) if x.endswith(".pdf") and "sueltas" not in x]
-        if "mazo-reglas-espanola" in f.get("Imprimibles", ""):
-            pdfs.append(("mazo-reglas-espanola", "mazo-reglas-espanola.pdf"))
+            pdfs += sorted([(clave, x) for x in os.listdir(imp) if x.endswith(".pdf") and "sueltas" not in x],
+                           key=lambda q: (not q[1].endswith("-manualito.pdf"), q[1]))
         meta.update(clave=clave, nombre=nombre, bajada=texto_plano(bajada), version=texto_plano(version),
                     ficha=f, cuerpo=cuerpo, pdfs=[q for q in pdfs if os.path.isfile(
                         os.path.join(JUEGOS, q[0], "imprimibles", q[1]))])
@@ -263,6 +263,21 @@ def cargar():
     # al final los propios o de nicho. Los juegos que no estén en la lista van después, por Nº.
     juegos.sort(key=lambda j: (ORDEN.index(j["clave"]) if j["clave"] in ORDEN else len(ORDEN), j["n"]))
     return juegos
+
+
+def nota_imprimir(pdfs):
+    """Cómo imprimir, según lo que haya: manualito plegable y/o tarjetas sueltas."""
+    hay_man = any(n.endswith("-manualito.pdf") for _, n in pdfs)
+    hay_tarj = any(not n.endswith("-manualito.pdf") for _, n in pdfs)
+    out = ""
+    if hay_man:
+        out += ('<p class="nota"><b>Manualito:</b> imprimilo al <b>100 %</b> en A4 apaisado, de un solo lado. Cortá por las marcas, '
+                'doblá al medio para atrás (con plasticola en barra queda firme) y después en zigzag. Cerrado queda del tamaño '
+                'de una carta, para guardarlo al lado del mazo.</p>')
+    if hay_tarj:
+        out += ('<p class="nota"><b>Tarjetas:</b> A4, al <b>100 %</b> (sin "ajustar a la página"), con marcas de corte; '
+                'los dorsos van en hojas aparte para doble faz, girando por el borde largo.</p>')
+    return out
 
 
 def enlaces(h, j, claves):
@@ -431,12 +446,15 @@ def pagina_juego(j, claves):
         items = []
         for carpeta, nombre in j["pdfs"]:
             t, d = ETIQUETAS.get(nombre, (nombre[:-4].replace("-", " ").capitalize(), ""))
+            if nombre.endswith("-manualito.pdf"):
+                hojas_n = len(re.findall(rb"/Type\s*/Page\b", open(os.path.join(JUEGOS, carpeta, "imprimibles", nombre), "rb").read()))
+                t, d = ("Manualito plegable", f"Las reglas de {j['nombre']} en un acordeón tamaño naipe · "
+                        f"{hojas_n} hoja{'s' if hojas_n > 1 else ''} A4 apaisada{'s' if hojas_n > 1 else ''}, de un solo lado")
             kb = f'{os.path.getsize(os.path.join(JUEGOS, carpeta, "imprimibles", nombre)) // 1024:,}'.replace(",", ".")
             items.append(f'<a class="pdf" href="../pdf/{nombre}" download><span class="pdf-ic">PDF</span>'
                          f'<span><b>{esc(t)}</b><small>{esc(d)}{" · " if d else ""}{kb} KB</small></span></a>')
         pdfs = (f'<section id="imprimir" class="imprimir"><h2>Para imprimir</h2>{"".join(items)}'
-                '<p class="nota">A4, al <b>100 %</b> (sin "ajustar a la página"). Tarjetas tamaño naipe con marcas de corte; '
-                'los dorsos van en hojas aparte para doble faz, girando por el borde largo.</p></section>')
+                + nota_imprimir(j["pdfs"]) + '</section>')
     ms_boton, ms_capa = sets_por_jugador(j, h)
     cuerpo = f"""
 <header class="cinta" style="--ac:{j['acento']};--ac-t:{contraste_txt(j['acento'])}">

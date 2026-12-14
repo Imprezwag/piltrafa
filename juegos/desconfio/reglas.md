@@ -10,7 +10,7 @@
 | Duración | 10–25 min por mano |
 | Edad | 7+ |
 | Material | 1 mazo español de **40 o 50 cartas** (con 7+ jugadores, 50 o dos mazos) · sin papel (opcional para anotar manos ganadas) |
-| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
+| Imprimibles | [manualito plegable](imprimibles/desconfio-manualito.pdf): acordeón tamaño naipe con QR, de un solo lado en A4 (también está en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md)) |
 
 ---
 
