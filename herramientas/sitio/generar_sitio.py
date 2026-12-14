@@ -33,7 +33,7 @@ GANCHO = "¿No sabés a qué jugar? No seas una piltrafa."
 COMPARTIR_TXT = ("¿No sabés a qué jugar? No seas una piltrafa: contale a Piltrafa qué tenés en la mesa "
                  "(cartas, dados, papel) y te dice qué podés jugar, con las reglas.")
 ORDEN = ["truco", "generala", "chinchon", "loba", "karioka", "canasta", "escoba-del-15", "poker", "jodete", "desconfio", "diez-mil",
-         "chin", "bazas", "dash", "dados-de-taberna"]
+         "chin", "bazas", "solitario", "dash", "dados-de-taberna"]
 
 
 def credito(raiz=""):
@@ -229,6 +229,8 @@ def contraste_txt(hexa):
 
 def jug_txt(js):
     """[2,3,4,6] → '2 a 4 o 6'; [2..12] → '2 o más'."""
+    if js == [1]:
+        return "1 (solitario)"
     if js[-1] >= 12:
         return f"{js[0]} o más"
     tramos, ini = [], js[0]

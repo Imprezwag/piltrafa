@@ -21,7 +21,7 @@
     impresora: { t: "¿Tenés impresora?", sub: "Hay tarjetas de reglas y hasta un mazo propio para imprimir y recortar.",
       ops: [["1", "Sí", ""], ["0", "No, ahora no", ""]] },
     jugadores: { t: "¿Cuántos son?", sub: "Contando con vos.",
-      ops: [["2", "2", ""], ["3", "3", ""], ["4", "4", ""], ["5", "5", ""], ["6", "6", ""],
+      ops: [["1", "Solo yo", ""], ["2", "2", ""], ["3", "3", ""], ["4", "4", ""], ["5", "5", ""], ["6", "6", ""],
             ["7", "7", ""], ["8", "8", ""], ["10", "9 o más", ""], ["", "Todavía no sé", ""]], chico: true }
   };
   const MAZO_TXT = { espanola40: "baraja española", espanola50: "baraja española de 50", poker: "mazo de póker",
@@ -68,7 +68,7 @@
     if (j.papel === "si" && !s.papel) falta.push("papel y lapicera");
     const n = s.jugadores;
     if (n && !(n >= 10 ? j.jugadores.some(x => x >= 9) : j.jugadores.includes(n)))
-      falta.push(`es para ${j.jug_txt} jugadores`);
+      falta.push(j.jugadores.length === 1 && j.jugadores[0] === 1 ? "es para jugar solo" : `es para ${j.jug_txt} jugadores`);
     return { falta, via };
   }
 
@@ -141,7 +141,7 @@
         + (s.tipos.includes("rol") ? (n ? " + de rol" : "Dados de rol") : "") || "Dados";
     const chips = [["mesa", cartas.join(" + ") || "Sin cartas"], [tieneDados() ? "tipos" : "mesa", dadosTxt],
       ["papel", s.papel ? "Papel y lapicera" : "Sin papel"], ["impresora", s.impresora ? "Impresora" : "Sin impresora"],
-      ["jugadores", s.jugadores ? (s.jugadores >= 10 ? "9 o más" : s.jugadores + " jugadores") : "Cualquier cantidad"]];
+      ["jugadores", s.jugadores ? (s.jugadores >= 10 ? "9 o más" : s.jugadores === 1 ? "Solo yo" : s.jugadores + " jugadores") : "Cualquier cantidad"]];
     $("#r").innerHTML = `
       <div class="mesa"><span class="mesa-t">En tu mesa <button class="reini" data-reiniciar>↺ Empezar de nuevo</button></span>${chips.map(([k, t]) =>
         `<button class="chip" data-cambiar="${k}">${t}</button>`).join("")}</div>
