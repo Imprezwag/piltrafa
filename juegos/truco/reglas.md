@@ -17,23 +17,23 @@
 ## 1. Objetivo y preparación
 
 - **Objetivo:** llegar a **30 puntos** (partida larga, dividida en 15 "malas" y 15 "buenas") o a **15** (partida corta). Se juega por equipos de 2 o 3 sentados alternados, o mano a mano.
-- **Reparto:** se dan **3 cartas** a cada jugador, de a una, en sentido contrario a las agujas del reloj (hacia la derecha). El que reparte cambia en cada ronda, también hacia la derecha.
-- **Ser mano:** el jugador a la derecha del que repartió es **mano**: juega primero y gana los empates (en el envido y en algunos casos de parda).
+- **Reparto:** se dan **3 cartas** a cada jugador, de a una, en sentido contrario a las agujas del reloj (hacia la derecha). El que reparte cambia en cada mano, también hacia la derecha.
+- **Ser mano:** el jugador a la derecha del que repartió es **mano**: inicia el juego y gana los empates (en el envido y en algunos casos de parda). El de su derecha es mano de todos menos de él, y así hasta el último: en un empate de envido gana el más cercano al mano.
 
-## 2. La ronda: tres manos
+## 2. La mano: tres rondas
 
-Se reparten **3 cartas** y se juegan **de a una**: cada ronda tiene hasta **3 manos**. En cada mano cada jugador tira una carta boca arriba; gana la mano la carta más alta según la jerarquía (§3). Quien gana una mano empieza la siguiente.
+Se reparten **3 cartas** y se juegan **de a una**: cada mano tiene hasta **3 rondas**. En cada ronda cada jugador tira una carta boca arriba; gana la ronda la carta más alta según la jerarquía (§3). Quien gana una ronda inicia la siguiente.
 
-**Gana el truco** (la ronda) el equipo que gana **2 de las 3 manos**. Si nadie cantó truco, vale **1 punto**.
+**Gana el truco** (la mano) el equipo que gana **2 de las 3 rondas**. Si nadie cantó truco, vale **1 punto**.
 
-### Pardas (manos empatadas)
+### Pardas (rondas empatadas)
 Dos cartas del mismo valor de truco (ej. dos 3) empatan: es **parda**.
-- **Parda en la primera:** gana la ronda quien gane la segunda. Si la segunda también es parda, define la tercera. Si las tres son pardas, gana el **mano**.
+- **Parda en la primera:** gana la mano quien gane la segunda. Si la segunda también es parda, define la tercera. Si las tres son pardas, gana el **mano**.
 - **Parda en la segunda o la tercera:** gana quien ganó la primera.
-- Al empardar, el que empardó puede "ir arriba" o seguir; en la siguiente mano empieza el que tiró primero en la parda.
+- Al empardar, el que empardó puede "ir arriba" o seguir; en la siguiente ronda empieza el que tiró primero en la parda.
 
 ### Irse al mazo
-En cualquier momento podés tirar las cartas y **irte al mazo**: el rival gana lo que estuviera en juego (1 punto si no había truco, o lo que valía el truco querido). Si te vas en la **primera mano sin que se haya cantado envido**, el rival se lleva **2 puntos** (1 por la ronda + 1 por el envido que no se jugó). *Variante regional: algunos lo cobran solo si se va el mano; acordarlo antes.*
+En cualquier momento podés tirar las cartas y **irte al mazo**: el rival gana lo que estuviera en juego (1 punto si no había truco, o lo que valía el truco querido). Si te vas en la **primera ronda sin que se haya cantado envido**, el rival se lleva **2 puntos** (1 por la mano + 1 por el envido que no se jugó). *Variante regional: algunos lo cobran solo si se va el mano; acordarlo antes.*
 
 ## 3. Jerarquía de las cartas (truco)
 
@@ -60,13 +60,13 @@ Cartas del mismo escalón empatan (parda).
 
 ## 4. Envido
 
-Apuesta sobre los **tantos** de tus cartas. Se canta **una sola vez**, **solo en la primera mano**, antes de que el que canta haya tirado su carta (el pie puede cantar después de que tiró el mano). Si alguien canta truco en la primera mano, el rival puede responder "**el envido está primero**" y se resuelve el envido antes.
+Apuesta sobre los **tantos** de tus cartas. Se canta **una sola vez**, **solo en la primera ronda**, antes de que el que canta haya tirado su carta (el pie puede cantar después de que tiró el mano). Si alguien canta truco en la primera ronda, el rival puede responder "**el envido está primero**" y se resuelve el envido antes.
 
 ### Cómo se cuentan los tantos
 - **Dos cartas del mismo palo:** 20 + el valor de las dos. Las figuras (10, 11, 12) valen **0**. Ej.: 7 y 5 de copa = 32. Máximo: **33** (7 y 6 del mismo palo).
 - **Tres del mismo palo** (sin flor en juego): se cuentan las dos más altas.
 - **Ningún par de palo:** vale la carta más alta (figuras 0). Ej.: 7, 4, 12 de distinto palo = 7.
-- **Empate:** gana el **mano** (o el equipo del jugador más cercano a ser mano).
+- **Empate:** gana el **mano**, o el jugador más cercano a ser mano (el primero a su derecha, y así).
 
 ### Cantos y puntos
 | Se cantó | Querido | No querido |
@@ -79,11 +79,11 @@ Apuesta sobre los **tantos** de tus cartas. Se canta **una sola vez**, **solo en
 | Falta envido (solo o encima de lo anterior) | lo que le falta al que va ganando para terminar | lo acumulado antes (o 1 si fue directo) |
 
 - **Falta envido:** el que gana se lleva los puntos que le faltan al **equipo que va adelante** para llegar a 30. *Variante común:* si el que va adelante todavía está en las malas (menos de 15), la falta envido **gana la partida entera**. Acordarlo antes.
-- **Cómo se dicen los tantos:** canta primero el mano; los demás dicen su número solo si lo superan, o "**son buenas**" si pierden. Si se pide, hay que **mostrar** los tantos al final de la ronda.
+- **Cómo se dicen los tantos:** canta primero el mano; los demás dicen su número solo si lo superan, o "**son buenas**" si pierden. Si se pide, hay que **mostrar** los tantos al final de la mano.
 
 ## 5. Truco
 
-Apuesta sobre quién gana la ronda (2 de 3 manos). Se puede cantar en cualquier momento de la ronda, en tu turno.
+Apuesta sobre quién gana la mano (2 de 3 rondas). Se puede cantar en cualquier momento de la mano, en tu turno.
 
 | Canto | Querido | No querido |
 |---|---|---|
@@ -93,11 +93,11 @@ Apuesta sobre quién gana la ronda (2 de 3 manos). Se puede cantar en cualquier 
 
 - Ante un canto se responde **"quiero"**, **"no quiero"** o se sube la apuesta.
 - Solo puede subir el equipo que **aceptó** el último canto ("tener el quiero").
-- No querido: la ronda termina y el que cantó se lleva los puntos de la columna "no querido".
+- No querido: la mano termina y el que cantó se lleva los puntos de la columna "no querido".
 
 ## 6. Flor (opcional, se acuerda antes)
 
-Si se juega **con flor**: tener **3 cartas del mismo palo** es flor y **hay que cantarla** en la primera mano (antes o en lugar del envido). La flor anula el envido.
+Si se juega **con flor**: tener **3 cartas del mismo palo** es flor y **hay que cantarla** en la primera ronda (antes o en lugar del envido). La flor anula el envido.
 
 | Canto | Querido | No querido |
 |---|---|---|
@@ -114,9 +114,9 @@ Se anota con palitos en **cuadrados de 5** (cuatro lados y la diagonal), o con p
 
 ## 8. Equipos, señas y pica-pica
 
-- **2 contra 2 / 3 contra 3:** compañeros sentados alternados. En cada equipo, el **pie** (el último en jugar de su equipo) suele dirigir el juego.
+- **2 contra 2 / 3 contra 3:** compañeros sentados alternados. En cada equipo, el primero en jugar es su **mano** (desempata el envido) y el **pie** (el último en jugar) suele dirigir el juego y cantar el truco y el envido.
 - **Señas:** los compañeros se pasan las cartas con gestos de la cara (ver §8.1).
-- **Pica-pica (6 jugadores):** cuando un equipo pasa los 5 o 10 puntos (según la mesa) y hasta los 25, se alternan rondas "redondas" (los 6 juntos) con rondas de **mano a mano** contra el rival de enfrente. Cada duelo suma al equipo.
+- **Pica-pica o punta y hacha (6 jugadores):** desde las 5 malas (5 puntos) hasta las 5 buenas (20 puntos), se alternan manos "redondas" (los 6 juntos) con manos de **mano a mano** contra el rival de enfrente. Cada duelo suma al equipo.
 
 ### 8.1 Señas
 
@@ -158,7 +158,7 @@ Los 7 falsos y las figuras no tienen seña: si lo mejor que tenés es un rey, pa
 
 ## 10. Decisiones
 
-- **Términos (Santi, 12/12/2026):** cada carta jugada por todos es una **mano** (no "baza"); quien gana 2 de 3 manos gana **el truco**. El reparto completo se llama **ronda**. "Mano" también sigue siendo el jugador que sale primero.
+- **Términos (Santi, 14/12/2026, reemplaza lo del 12/12):** el reparto completo es una **mano**, y cada mano tiene **3 rondas** (cada carta jugada por todos). Nunca "baza". Quien gana 2 de 3 rondas gana **el truco**. "Mano" también es el jugador que inicia: el de la derecha del que da es mano de todos, el siguiente es mano de todos menos de él, y así; eso desempata el envido. Pica-pica de 5 malas a 5 buenas (Santi, 14/12, a partir de la corrección de Aldana).
 
 - Se documenta el truco argentino sin muestra y **sin flor** como base, con la flor como opcional, porque es la forma más jugada en casa. **Santi confirmó: sin flor.** *(12/12/2026)*
 

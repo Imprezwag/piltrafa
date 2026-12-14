@@ -212,21 +212,21 @@ add(T["truco"], "Portada", portada("truco", "manos y apuestas · sin flor",
     [("jugadores", "2, 4 o 6"), ("duracion", "20–40′ a 30 puntos"), ("naipes", "Española 40"), ("lapiz", "Lápiz o maíz")],
     "Ganá <b>2 de 3 manos</b> y apostá con <b>envido</b> y <b>truco</b>. Gana quien llega a <b>30</b> (15 malas + 15 buenas) o a 15."))
 
-add(T["truco"], "Reglas", E.titulo("Reparto y manos")
+add(T["truco"], "Reglas", E.titulo("La mano: 3 rondas")
     + pasos("<b>3 cartas</b> a cada uno, hacia la derecha. El de la derecha del que da es <b>mano</b>: inicia el juego y gana los empates.",
-            "Se juega <b>una carta por vez</b>: cada vuelta es una <b>mano</b> y la gana la carta más alta (ver <b>jerarquía</b>). El que gana inicia la siguiente.",
-            "Gana <b>el truco</b> quien gana <b>2 de 3 manos</b>: 1 punto si no se cantó truco.")
+            "Se juega <b>una carta por vez</b>: cada vuelta es una <b>ronda</b> y la gana la carta más alta (ver <b>jerarquía</b>). El que gana inicia la siguiente.",
+            "Gana <b>el truco</b> (la mano) quien gana <b>2 de 3 rondas</b>: 1 punto si no se cantó truco.")
     + caja("<b>Parda en la 1ª:</b> define la 2ª (y si no, la 3ª; si todo es parda, gana el mano). <b>Parda en la 2ª o 3ª:</b> gana quien ganó la 1ª."))
 
 add(T["truco"], "Reglas", E.titulo("Irse al mazo")
     + lista("En cualquier momento podés <b>irte al mazo</b>: el rival gana lo que estaba en juego.",
-            "Si te vas en la <b>1ª mano sin envido cantado</b>, el rival suma <b>2</b>."))
+            "Si te vas en la <b>1ª ronda sin envido cantado</b>, el rival suma <b>2</b>."))
 # Equipos en tarjeta propia (corrección de Aldana en Canva, 14/12/2026)
 add(T["truco"], "Reglas", E.titulo("Equipos")
     + lista("<b>2 vs 2 o 3 vs 3</b>, sentados alternados.",
-            "El último de cada equipo es el <b>pie</b>: dirige y canta el truco y el envido.",
+            "El primero de cada equipo es su <b>mano</b>: desempata el envido. El último es el <b>pie</b>: dirige y canta el truco y el envido.",
             "<b>Señas</b> entre compañeros para pasarse qué cartas tiene cada uno: ver las dos tarjetas de <b>señas</b>.",
-            "<b>Pica-pica</b> o <b>punta y hacha</b> (6): en la mitad de la partida se alternan rondas de a 6 con duelos mano a mano."))
+            "<b>Pica-pica</b> o <b>punta y hacha</b> (6): de las 5 malas a las 5 buenas se alternan manos de a 6 con duelos mano a mano."))
 
 add(T["truco"], "Señas", titulo_bc("Señas", "las que importan")
     + senas_bc([("cejas", "1 de espada", "el macho: cejas arriba"), ("guino", "1 de basto", "la hembra: un guiño"),
@@ -246,9 +246,9 @@ add(T["truco"], "Envido", E.titulo("Envido: los tantos")
     + lista("<b>Dos del mismo palo:</b> 20 + sus valores. Las figuras valen 0. Máximo: <b>33</b> (7 y 6).",
             "<b>Tres del mismo palo:</b> las dos más altas.",
             "<b>Ninguna del mismo palo:</b> vale la carta más alta (figuras 0).")
-    + caja("Se canta <b>una vez</b>, solo en la <b>1ª mano</b>. Si cantan truco, podés contestar <b>«el envido está primero»</b>.")
+    + caja("Se canta <b>una vez</b>, solo en la <b>1ª ronda</b>. Si cantan truco, podés contestar <b>«el envido está primero»</b>.")
     + lista("Canta los tantos primero el mano; los demás dicen el suyo solo si ganan, o <b>«son buenas»</b>.",
-            "<b>Empate:</b> gana el mano. Si te lo piden, mostrás los tantos al final."))
+            "<b>Empate:</b> gana el mano, o el más cercano a él por la derecha. Si te lo piden, mostrás los tantos al final."))
 
 add(T["truco"], "Puntos", E.titulo("Envido: puntos")
     + tabla([("Envido", "2", "1"), ("Envido + envido", "4", "2"), ("Real envido", "3", "1"),
@@ -259,10 +259,10 @@ add(T["truco"], "Puntos", E.titulo("Envido: puntos")
 
 add(T["truco"], "Puntos", E.titulo("Truco: puntos")
     + tabla([("Truco", "2", "1"), ("Retruco", "3", "2"), ("Vale cuatro", "4", "3")], cab=("Canto", "Quiero", "No"), clase="t3")
-    + lista("Se canta en cualquier momento de la ronda, en tu turno.",
+    + lista("Se canta en cualquier momento de la mano, en tu turno.",
             "Se contesta <b>quiero</b>, <b>no quiero</b> o se sube.",
             "Solo sube el que <b>aceptó</b> el último canto (tiene el quiero).",
-            "No querido: termina la ronda y el que cantó cobra.")
+            "No querido: termina la mano y el que cantó cobra.")
     + nota("Flor: no se juega (opcional, ver reglas completas)."))
 
 add(T["truco"], "Ayuda", E.titulo("Anotar", "cuadrados de 5")
