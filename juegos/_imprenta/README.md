@@ -11,6 +11,7 @@ Versión de los imprimibles para mandar a una imprenta, con frente y dorso. La v
 | 02 Dash · mazo propio | `dash/imprenta/dash-mazo-…` | 54 (50 cartas + 4 ayudas) | 4 |
 | 03 Póker | `poker/imprenta/` | 10 (9 reglas + 1 ayuda: pedir 1 copia más de la ayuda por jugador) | 1 |
 | Mazo de reglas · baraja española | `mazo-reglas-espanola/imprenta/` | 32 | 2 |
+| Manualitos plegables (Truco, Escoba, Chinchón, Desconfío, Jodete, Chin, Bazas) | `<juego>/imprenta/<juego>-manualito-imprenta.pdf` | tira de 3 a 6 paneles, doble faz, hendido y plegado en zigzag (ver `_manualitos/README.md`) | 1 tira por juego |
 | Tarjeta QR del índice | `_estilo/qr/imprenta/` | 1 (pedir las copias que quieras) | 1 |
 
 Por juego hay dos PDF; mandá el que pida la imprenta:

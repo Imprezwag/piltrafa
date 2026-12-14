@@ -2,15 +2,15 @@
 <!-- piltrafa: n=06 · mazo=espanola40 · dados=0 · papel=opcional · jugadores=2,4,6 · acento=#2B4C7E -->
 
 > Juego de manos y apuestas con baraja española, el clásico argentino: tres cartas, envido, truco y mucho verso. Reglas tal como se juega en Argentina (truco "argentino", sin muestra).
-> Versión 1.0 · 12/12/2026 · Estado: **reglas tradicionales documentadas**
+> Versión 1.1 · 12/12/2026 (señas) · Estado: **reglas tradicionales documentadas**
 
 | Ficha | |
 |---|---|
 | Jugadores | 2 (mano a mano), 4 (2 contra 2) o 6 (3 contra 3) |
 | Duración | 20–40 min (partida a 30) · 10–15 min (a 15) |
 | Edad | 10+ |
-| Material | 1 mazo español de **40 cartas** (sin 8, 9 ni comodines; si tenés el de 50, sacalos) · papel y lapicera o porotos/fósforos para anotar |
-| Imprimibles | en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md) (tarjetas póker con QR) |
+| Material | 1 mazo español de **40 cartas** (sin 8, 9 ni comodines; si tenés el de 50, sacalos) · papel y lapicera, porotos o **granos de maíz** (opcional) para anotar |
+| Imprimibles | [manualito plegable](imprimibles/truco-manualito.pdf): acordeón tamaño naipe con QR, de un solo lado en A4 (también está en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md)) |
 
 ---
 
@@ -110,13 +110,43 @@ Tantos de la flor: 20 + las tres cartas (figuras 0). Muchos juegan **sin flor**,
 
 ## 7. Anotar los puntos
 
-Se anota con palitos en **cuadrados de 5** (cuatro lados y la diagonal), o con porotos/fósforos. A 30: una columna de 3 cuadrados son las **malas**, una raya y 3 cuadrados más son las **buenas**. Gana el primero que llega a 30 (o 15).
+Se anota con palitos en **cuadrados de 5** (cuatro lados y la diagonal), o con porotos, fósforos o **granos de maíz** (opcional: un grano por punto). A 30: una columna de 3 cuadrados son las **malas**, una raya y 3 cuadrados más son las **buenas**. Gana el primero que llega a 30 (o 15).
 
 ## 8. Equipos, señas y pica-pica
 
 - **2 contra 2 / 3 contra 3:** compañeros sentados alternados. En cada equipo, el **pie** (el último en jugar de su equipo) suele dirigir el juego.
-- **Señas** (solo entre compañeros, sin que vean los rivales): guiño = 3, morro de costado = 1 de espada, ceja levantada = 1 de basto, comisura = 7 de espada, etc. Mentir con las señas vale; que te vean, también.
+- **Señas:** los compañeros se pasan las cartas con gestos de la cara (ver §8.1).
 - **Pica-pica (6 jugadores):** cuando un equipo pasa los 5 o 10 puntos (según la mesa) y hasta los 25, se alternan rondas "redondas" (los 6 juntos) con rondas de **mano a mano** contra el rival de enfrente. Cada duelo suma al equipo.
+
+### 8.1 Señas
+
+Jugando en pareja (o de a 6 en las redondas), las señas son parte del juego, no trampa: con un gesto le pasás a tu compañero lo que tenés, y él decide si canta, si quiere o si se van al mazo. Esta es la lista **tradicional argentina**, la que conoce casi cualquier mesa (y por eso también la conocen los rivales). En el mazo de reglas están dibujadas en dos tarjetas, con el gesto en rojo.
+
+| Qué tenés | Seña | Ojo con |
+|---|---|---|
+| 1 de espada, el macho | **cejas arriba** | |
+| 1 de basto, la hembra | **un guiño** | |
+| 7 de espada | **boca torcida hacia tu derecha** | algunas mesas usan la misma seña para los dos 7 |
+| 7 de oro | **boca torcida hacia tu izquierda** | |
+| Un 3 | **morderse el labio de abajo** | |
+| Un 2 | **un besito disimulado** (labios en trompita) | |
+| Ancho falso (1 de copa u oro) | **boca de pescado**, abrirla apenas | hay quien lo hace con un bostezo corto |
+| Nada, estás muerto | **cerrar los ojos** un toque | |
+| Envido bueno (30 o más) | **arrugar la nariz** | otras mesas: ladear la cabeza |
+| Flor (solo si se juega con flor) | **inflar los cachetes** | |
+
+Los 7 falsos y las figuras no tienen seña: si lo mejor que tenés es un rey, para tu compañero estás muerto.
+
+**La letra chica**
+- **Cuándo:** cuando los rivales miran sus cartas, no cuando te miran a vos. Taparse la cara para hacerla es de mal jugador.
+- **Qué pasar:** las señas que sirven, no hace falta pasar toda la mano. El **pie** suele pedirlas y dirigir.
+- **Si te la junan, es de ellos:** el rival que ve la seña puede jugar sabiéndola. Por eso, con gente de siempre, conviene armar señas propias.
+- **La seña trucha** (hacer una falsa para que el rival la vea) se banca en la mayoría de las mesas, pero también le embarra el partido a tu compañero. Hay reglamentos que la prohíben: acordarlo antes.
+- Una seña **no es un canto**: no compromete a nada.
+- **Mano a mano no hay señas** (no tenés a quién), y el que se fue al mazo ni hace ni recibe.
+- Las señas cambian de pago en pago: si juegan con gente nueva, repasen la lista antes de repartir.
+
+*Fuentes:* [pagat.com, Argentinean Truco](https://pagat.com/put/truco_ar.html) · [AnotaBlog](https://www.anota.com.ar/blog/como-se-juega-al-truco) · [Flor de Truco, reglamento](https://truco.gazum.ai/reglas/) · [La Nación](https://www.lanacion.com.ar/lifestyle/valores-del-truco-guia-aprender-jugar-identificando-nid2388979/) · [Focus](https://focusgn.com/latinoamerica/senas-del-truco) · [The Joker House](https://thejokerhouse.com/es/content/71-reglas-del-truco) · [Wikipedia (señas uruguayas, con muestra)](https://es.wikipedia.org/wiki/Truco_(juego_de_naipes)).
 
 ## 9. Variantes y reglas opcionales
 
@@ -132,9 +162,12 @@ Se anota con palitos en **cuadrados de 5** (cuatro lados y la diagonal), o con p
 
 - Se documenta el truco argentino sin muestra y **sin flor** como base, con la flor como opcional, porque es la forma más jugada en casa. **Santi confirmó: sin flor.** *(12/12/2026)*
 
+- **Señas (Santi, 12/12/2026):** se documentan las señas tradicionales argentinas cruzando 7 fuentes (lista al final de §8.1). Todas coinciden en espada/basto/3/2/nada; el 7 de espada y el de oro van a cada lado de la boca (algunas mesas los juntan). Para el envido bueno se eligió **arrugar la nariz** (Anota y el reglamento de Flor de Truco) sobre ladear la cabeza (pagat), que queda como variante, porque es un gesto de cara como los demás. Flor = inflar los cachetes. En el mazo de reglas: **2 tarjetas con caritas y el gesto en rojo** (pedido de Santi), texto en tono rioplatense.
+- **Granos de maíz (Santi, 12/12/2026):** se suman como opción para anotar, junto a palitos y porotos.
+
 ### Pendiente de prueba
 - Confirmar con Santi si hace falta: falta envido en malas, irse al mazo en la primera.
 
 ## 11. Material e impresión
 
-Pendiente: tarjeta tamaño naipe con la jerarquía de cartas, tabla de envido/truco y planilla de cuadrados de 5. Se hace cuando esté la guía de estilo común (`juegos/_estilo/`).
+Las tarjetas del truco (portada, reglas, **2 de señas**, envido, puntos y cómo anotar) están en el [mazo de reglas de baraja española](../mazo-reglas-espanola/README.md).

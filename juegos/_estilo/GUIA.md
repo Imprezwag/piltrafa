@@ -90,6 +90,13 @@ La **ficha** de la portada siempre muestra: jugadores · duración · qué mazo 
 - Diseño: nada importante a menos de 3 mm del corte (`SEGURIDAD`). Fondos, cintas y bandas sí llegan al borde.
 - Color en RGB: la imprenta convierte a CMYK con su perfil (acá no hay perfil ni Ghostscript para hacerlo con fidelidad).
 
+## 6d. Manualito plegable (reglas de un juego)
+
+Las reglas impresas de cada juego van en un **manualito**: una tira de paneles tamaño naipe en zigzag (acordeón) que cerrada mide como una carta. Módulo `manualito.py` (`armar_paginas`, `hojas_casa`, `imprenta_manualito`); generador y detalle en [`../_manualitos/README.md`](../_manualitos/README.md).
+- Pág. 1 = **tapa** (mantel del juego, nombre grande, Nº). Última del frente = **contratapa** con el QR (queda abajo con el manualito cerrado). El QR va solo ahí.
+- **Casa:** A4 apaisado de un solo lado; arriba los frentes, abajo los dorsos girados 180°; se dobla al medio para atrás y después en zigzag (el primer pliegue para atrás). Hasta 4 paneles por hoja; más, otra tira unida con pestaña.
+- **Imprenta:** una tira a doble faz con sangrado, hendido en cada pliegue.
+
 ## 6b. QR al índice
 
 - **Toda tarjeta de portada y la última tarjeta de reglas de cada juego llevan `E.indice()`**: QR de 12–13 mm + "Más juegos y reglas" + marca + link corto. Así desde cualquier juego se llega a las demás reglas.
